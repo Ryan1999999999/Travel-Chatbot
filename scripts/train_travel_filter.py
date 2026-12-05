@@ -153,7 +153,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", type=Path, default=Path("data/processed"))
     ap.add_argument("--ood", type=Path, nargs="+",
-                    default=[Path("data/interim/ood_massive.csv"), Path("data/interim/ood_madar.csv")])
+                    default=[Path("data/interim/ood_massive.csv"), Path("data/interim/ood_madar.csv"),
+                             Path("data/processed/ood_form.csv")])
     ap.add_argument("--embeddings", choices=["tfidf", "minilm", "both"], default="both")
     ap.add_argument("--min-kept", type=float, default=0.90, help="minimum share of travel queries kept (val)")
     ap.add_argument("--report", type=Path, default=Path("reports/travel_filter.txt"))
@@ -174,13 +175,16 @@ def main():
         parts.append(p.assign(y=0))
         print(f"non-travel: {len(p)} rows from {path}")
     ood = pd.concat(parts, ignore_index=True)
+    # Real users' non-travel answers (form) always go to test, like their travel answers.
+    ood_real = ood[ood["source"].str.startswith("form")]
+    ood = ood[~ood["source"].str.startswith("form")]
     groups = sorted(ood["group_id"].unique())
     random.Random(args.seed).shuffle(groups)
     third = len(groups) // 3
     g_train, g_val = set(groups[:third]), set(groups[third:2 * third])
     neg_train = ood[ood.group_id.isin(g_train)][cols]
     val = pd.concat([val, ood[ood.group_id.isin(g_val)][cols]], ignore_index=True)
-    test = pd.concat([test, ood[~ood.group_id.isin(g_train | g_val)][cols]], ignore_index=True)
+    test = pd.concat([test, ood[~ood.group_id.isin(g_train | g_val)][cols], ood_real[cols]], ignore_index=True)
     sup_train = pd.concat([train, neg_train], ignore_index=True)
 
     lines = [f"travel: train {len(train)} / val {val.y.sum()} / test {test.y.sum()} | non-travel (by group, thirds): "

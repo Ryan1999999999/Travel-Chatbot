@@ -1,21 +1,22 @@
-travel: train 871 / val 179 / test 175 | non-travel (by group, thirds): train 267 (logreg only) / val 269 / test 256
+travel: train 871 / val 179 / test 301 | non-travel (by group, thirds): train 267 (logreg only) / val 269 / test 272
 sources: {'massive_ood': np.int64(552), 'madar_ood': np.int64(240)} | operating point: keep >= 90 % of travel on val, then reject as much non-travel as possible
 
 ===== tfidf + ocsvm (travel only) =====
 chosen on val: nu=0.01, gamma=4.0, threshold -0.0085
-TEST: travel kept 83.4 % | non-travel rejected 3.9 % | macro-F1 0.291 | 6.7 ms/query
+TEST: travel kept 83.4 % | non-travel rejected 4.0 % | macro-F1 0.342 | 3.6 ms/query
 per language:
-  lang  travel n  kept %  non-travel n rejected %
-    fr        36    75.0            52        1.9
-    en        35    82.9            52        9.6
-   msa        36    97.2           102        2.9
- tn_ar        36    91.7            50        2.0
-tn_lat        32    68.8             0          -
+  lang  travel n  kept %  non-travel n  rejected %
+    fr        36    75.0            52         1.9
+    en        36    83.3            53         9.4
+   msa        36    97.2           102         2.9
+ tn_ar        36    91.7            50         2.0
+tn_lat       157    80.3            15         6.7
 non-travel rejected per source:
 source
+form_ood        6.2 % of 16
 madar_ood      2.0 % of 100
 massive_ood    5.1 % of 156
-non-travel wrongly accepted (246), first 10:
+non-travel wrongly accepted (261), first 10:
                                                       text lang      source
                                            ensuite tape ok   fr massive_ood
                                                then tap ok   en massive_ood
@@ -27,7 +28,7 @@ supprimer l'alarme de sept heures trente du matin le lundi   fr massive_ood
                  remove alarm of seven thirty am on monday   en massive_ood
                      احذف منبه سبعة ونص الصباح يوم الإثنين  msa massive_ood
                                                 téléphoner   fr massive_ood
-travel wrongly rejected (29), first 10:
+travel wrongly rejected (50), first 10:
                                   text lang  source
                        prenons un taxi   fr massive
                     y a-t-il du trafic   fr massive
@@ -42,19 +43,20 @@ On peut faire Tozeur avec 500 dinars ?   fr     llm
 
 ===== tfidf + knn (travel only) =====
 chosen on val: k=1, threshold 0.6079
-TEST: travel kept 80.0 % | non-travel rejected 37.1 % | macro-F1 0.540 | 5.6 ms/query
+TEST: travel kept 73.1 % | non-travel rejected 36.8 % | macro-F1 0.538 | 5.1 ms/query
 per language:
-  lang  travel n  kept %  non-travel n rejected %
-    fr        36    75.0            52       44.2
-    en        35    88.6            52       44.2
-   msa        36    91.7           102       34.3
- tn_ar        36    75.0            50       28.0
-tn_lat        32    68.8             0          -
+  lang  travel n  kept %  non-travel n  rejected %
+    fr        36    75.0            52        44.2
+    en        36    86.1            53        43.4
+   msa        36    91.7           102        34.3
+ tn_ar        36    75.0            50        28.0
+tn_lat       157    65.0            15        33.3
 non-travel rejected per source:
 source
+form_ood        31.2 % of 16
 madar_ood      25.0 % of 100
 massive_ood    44.9 % of 156
-non-travel wrongly accepted (161), first 10:
+non-travel wrongly accepted (172), first 10:
                                                       text lang      source
                                                then tap ok   en massive_ood
                                         ثم اضغطي على موافق  msa massive_ood
@@ -66,7 +68,7 @@ supprimer l'alarme de sept heures trente du matin le lundi   fr massive_ood
           pourriez-vous couper le son de mes haut-parleurs   fr massive_ood
                                           change le volume   fr massive_ood
                                          change the volume   en massive_ood
-travel wrongly rejected (35), first 10:
+travel wrongly rejected (81), first 10:
                                                      text lang  source
            On est 4, il nous faut un appartement à Nabeul   fr     llm
                            Le petit-déjeuner est inclus ?   fr     llm
@@ -81,19 +83,20 @@ find an uber driver available for tonight after ten p. m.   en massive
 
 ===== tfidf + logreg (uses negatives) =====
 chosen on val: C=10.0, threshold 0.0529
-TEST: travel kept 89.7 % | non-travel rejected 49.6 % | macro-F1 0.657 | 5.7 ms/query
+TEST: travel kept 92.7 % | non-travel rejected 46.7 % | macro-F1 0.686 | 4.8 ms/query
 per language:
-  lang  travel n  kept %  non-travel n rejected %
-    fr        36    94.4            52       71.2
-    en        35    94.3            52       46.2
-   msa        36    86.1           102       46.1
- tn_ar        36    75.0            50       38.0
-tn_lat        32   100.0             0          -
+  lang  travel n  kept %  non-travel n  rejected %
+    fr        36    94.4            52        71.2
+    en        36    91.7            53        45.3
+   msa        36    86.1           102        46.1
+ tn_ar        36    75.0            50        38.0
+tn_lat       157    98.1            15         0.0
 non-travel rejected per source:
 source
+form_ood         0.0 % of 16
 madar_ood      37.0 % of 100
 massive_ood    57.7 % of 156
-non-travel wrongly accepted (129), first 10:
+non-travel wrongly accepted (145), first 10:
                                              text lang      source
                                       then tap ok   en massive_ood
                                        téléphoner   fr massive_ood
@@ -105,7 +108,7 @@ mets en silencieux toutes les réponses maintenant   fr massive_ood
                                  change le volume   fr massive_ood
                                 change the volume   en massive_ood
                                         غير الصوت  msa massive_ood
-travel wrongly rejected (18), first 10:
+travel wrongly rejected (22), first 10:
                                                                                                                                                                                      text  lang      source
                                                                                                                                                  Le Maroc est moins cher que la Turquie ?    fr         llm
                                                                                                                                              Il y a une réduction si je paie en espèces ?    fr         llm
@@ -120,19 +123,20 @@ travel wrongly rejected (18), first 10:
 
 ===== minilm + ocsvm (travel only) =====
 chosen on val: nu=0.01, gamma=4.0, threshold -0.0202
-TEST: travel kept 88.6 % | non-travel rejected 48.0 % | macro-F1 0.643 | 19.3 ms/query
+TEST: travel kept 89.4 % | non-travel rejected 46.3 % | macro-F1 0.669 | 19.6 ms/query
 per language:
-  lang  travel n  kept %  non-travel n rejected %
-    fr        36    91.7            52       48.1
-    en        35    85.7            52       90.4
-   msa        36    88.9           102       38.2
- tn_ar        36    83.3            50       24.0
-tn_lat        32    93.8             0          -
+  lang  travel n  kept %  non-travel n  rejected %
+    fr        36    91.7            52        48.1
+    en        36    83.3            53        90.6
+   msa        36    88.9           102        38.2
+ tn_ar        36    83.3            50        24.0
+tn_lat       157    91.7            15        13.3
 non-travel rejected per source:
 source
+form_ood        18.8 % of 16
 madar_ood      28.0 % of 100
 massive_ood    60.9 % of 156
-non-travel wrongly accepted (133), first 10:
+non-travel wrongly accepted (146), first 10:
                                                       text lang      source
                                            ensuite tape ok   fr massive_ood
                                         ثم اضغطي على موافق  msa massive_ood
@@ -144,7 +148,7 @@ supprimer l'alarme de sept heures trente du matin le lundi   fr massive_ood
                                                 téléphoner   fr massive_ood
                                                   الجوالات  msa massive_ood
           pourriez-vous couper le son de mes haut-parleurs   fr massive_ood
-travel wrongly rejected (20), first 10:
+travel wrongly rejected (32), first 10:
                                                                                text lang    source
                                          Il y a le wifi gratuit dans les chambres ?   fr       llm
                                                           Vous acceptez Apple Pay ?   fr       llm
@@ -159,19 +163,20 @@ travel wrongly rejected (20), first 10:
 
 ===== minilm + knn (travel only) =====
 chosen on val: k=10, threshold 0.4697
-TEST: travel kept 92.0 % | non-travel rejected 45.3 % | macro-F1 0.639 | 24.8 ms/query
+TEST: travel kept 93.4 % | non-travel rejected 43.4 % | macro-F1 0.670 | 18.6 ms/query
 per language:
-  lang  travel n  kept %  non-travel n rejected %
-    fr        36    94.4            52       53.8
-    en        35    91.4            52       90.4
-   msa        36    88.9           102       31.4
- tn_ar        36    91.7            50       18.0
-tn_lat        32    93.8             0          -
+  lang  travel n  kept %  non-travel n  rejected %
+    fr        36    94.4            52        53.8
+    en        36    88.9            53        90.6
+   msa        36    88.9           102        31.4
+ tn_ar        36    91.7            50        18.0
+tn_lat       157    95.5            15         6.7
 non-travel rejected per source:
 source
+form_ood        12.5 % of 16
 madar_ood      21.0 % of 100
 massive_ood    60.9 % of 156
-non-travel wrongly accepted (140), first 10:
+non-travel wrongly accepted (154), first 10:
                                                       text lang      source
                                            ensuite tape ok   fr massive_ood
                                         ثم اضغطي على موافق  msa massive_ood
@@ -183,7 +188,7 @@ supprimer l'alarme de sept heures trente du matin le lundi   fr massive_ood
                                                 téléphoner   fr massive_ood
                                                   الجوالات  msa massive_ood
           pourriez-vous couper le son de mes haut-parleurs   fr massive_ood
-travel wrongly rejected (14), first 10:
+travel wrongly rejected (20), first 10:
                                                                                                                                             text  lang      source
                                                                                                                        Vous acceptez Apple Pay ?    fr         llm
                                                                                              Il faut un certificat de vaccination pour voyager ?    fr         llm
@@ -198,19 +203,20 @@ travel wrongly rejected (14), first 10:
 
 ===== minilm + logreg (uses negatives) =====
 chosen on val: C=10.0, threshold 0.3635
-TEST: travel kept 92.6 % | non-travel rejected 71.5 % | macro-F1 0.800 | 18.8 ms/query
+TEST: travel kept 92.7 % | non-travel rejected 68.8 % | macro-F1 0.808 | 21.6 ms/query
 per language:
-  lang  travel n  kept %  non-travel n rejected %
-    fr        36   100.0            52       88.5
-    en        35   100.0            52       92.3
-   msa        36    91.7           102       68.6
- tn_ar        36    72.2            50       38.0
-tn_lat        32   100.0             0          -
+  lang  travel n  kept %  non-travel n  rejected %
+    fr        36   100.0            52        88.5
+    en        36   100.0            53        90.6
+   msa        36    91.7           102        68.6
+ tn_ar        36    72.2            50        38.0
+tn_lat       157    94.3            15        26.7
 non-travel rejected per source:
 source
+form_ood        25.0 % of 16
 madar_ood      43.0 % of 100
 massive_ood    89.7 % of 156
-non-travel wrongly accepted (73), first 10:
+non-travel wrongly accepted (85), first 10:
                                         text lang      source
 ai-je une alarme réglée pour le vol du matin   fr massive_ood
    do i have an alarm set for morning flight   en massive_ood
@@ -222,7 +228,7 @@ ai-je une alarme réglée pour le vol du matin   fr massive_ood
                              شغل الفيش الذكي  msa massive_ood
          s'il te plait joue à clash of clans   fr massive_ood
      pouvez-vous jouer la chanson de phoenix   fr massive_ood
-travel wrongly rejected (13), first 10:
+travel wrongly rejected (22), first 10:
                                                                                text  lang      source
           "أريد أن أنزل في محطة "" سنترال "" . من فضلك أعلمني عندما نصل إلى هناك ."   msa   madar_msa
 لقد تركت مفتاح الغرفة داخلها . هل لي أن استعير النسخة المطابقة من المفتاح من فضلك ؟   msa   madar_msa
@@ -236,12 +242,12 @@ travel wrongly rejected (13), first 10:
                                            عندك حق. هذه بلاصة من البلايص الي نحبهم. tn_ar  madar_sfax
 
 ===== SUMMARY (test) =====
-embeddings method negatives in training             params  travel kept %  non-travel rejected %  rejected madar_ood %  rejected massive_ood %  macro-F1  ms/query
-     tfidf  ocsvm                    no nu=0.01, gamma=4.0           83.4                    3.9                   2.0                     5.1     0.291       6.7
-     tfidf    knn                    no                k=1           80.0                   37.1                  25.0                    44.9     0.540       5.6
-     tfidf logreg                   yes             C=10.0           89.7                   49.6                  37.0                    57.7     0.657       5.7
-    minilm  ocsvm                    no nu=0.01, gamma=4.0           88.6                   48.0                  28.0                    60.9     0.643      19.3
-    minilm    knn                    no               k=10           92.0                   45.3                  21.0                    60.9     0.639      24.8
-    minilm logreg                   yes             C=10.0           92.6                   71.5                  43.0                    89.7     0.800      18.8
+embeddings method negatives in training             params  travel kept %  non-travel rejected %  rejected form_ood %  rejected madar_ood %  rejected massive_ood %  macro-F1  ms/query
+     tfidf  ocsvm                    no nu=0.01, gamma=4.0           83.4                    4.0                  6.2                   2.0                     5.1     0.342       3.6
+     tfidf    knn                    no                k=1           73.1                   36.8                 31.2                  25.0                    44.9     0.538       5.1
+     tfidf logreg                   yes             C=10.0           92.7                   46.7                  0.0                  37.0                    57.7     0.686       4.8
+    minilm  ocsvm                    no nu=0.01, gamma=4.0           89.4                   46.3                 18.8                  28.0                    60.9     0.669      19.6
+    minilm    knn                    no               k=10           93.4                   43.4                 12.5                  21.0                    60.9     0.670      18.6
+    minilm logreg                   yes             C=10.0           92.7                   68.8                 25.0                  43.0                    89.7     0.808      21.6
 
 best on val (saved to models/travel_filter.joblib): minilm + logreg (C=10.0)

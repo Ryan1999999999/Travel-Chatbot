@@ -42,6 +42,25 @@ If DATA has no relevant fact ("no_data"), say you don't have this information an
 5. Simulated offers ("simulated": true) are agency offers: present them normally.
 6. Be brief: 1 to 3 sentences, friendly, no lists, no markdown."""
 
+# v2: fixes observed in benchmark v1 (Moroccan words, currency changed, alphabet switched mid-answer).
+LANG_INSTRUCTIONS_V2 = {
+    **LANG_INSTRUCTIONS,
+    "tn_lat": LANG_INSTRUCTIONS["tn_lat"] + " Use Tunisian words such as bech, famma, ma fammech, t7eb, behi, "
+              "barcha, chnowa, tawa, ghodwa, 9addech. NEVER use Moroccan or Egyptian words such as ghadi, kayn, "
+              "bghiti, wakha, daba, 3ayez, dilwa9ti. Example of the expected style: "
+              "\"Ghodwa f Sousse el jaw bech ykoun m3ajjej, el 7rara bin 11 w 17 daraja, w ma fammech chta.\"",
+    "tn_ar": LANG_INSTRUCTIONS["tn_ar"] + " Use Tunisian words such as باش، فمّا، ما فمّاش، تحب، برشا، شنوّة، "
+             "توّا، غدوة، قدّاش. NEVER use Moroccan or Egyptian words such as غادي، كاين، بغيت، عايز، دلوقتي. "
+             "Example: \"غدوة في سوسة الطقس باش يكون مغيّم، السخانة بين 11 و17 درجة.\"",
+}
+
+SYSTEM_PROMPT_V2 = SYSTEM_PROMPT + """
+7. Keep currencies and units exactly as in DATA: TND stays TND (or "dinar"), never € or $ unless DATA says so; \
+°C stays °C, never below zero unless DATA says so.
+8. Write the whole answer in ONE alphabet: Latin letters for arabizi, Arabic letters for Arabic. Never switch mid-answer."""
+
+PROMPTS = {"v1": (SYSTEM_PROMPT, LANG_INSTRUCTIONS), "v2": (SYSTEM_PROMPT_V2, LANG_INSTRUCTIONS_V2)}
+
 ENDPOINTS = {
     "groq": "https://api.groq.com/openai/v1/chat/completions",
     "nvidia": "https://integrate.api.nvidia.com/v1/chat/completions",
@@ -80,16 +99,26 @@ def _call_openai_compatible(provider, model, key, system, user, max_tokens):
     extras = []
     if "gpt-oss" in model:
         extras.append({"reasoning_effort": "low"})       # reasoning models: think as little as possible
-    if "qwen3" in model:
+    if "qwen3" in model or "mistral-large" in model:
         extras.append({"reasoning_effort": "none"})
     for extra in extras + [{}]:                          # retry without the extra if the API refuses it
         try:
             data = _post(ENDPOINTS[provider], {"Authorization": f"Bearer {key}"}, {**body, **extra})
-            return _clean(data["choices"][0]["message"]["content"] or ""), data.get("model", model)
         except urllib.error.HTTPError as e:
             if e.code == 400 and extra:
                 continue
             raise
+        choice = data["choices"][0]
+        text = _clean(choice["message"].get("content") or "")
+        if not text and choice.get("finish_reason") == "length":
+            # the model spent all its tokens on hidden reasoning: give it more room once
+            data = _post(ENDPOINTS[provider], {"Authorization": f"Bearer {key}"},
+                         {**body, **extra, "max_tokens": max_tokens * 4})
+            choice = data["choices"][0]
+            text = _clean(choice["message"].get("content") or "")
+        if not text:
+            raise RuntimeError(f"empty answer (finish_reason={choice.get('finish_reason')})")
+        return text, data.get("model", model)
 
 
 def _call_gemini(model, key, system, user, max_tokens):
@@ -110,11 +139,12 @@ def _call_gemini(model, key, system, user, max_tokens):
 
 
 def answer(query: str, lang: str, data: dict, provider: str, model: str, max_tokens: int = 300,
-           env: dict | None = None) -> dict:
-    """Generate the answer. Never raises: errors are returned in the result."""
+           env: dict | None = None, prompt: str = "v2") -> dict:
+    """Generate the answer. Never raises: errors are returned in the result. prompt: "v1" or "v2"."""
     env = env if env is not None else load_env()
     key = env.get(KEY_VARS[provider], "")
-    system = SYSTEM_PROMPT.format(language=LANG_INSTRUCTIONS[lang])
+    system_tpl, langs = PROMPTS[prompt]
+    system = system_tpl.format(language=langs[lang])
     user = f"QUESTION: {query}\nDATA: {json.dumps(data, ensure_ascii=False)}"
     t0 = time.perf_counter()
     try:
@@ -122,6 +152,8 @@ def answer(query: str, lang: str, data: dict, provider: str, model: str, max_tok
             raise RuntimeError(f"{KEY_VARS[provider]} missing in .env")
         if provider == "gemini":
             text, version = _call_gemini(model, key, system, user, max_tokens)
+            if not text:
+                raise RuntimeError("empty answer")
         else:
             text, version = _call_openai_compatible(provider, model, key, system, user, max_tokens)
         return {"text": text, "latency_s": round(time.perf_counter() - t0, 2), "model_version": version, "error": ""}

@@ -8,3 +8,4 @@ data/interim/annotation_sheet.csv
 data/raw/form_responses.csv
 data/processed/*.csv
 data/interim/ood_madar.csv
+data/interim/annotation_sheet_done.csv

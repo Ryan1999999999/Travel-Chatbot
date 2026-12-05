@@ -22,12 +22,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.llm import answer, load_env  # noqa: E402
 
-DEFAULT_MODELS = [
-    "gemini:gemini-flash-latest",
+DEFAULT_MODELS = [            # allam-2-7b dropped after v1: answers arabizi questions in Arabic script
+    "gemini:gemini-flash-lite-latest",
     "nvidia:mistralai/mistral-large-4-1t-a52b",
     "groq:qwen/qwen3.8-27b",
     "groq:openai/gpt-oss-120b",
-    "groq:allam-2-7b",
 ]
 PAUSE_S = {"gemini": 6.0, "nvidia": 2.0, "groq": 2.5}   # stay under free-tier requests per minute
 
@@ -107,8 +106,10 @@ def script_ok(text: str, lang: str) -> bool:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=DEFAULT_MODELS, help="provider:model")
-    ap.add_argument("--out", type=Path, default=Path("reports/llm_benchmark.csv"))
+    ap.add_argument("--prompt", choices=["v1", "v2"], default="v2")
+    ap.add_argument("--out", type=Path, default=None, help="default: reports/llm_benchmark_<prompt>.csv")
     args = ap.parse_args()
+    args.out = args.out or Path(f"reports/llm_benchmark_{args.prompt}.csv")
     env = load_env()
 
     rows = []
@@ -116,9 +117,9 @@ def main() -> None:
         provider, model = spec.split(":", 1)
         print(f"\n===== {provider} / {model} =====")
         for i, (lang, query, data) in enumerate(CASES, 1):
-            r = answer(query, lang, data, provider, model, env=env)
+            r = answer(query, lang, data, provider, model, env=env, prompt=args.prompt)
             ok_num, bad = numbers_ok(r["text"], query + " " + str(data))
-            row = {"model": f"{provider}:{model}", "model_version": r["model_version"], "case": i, "lang": lang,
+            row = {"prompt": args.prompt, "model": f"{provider}:{model}", "model_version": r["model_version"], "case": i, "lang": lang,
                    "query": query, "answer": r["text"], "error": r["error"], "latency_s": r["latency_s"],
                    "numbers_ok": int(ok_num) if r["text"] else "", "invented_numbers": " ".join(map(str, bad)),
                    "script_ok": int(script_ok(r["text"], lang)) if r["text"] else "",
@@ -134,7 +135,7 @@ def main() -> None:
         w.writeheader()
         w.writerows(rows)
 
-    print("\n===== SUMMARY (automatic checks) =====")
+    print(f"\n===== SUMMARY (automatic checks, prompt {args.prompt}) =====")
     print(f"{'model':48} {'answered':>8} {'numbers ok':>10} {'script ok':>9} {'median s':>8}")
     for spec in args.models:
         rs = [r for r in rows if r["model"] == spec]
