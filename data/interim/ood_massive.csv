@@ -1,0 +1,553 @@
+﻿id,text,lang,intent,source,group_id,label
+ood_massive_fr_5668,ensuite tape ok,fr,alarm_query,massive_ood,ood_massive_5668,hors_voyage
+ood_massive_en_5668,then tap ok,en,alarm_query,massive_ood,ood_massive_5668,hors_voyage
+ood_massive_msa_5668,ثم اضغطي على موافق,msa,alarm_query,massive_ood,ood_massive_5668,hors_voyage
+ood_massive_fr_845,quelles alarmes sont réglées en ce moment,fr,alarm_query,massive_ood,ood_massive_845,hors_voyage
+ood_massive_en_845,what alarms are set right now,en,alarm_query,massive_ood,ood_massive_845,hors_voyage
+ood_massive_msa_845,وش المنبهات المضبوطه الحين,msa,alarm_query,massive_ood,ood_massive_845,hors_voyage
+ood_massive_fr_236,ai-je une alarme réglée pour le vol du matin,fr,alarm_query,massive_ood,ood_massive_236,hors_voyage
+ood_massive_en_236,do i have an alarm set for morning flight,en,alarm_query,massive_ood,ood_massive_236,hors_voyage
+ood_massive_msa_236,أبي أعرف اذا ضبطت أنا منبه لرحلة الصبح,msa,alarm_query,massive_ood,ood_massive_236,hors_voyage
+ood_massive_fr_2430,s'il vous plaît vérifier les alarmes,fr,alarm_query,massive_ood,ood_massive_2430,hors_voyage
+ood_massive_en_2430,please check alarms,en,alarm_query,massive_ood,ood_massive_2430,hors_voyage
+ood_massive_msa_2430,تكفى شوف التنبيهات,msa,alarm_query,massive_ood,ood_massive_2430,hors_voyage
+ood_massive_fr_1774,désactiver l'alarme,fr,alarm_remove,massive_ood,ood_massive_1774,hors_voyage
+ood_massive_en_1774,turn off the alarm,en,alarm_remove,massive_ood,ood_massive_1774,hors_voyage
+ood_massive_msa_1774,طفي المنبه,msa,alarm_remove,massive_ood,ood_massive_1774,hors_voyage
+ood_massive_fr_1674,supprimer l'alarme de sept heures trente du matin le lundi,fr,alarm_remove,massive_ood,ood_massive_1674,hors_voyage
+ood_massive_en_1674,remove alarm of seven thirty am on monday,en,alarm_remove,massive_ood,ood_massive_1674,hors_voyage
+ood_massive_msa_1674,احذف منبه سبعة ونص الصباح يوم الإثنين,msa,alarm_remove,massive_ood,ood_massive_1674,hors_voyage
+ood_massive_fr_937,téléphoner,fr,alarm_remove,massive_ood,ood_massive_937,hors_voyage
+ood_massive_en_937,phones,en,alarm_remove,massive_ood,ood_massive_937,hors_voyage
+ood_massive_msa_937,الجوالات,msa,alarm_remove,massive_ood,ood_massive_937,hors_voyage
+ood_massive_fr_5115,supprimer l'alarme le cas échéant,fr,alarm_remove,massive_ood,ood_massive_5115,hors_voyage
+ood_massive_en_5115,remove alarm if any,en,alarm_remove,massive_ood,ood_massive_5115,hors_voyage
+ood_massive_msa_5115,ازيلي أي منبهات إن وجدت,msa,alarm_remove,massive_ood,ood_massive_5115,hors_voyage
+ood_massive_fr_611,s'il vous plaît régler l'alarme pour le lendemain matin à sept heures du matin,fr,alarm_set,massive_ood,ood_massive_611,hors_voyage
+ood_massive_en_611,please set the alarm for next morning to seven am,en,alarm_set,massive_ood,ood_massive_611,hors_voyage
+ood_massive_msa_611,تكفى حط المنبه على سبعة بكره الصبح,msa,alarm_set,massive_ood,ood_massive_611,hors_voyage
+ood_massive_fr_4930,activer une alarme pendant trois heures trente p. m. aujourd'hui,fr,alarm_set,massive_ood,ood_massive_4930,hors_voyage
+ood_massive_en_4930,turn on an alarm for three thirty p. m. today,en,alarm_set,massive_ood,ood_massive_4930,hors_voyage
+ood_massive_msa_4930,شغل منبه ثلاثة ونص العصر اليوم,msa,alarm_set,massive_ood,ood_massive_4930,hors_voyage
+ood_massive_fr_5292,programme une alarme,fr,alarm_set,massive_ood,ood_massive_5292,hors_voyage
+ood_massive_en_5292,fix alarm,en,alarm_set,massive_ood,ood_massive_5292,hors_voyage
+ood_massive_msa_5292,صلح المنبه,msa,alarm_set,massive_ood,ood_massive_5292,hors_voyage
+ood_massive_fr_7603,régler l'alarme pour l'entraînement de football du samedi matin à huit heures du matin,fr,alarm_set,massive_ood,ood_massive_7603,hors_voyage
+ood_massive_en_7603,set alarm for saturday morning soccer practice at eight am,en,alarm_set,massive_ood,ood_massive_7603,hors_voyage
+ood_massive_msa_7603,حط منبه على ثمنية الصباح يوم السبت عشان تدريب الكورة,msa,alarm_set,massive_ood,ood_massive_7603,hors_voyage
+ood_massive_fr_5823,baisse de vingt pour cent,fr,audio_volume_down,massive_ood,ood_massive_5823,hors_voyage
+ood_massive_en_5823,decrease twenty percent,en,audio_volume_down,massive_ood,ood_massive_5823,hors_voyage
+ood_massive_msa_5823,وطيه عشرين في الميه,msa,audio_volume_down,massive_ood,ood_massive_5823,hors_voyage
+ood_massive_fr_806,baisse le volume des haut-parleurs s'il vous plaît,fr,audio_volume_down,massive_ood,ood_massive_806,hors_voyage
+ood_massive_en_806,lower all volume on speakers please,en,audio_volume_down,massive_ood,ood_massive_806,hors_voyage
+ood_massive_msa_806,خفض كل الأصوات على السماعات لو سمحت,msa,audio_volume_down,massive_ood,ood_massive_806,hors_voyage
+ood_massive_fr_4390,baisse le volume,fr,audio_volume_down,massive_ood,ood_massive_4390,hors_voyage
+ood_massive_en_4390,turn down the volume,en,audio_volume_down,massive_ood,ood_massive_4390,hors_voyage
+ood_massive_msa_4390,خفض الصوت,msa,audio_volume_down,massive_ood,ood_massive_4390,hors_voyage
+ood_massive_fr_599,baisser le volume,fr,audio_volume_down,massive_ood,ood_massive_599,hors_voyage
+ood_massive_en_599,turn down volume,en,audio_volume_down,massive_ood,ood_massive_599,hors_voyage
+ood_massive_msa_599,وطي الصوت,msa,audio_volume_down,massive_ood,ood_massive_599,hors_voyage
+ood_massive_fr_316,sourdine,fr,audio_volume_mute,massive_ood,ood_massive_316,hors_voyage
+ood_massive_en_316,mute,en,audio_volume_mute,massive_ood,ood_massive_316,hors_voyage
+ood_massive_msa_316,اكتم الصوت,msa,audio_volume_mute,massive_ood,ood_massive_316,hors_voyage
+ood_massive_fr_953,pourriez-vous couper le son de mes haut-parleurs,fr,audio_volume_mute,massive_ood,ood_massive_953,hors_voyage
+ood_massive_en_953,will you please mute my speakers,en,audio_volume_mute,massive_ood,ood_massive_953,hors_voyage
+ood_massive_msa_953,ممكن تكتم صوت السماعات حقي لو سمحت,msa,audio_volume_mute,massive_ood,ood_massive_953,hors_voyage
+ood_massive_fr_2622,mets en silencieux toutes les réponses maintenant,fr,audio_volume_mute,massive_ood,ood_massive_2622,hors_voyage
+ood_massive_en_2622,mute all responses now,en,audio_volume_mute,massive_ood,ood_massive_2622,hors_voyage
+ood_massive_msa_2622,اكتم كل الردود الحين,msa,audio_volume_mute,massive_ood,ood_massive_2622,hors_voyage
+ood_massive_fr_2796,silence sur les haut parleurs,fr,audio_volume_mute,massive_ood,ood_massive_2796,hors_voyage
+ood_massive_en_2796,silence volume on speakers,en,audio_volume_mute,massive_ood,ood_massive_2796,hors_voyage
+ood_massive_msa_2796,صوت السماعات صامت,msa,audio_volume_mute,massive_ood,ood_massive_2796,hors_voyage
+ood_massive_fr_4238,donne-moi les paramètres de volume,fr,audio_volume_other,massive_ood,ood_massive_4238,hors_voyage
+ood_massive_en_4238,give me the volume settings,en,audio_volume_other,massive_ood,ood_massive_4238,hors_voyage
+ood_massive_msa_4238,عطني اعدادات الصوت,msa,audio_volume_other,massive_ood,ood_massive_4238,hors_voyage
+ood_massive_fr_4638,modifie les paramètres de volume dans l'alexa négatif,fr,audio_volume_other,massive_ood,ood_massive_4638,hors_voyage
+ood_massive_en_4638,change volume settings in the negative alexa,en,audio_volume_other,massive_ood,ood_massive_4638,hors_voyage
+ood_massive_msa_4638,غير اعدادات الصوت في ألكسا,msa,audio_volume_other,massive_ood,ood_massive_4638,hors_voyage
+ood_massive_fr_152,change le volume,fr,audio_volume_other,massive_ood,ood_massive_152,hors_voyage
+ood_massive_en_152,change the volume,en,audio_volume_other,massive_ood,ood_massive_152,hors_voyage
+ood_massive_msa_152,غير الصوت,msa,audio_volume_other,massive_ood,ood_massive_152,hors_voyage
+ood_massive_fr_4389,pourriez-vous changer le volume,fr,audio_volume_other,massive_ood,ood_massive_4389,hors_voyage
+ood_massive_en_4389,could you change the volume,en,audio_volume_other,massive_ood,ood_massive_4389,hors_voyage
+ood_massive_msa_4389,ممكن تغير الصوت,msa,audio_volume_other,massive_ood,ood_massive_4389,hors_voyage
+ood_massive_fr_1788,mets le volume plus fort,fr,audio_volume_up,massive_ood,ood_massive_1788,hors_voyage
+ood_massive_en_1788,set the volume higher,en,audio_volume_up,massive_ood,ood_massive_1788,hors_voyage
+ood_massive_msa_1788,خلي الصوت عالي,msa,audio_volume_up,massive_ood,ood_massive_1788,hors_voyage
+ood_massive_fr_4703,ok google j'ai besoin d'entendre le son sur mes haut-parleurs,fr,audio_volume_up,massive_ood,ood_massive_4703,hors_voyage
+ood_massive_en_4703,ok google i need to hear sound on my speakers,en,audio_volume_up,massive_ood,ood_massive_4703,hors_voyage
+ood_massive_msa_4703,اوكي جوجل أحتاج اسمع الصوت على السماعات حقتي,msa,audio_volume_up,massive_ood,ood_massive_4703,hors_voyage
+ood_massive_fr_2020,augmente le volume de deux niveaux,fr,audio_volume_up,massive_ood,ood_massive_2020,hors_voyage
+ood_massive_en_2020,increase volume by two levels,en,audio_volume_up,massive_ood,ood_massive_2020,hors_voyage
+ood_massive_msa_2020,ارفع الصوت مستويين,msa,audio_volume_up,massive_ood,ood_massive_2020,hors_voyage
+ood_massive_fr_4978,j'ai besoin que tu augmentes le volume,fr,audio_volume_up,massive_ood,ood_massive_4978,hors_voyage
+ood_massive_en_4978,i need you to have the volume louder,en,audio_volume_up,massive_ood,ood_massive_4978,hors_voyage
+ood_massive_msa_4978,أبيك تخلي الصوت أعلى,msa,audio_volume_up,massive_ood,ood_massive_4978,hors_voyage
+ood_massive_fr_14736,quelle est la façon la plus simple et la plus rapide de faire cuire une dinde,fr,cooking_query,massive_ood,ood_massive_14736,hors_voyage
+ood_massive_en_14736,what's the easiest and quickest way to cook a turkey,en,cooking_query,massive_ood,ood_massive_14736,hors_voyage
+ood_massive_msa_14736,ما هي أسهل وأسرع طريقة لطهي الديك الرومي,msa,cooking_query,massive_ood,ood_massive_14736,hors_voyage
+ood_massive_fr_13479,j'ai besoin d'une recette de cuisses de poulet pour mon autocuiseur,fr,cooking_query,massive_ood,ood_massive_13479,hors_voyage
+ood_massive_en_13479,i need a recipe for chicken thighs for my pressure cooker,en,cooking_query,massive_ood,ood_massive_13479,hors_voyage
+ood_massive_msa_13479,أبغا وصفة كبسة دجاج في قدر الضغط حقي,msa,cooking_query,massive_ood,ood_massive_13479,hors_voyage
+ood_massive_fr_6613,cuisson,fr,cooking_query,massive_ood,ood_massive_6613,hors_voyage
+ood_massive_en_6613,cooking,en,cooking_query,massive_ood,ood_massive_6613,hors_voyage
+ood_massive_msa_6613,طبخ,msa,cooking_query,massive_ood,ood_massive_6613,hors_voyage
+ood_massive_fr_13488,olly puis-je utiliser du sucre brun au lieu du blanc dans les biscuits au beurre de cacahuète,fr,cooking_query,massive_ood,ood_massive_13488,hors_voyage
+ood_massive_en_13488,olly can i use brown sugar instead of white in peanut butter cookies,en,cooking_query,massive_ood,ood_massive_13488,hors_voyage
+ood_massive_msa_13488,هل يمكنني استخدام سكر بني بدلاً من الأبيض في كعك الزبدة,msa,cooking_query,massive_ood,ood_massive_13488,hors_voyage
+ood_massive_fr_10138,montre moi comment cuisiner une recette,fr,cooking_recipe,massive_ood,ood_massive_10138,hors_voyage
+ood_massive_en_10138,show me how to cook a recipe,en,cooking_recipe,massive_ood,ood_massive_10138,hors_voyage
+ood_massive_msa_10138,ورني كيف تسوي الوصفة,msa,cooking_recipe,massive_ood,ood_massive_10138,hors_voyage
+ood_massive_fr_10094,comment faire cuire des crabes,fr,cooking_recipe,massive_ood,ood_massive_10094,hors_voyage
+ood_massive_en_10094,how to cook crabs,en,cooking_recipe,massive_ood,ood_massive_10094,hors_voyage
+ood_massive_msa_10094,كيف اطبخ القريدس,msa,cooking_recipe,massive_ood,ood_massive_10094,hors_voyage
+ood_massive_fr_10061,que dois-je faire pour le dîner,fr,cooking_recipe,massive_ood,ood_massive_10061,hors_voyage
+ood_massive_en_10061,what should i make for dinner,en,cooking_recipe,massive_ood,ood_massive_10061,hors_voyage
+ood_massive_msa_10061,ماذا أفعل على العشا,msa,cooking_recipe,massive_ood,ood_massive_10061,hors_voyage
+ood_massive_fr_9995,combien de temps faut-il à eau pour bouillir,fr,cooking_recipe,massive_ood,ood_massive_9995,hors_voyage
+ood_massive_en_9995,how long does it take water to boil,en,cooking_recipe,massive_ood,ood_massive_9995,hors_voyage
+ood_massive_msa_9995,كم من الوقت يستغرق الماء ليغلي,msa,cooking_recipe,massive_ood,ood_massive_9995,hors_voyage
+ood_massive_fr_16159,ajouter un nouvel e-mail,fr,email_addcontact,massive_ood,ood_massive_16159,hors_voyage
+ood_massive_en_16159,add a new email,en,email_addcontact,massive_ood,ood_massive_16159,hors_voyage
+ood_massive_msa_16159,ضيف email جديد,msa,email_addcontact,massive_ood,ood_massive_16159,hors_voyage
+ood_massive_fr_16545,ajoute l expéditeur de ce mail au nouveau contact,fr,email_addcontact,massive_ood,ood_massive_16545,hors_voyage
+ood_massive_en_16545,make this email a new contact,en,email_addcontact,massive_ood,ood_massive_16545,hors_voyage
+ood_massive_msa_16545,خلي هذا الإيميل جهة اتصال جديدة,msa,email_addcontact,massive_ood,ood_massive_16545,hors_voyage
+ood_massive_fr_15937,ajoute un e-mail aux contacts,fr,email_addcontact,massive_ood,ood_massive_15937,hors_voyage
+ood_massive_en_15937,add email to contacts,en,email_addcontact,massive_ood,ood_massive_15937,hors_voyage
+ood_massive_msa_15937,ضيف الإيميل لجهات الإتصال,msa,email_addcontact,massive_ood,ood_massive_15937,hors_voyage
+ood_massive_fr_15921,alexa ajoute erosser à hotmail dot com comme nouveau contact pour emily rosser,fr,email_addcontact,massive_ood,ood_massive_15921,hors_voyage
+ood_massive_en_15921,alexa add erosser at hotmail dot com as a new contact for emily rosser,en,email_addcontact,massive_ood,ood_massive_15921,hors_voyage
+ood_massive_msa_15921,ضيف لي سرور الحموي ضمن ايميلاتي عل هوت ميل,msa,email_addcontact,massive_ood,ood_massive_15921,hors_voyage
+ood_massive_fr_16713,s'il te plait vérifie mes e-mails et informe moi s'il y a un nouvel e-mail,fr,email_query,massive_ood,ood_massive_16713,hors_voyage
+ood_massive_en_16713,please check my emails and notify me if exists any new email,en,email_query,massive_ood,ood_massive_16713,hors_voyage
+ood_massive_msa_16713,تحقق من الايميلات حقي وخبرني اذا في أي ايميل جديد,msa,email_query,massive_ood,ood_massive_16713,hors_voyage
+ood_massive_fr_16003,ouvre l' e-mail,fr,email_query,massive_ood,ood_massive_16003,hors_voyage
+ood_massive_en_16003,open email,en,email_query,massive_ood,ood_massive_16003,hors_voyage
+ood_massive_msa_16003,افتح الايميل,msa,email_query,massive_ood,ood_massive_16003,hors_voyage
+ood_massive_fr_16660,qui a été la dernière personne à m'envoyer un e-mail,fr,email_query,massive_ood,ood_massive_16660,hors_voyage
+ood_massive_en_16660,who was the last person to email me,en,email_query,massive_ood,ood_massive_16660,hors_voyage
+ood_massive_msa_16660,مين آخر شخص أرسل لي email,msa,email_query,massive_ood,ood_massive_16660,hors_voyage
+ood_massive_fr_16634,vérifie si ma maman m'a envoyé des e-mails,fr,email_query,massive_ood,ood_massive_16634,hors_voyage
+ood_massive_en_16634,check to see if my mom sent me any emails,en,email_query,massive_ood,ood_massive_16634,hors_voyage
+ood_massive_msa_16634,تكفى شوف اذ أمي أرسلت لي أي ايميلات,msa,email_query,massive_ood,ood_massive_16634,hors_voyage
+ood_massive_fr_17038,donne l' emplacement du contact,fr,email_querycontact,massive_ood,ood_massive_17038,hors_voyage
+ood_massive_en_17038,provide contact location,en,email_querycontact,massive_ood,ood_massive_17038,hors_voyage
+ood_massive_msa_17038,اعطي موقع الاتصال,msa,email_querycontact,massive_ood,ood_massive_17038,hors_voyage
+ood_massive_fr_16273,comment puis je atteindre sarah,fr,email_querycontact,massive_ood,ood_massive_16273,hors_voyage
+ood_massive_en_16273,how do i reach sarah,en,email_querycontact,massive_ood,ood_massive_16273,hors_voyage
+ood_massive_msa_16273,كيف أتواصل مع مريم,msa,email_querycontact,massive_ood,ood_massive_16273,hors_voyage
+ood_massive_fr_15867,s'il te plaît donne-moi les détails de mon contact allen,fr,email_querycontact,massive_ood,ood_massive_15867,hors_voyage
+ood_massive_en_15867,please give me details of allen from my contact,en,email_querycontact,massive_ood,ood_massive_15867,hors_voyage
+ood_massive_msa_15867,تكفى عطني تفاصيل محمد من جهات الإتصال حقي,msa,email_querycontact,massive_ood,ood_massive_15867,hors_voyage
+ood_massive_fr_16789,pouvez-vous me donner des détails sur john,fr,email_querycontact,massive_ood,ood_massive_16789,hors_voyage
+ood_massive_en_16789,can you give me details on john,en,email_querycontact,massive_ood,ood_massive_16789,hors_voyage
+ood_massive_msa_16789,ممكن تعطيني تفاصيل عن محمد,msa,email_querycontact,massive_ood,ood_massive_16789,hors_voyage
+ood_massive_fr_16057,répond à cet e-mail,fr,email_sendemail,massive_ood,ood_massive_16057,hors_voyage
+ood_massive_en_16057,reply to that email,en,email_sendemail,massive_ood,ood_massive_16057,hors_voyage
+ood_massive_msa_16057,رد على هذاك الإيميل,msa,email_sendemail,massive_ood,ood_massive_16057,hors_voyage
+ood_massive_fr_16728,dis à jean que j'apprécie qu'il me contactes,fr,email_sendemail,massive_ood,ood_massive_16728,hors_voyage
+ood_massive_en_16728,tell sean i appreciate him reaching out to me,en,email_sendemail,massive_ood,ood_massive_16728,hors_voyage
+ood_massive_msa_16728,خبر سليم اني أقدر وصوله حقي,msa,email_sendemail,massive_ood,ood_massive_16728,hors_voyage
+ood_massive_fr_15941,répond à l' e-mail s'il te plait,fr,email_sendemail,massive_ood,ood_massive_15941,hors_voyage
+ood_massive_en_15941,please reply to the email,en,email_sendemail,massive_ood,ood_massive_15941,hors_voyage
+ood_massive_msa_15941,رد على هذا الايميل,msa,email_sendemail,massive_ood,ood_massive_15941,hors_voyage
+ood_massive_fr_16500,s'il te plait envoie un mail à mon mari je serai en retard ce soir,fr,email_sendemail,massive_ood,ood_massive_16500,hors_voyage
+ood_massive_en_16500,please send a mail to my hubby i will late tonight,en,email_sendemail,massive_ood,ood_massive_16500,hors_voyage
+ood_massive_msa_16500,أرسل أيميل لزوجي وخبره اني رح أتوخر هذي الليلة,msa,email_sendemail,massive_ood,ood_massive_16500,hors_voyage
+ood_massive_fr_6211,bonne journée,fr,general_greet,massive_ood,ood_massive_6211,hors_voyage
+ood_massive_en_6211,good day,en,general_greet,massive_ood,ood_massive_6211,hors_voyage
+ood_massive_msa_6211,يوم حلو,msa,general_greet,massive_ood,ood_massive_6211,hors_voyage
+ood_massive_fr_2011,bonjour comment vas-tu,fr,general_greet,massive_ood,ood_massive_2011,hors_voyage
+ood_massive_en_2011,hello how are you,en,general_greet,massive_ood,ood_massive_2011,hors_voyage
+ood_massive_msa_2011,مرحبا كيف الحال,msa,general_greet,massive_ood,ood_massive_2011,hors_voyage
+ood_massive_fr_1957,olly dit moi mes alarmes,fr,general_greet,massive_ood,ood_massive_1957,hors_voyage
+ood_massive_en_1957,olly tell me my alarms,en,general_greet,massive_ood,ood_massive_1957,hors_voyage
+ood_massive_msa_1957,olly علميني عن انذاراتي,msa,general_greet,massive_ood,ood_massive_1957,hors_voyage
+ood_massive_fr_13264,comment était la journée,fr,general_greet,massive_ood,ood_massive_13264,hors_voyage
+ood_massive_en_13264,how was the day,en,general_greet,massive_ood,ood_massive_13264,hors_voyage
+ood_massive_msa_13264,كيف كان اليوم,msa,general_greet,massive_ood,ood_massive_13264,hors_voyage
+ood_massive_fr_2685,olly j'ai besoin d'une blague drôle à dire à sam,fr,general_joke,massive_ood,ood_massive_2685,hors_voyage
+ood_massive_en_2685,olly i need a funny joke to tell sam,en,general_joke,massive_ood,ood_massive_2685,hors_voyage
+ood_massive_msa_2685,يا صحاب ودي نكتة جديدة عشان احكيها ل سامي,msa,general_joke,massive_ood,ood_massive_2685,hors_voyage
+ood_massive_fr_4275,raconte moi une blague s'il te plait,fr,general_joke,massive_ood,ood_massive_4275,hors_voyage
+ood_massive_en_4275,tell me a joke please,en,general_joke,massive_ood,ood_massive_4275,hors_voyage
+ood_massive_msa_4275,قول لي نكتة لو سمحت,msa,general_joke,massive_ood,ood_massive_4275,hors_voyage
+ood_massive_fr_848,je voudrais une blague,fr,general_joke,massive_ood,ood_massive_848,hors_voyage
+ood_massive_en_848,i would like a joke,en,general_joke,massive_ood,ood_massive_848,hors_voyage
+ood_massive_msa_848,أود نكتة,msa,general_joke,massive_ood,ood_massive_848,hors_voyage
+ood_massive_fr_5033,raconte moi une blague sur les chiens,fr,general_joke,massive_ood,ood_massive_5033,hors_voyage
+ood_massive_en_5033,tell me a joke about dogs,en,general_joke,massive_ood,ood_massive_5033,hors_voyage
+ood_massive_msa_5033,خبرني نكتة عن الكلاب,msa,general_joke,massive_ood,ood_massive_5033,hors_voyage
+ood_massive_fr_843,démarrer le robot roomba,fr,iot_cleaning,massive_ood,ood_massive_843,hors_voyage
+ood_massive_en_843,start the robot roomba,en,iot_cleaning,massive_ood,ood_massive_843,hors_voyage
+ood_massive_msa_843,شغل robot roomba,msa,iot_cleaning,massive_ood,ood_massive_843,hors_voyage
+ood_massive_fr_290,démarrer un aspirateur,fr,iot_cleaning,massive_ood,ood_massive_290,hors_voyage
+ood_massive_en_290,start a vacuum cleaner,en,iot_cleaning,massive_ood,ood_massive_290,hors_voyage
+ood_massive_msa_290,شغل المكنسة الكهربائية,msa,iot_cleaning,massive_ood,ood_massive_290,hors_voyage
+ood_massive_fr_1942,activer l' aspirateur,fr,iot_cleaning,massive_ood,ood_massive_1942,hors_voyage
+ood_massive_en_1942,activate vacuum cleaner,en,iot_cleaning,massive_ood,ood_massive_1942,hors_voyage
+ood_massive_msa_1942,فعل المكنسة الكهربائية,msa,iot_cleaning,massive_ood,ood_massive_1942,hors_voyage
+ood_massive_fr_2520,aidez-moi à allumer l' aspirateur robot s'il vous plaît,fr,iot_cleaning,massive_ood,ood_massive_2520,hors_voyage
+ood_massive_en_2520,please help me turn on the robot vacuum cleaner,en,iot_cleaning,massive_ood,ood_massive_2520,hors_voyage
+ood_massive_msa_2520,الرجاء مساعدتي في تشغيل المكنسة الكهربائية الروبوتية,msa,iot_cleaning,massive_ood,ood_massive_2520,hors_voyage
+ood_massive_fr_1275,fais-moi un bon café s'il te plait,fr,iot_coffee,massive_ood,ood_massive_1275,hors_voyage
+ood_massive_en_1275,please make me nice coffee,en,iot_coffee,massive_ood,ood_massive_1275,hors_voyage
+ood_massive_msa_1275,سوري لي coffee خرافي,msa,iot_coffee,massive_ood,ood_massive_1275,hors_voyage
+ood_massive_fr_2512,comment régler ma cafetière pour faire du café,fr,iot_coffee,massive_ood,ood_massive_2512,hors_voyage
+ood_massive_en_2512,how do i set my coffee machine to make coffee,en,iot_coffee,massive_ood,ood_massive_2512,hors_voyage
+ood_massive_msa_2512,coffee machine,msa,iot_coffee,massive_ood,ood_massive_2512,hors_voyage
+ood_massive_fr_1413,peux-tu me faire du café olly,fr,iot_coffee,massive_ood,ood_massive_1413,hors_voyage
+ood_massive_en_1413,can you make me some coffee olly,en,iot_coffee,massive_ood,ood_massive_1413,hors_voyage
+ood_massive_msa_1413,ممكن تسويلي شوية قهوة يا olly,msa,iot_coffee,massive_ood,ood_massive_1413,hors_voyage
+ood_massive_fr_3320,activer ma cafetière pour moi s'il te plaît,fr,iot_coffee,massive_ood,ood_massive_3320,hors_voyage
+ood_massive_en_3320,please activate my coffee pot for me,en,iot_coffee,massive_ood,ood_massive_3320,hors_voyage
+ood_massive_msa_3320,من فضلك نشط ألة صنع القهوة الخاص بي,msa,iot_coffee,massive_ood,ood_massive_3320,hors_voyage
+ood_massive_fr_2129,changer la lumière de la maison du vert au rouge,fr,iot_hue_lightchange,massive_ood,ood_massive_2129,hors_voyage
+ood_massive_en_2129,change house light from green to red,en,iot_hue_lightchange,massive_ood,ood_massive_2129,hors_voyage
+ood_massive_msa_2129,غير اضاءة البيت من أخضر لأحمر,msa,iot_hue_lightchange,massive_ood,ood_massive_2129,hors_voyage
+ood_massive_fr_3448,changer la couleur des lumières en bleu,fr,iot_hue_lightchange,massive_ood,ood_massive_3448,hors_voyage
+ood_massive_en_3448,change the color of the lights to blue,en,iot_hue_lightchange,massive_ood,ood_massive_3448,hors_voyage
+ood_massive_msa_3448,غير لون اللمبات للأزرق,msa,iot_hue_lightchange,massive_ood,ood_massive_3448,hors_voyage
+ood_massive_fr_4803,change les lumières dans une teinte différente,fr,iot_hue_lightchange,massive_ood,ood_massive_4803,hors_voyage
+ood_massive_en_4803,change the lights to a different hue,en,iot_hue_lightchange,massive_ood,ood_massive_4803,hors_voyage
+ood_massive_msa_4803,غير لي الانوار إلى درجه لون مختلف,msa,iot_hue_lightchange,massive_ood,ood_massive_4803,hors_voyage
+ood_massive_fr_2747,je dois changer la couleur de cette lumière,fr,iot_hue_lightchange,massive_ood,ood_massive_2747,hors_voyage
+ood_massive_en_2747,i need to change the color of this light,en,iot_hue_lightchange,massive_ood,ood_massive_2747,hors_voyage
+ood_massive_msa_2747,ابي أغير لون اللمبه,msa,iot_hue_lightchange,massive_ood,ood_massive_2747,hors_voyage
+ood_massive_fr_924,baisser un peu les lumières,fr,iot_hue_lightdim,massive_ood,ood_massive_924,hors_voyage
+ood_massive_en_924,dim the lights a bit,en,iot_hue_lightdim,massive_ood,ood_massive_924,hors_voyage
+ood_massive_msa_924,خفف اللمبات شوي,msa,iot_hue_lightdim,massive_ood,ood_massive_924,hors_voyage
+ood_massive_fr_2128,la couleur de la lumière doit être atténuée,fr,iot_hue_lightdim,massive_ood,ood_massive_2128,hors_voyage
+ood_massive_en_2128,color of light should be dimmed bright,en,iot_hue_lightdim,massive_ood,ood_massive_2128,hors_voyage
+ood_massive_msa_2128,لون الضو لازم أقل سطوع,msa,iot_hue_lightdim,massive_ood,ood_massive_2128,hors_voyage
+ood_massive_fr_2016,baisser les lumières dans la cuisine,fr,iot_hue_lightdim,massive_ood,ood_massive_2016,hors_voyage
+ood_massive_en_2016,lower lights in kitchen,en,iot_hue_lightdim,massive_ood,ood_massive_2016,hors_voyage
+ood_massive_msa_2016,أخفت الأضواء في المطبخ,msa,iot_hue_lightdim,massive_ood,ood_massive_2016,hors_voyage
+ood_massive_fr_1029,il fait trop clair ici tamisez les lumières,fr,iot_hue_lightdim,massive_ood,ood_massive_1029,hors_voyage
+ood_massive_en_1029,it is too bright in here dim the lights,en,iot_hue_lightdim,massive_ood,ood_massive_1029,hors_voyage
+ood_massive_msa_1029,bright lights,msa,iot_hue_lightdim,massive_ood,ood_massive_1029,hors_voyage
+ood_massive_fr_5156,éteindre la lumière dans le salon,fr,iot_hue_lightoff,massive_ood,ood_massive_5156,hors_voyage
+ood_massive_en_5156,turn the light off in the living room,en,iot_hue_lightoff,massive_ood,ood_massive_5156,hors_voyage
+ood_massive_msa_5156,طفي اللمبة الي في الصالة,msa,iot_hue_lightoff,massive_ood,ood_massive_5156,hors_voyage
+ood_massive_fr_2121,éteindre les lumières de la chambre,fr,iot_hue_lightoff,massive_ood,ood_massive_2121,hors_voyage
+ood_massive_en_2121,turn bedroom lights off,en,iot_hue_lightoff,massive_ood,ood_massive_2121,hors_voyage
+ood_massive_msa_2121,طف لمبات غرفة النوم,msa,iot_hue_lightoff,massive_ood,ood_massive_2121,hors_voyage
+ood_massive_fr_5355,veuillez éteindre la lumière du milieu de la chambre,fr,iot_hue_lightoff,massive_ood,ood_massive_5355,hors_voyage
+ood_massive_en_5355,please turn off middle light of room,en,iot_hue_lightoff,massive_ood,ood_massive_5355,hors_voyage
+ood_massive_msa_5355,تكفى طفي اللمبه اللي في وسط الغرفة,msa,iot_hue_lightoff,massive_ood,ood_massive_5355,hors_voyage
+ood_massive_fr_5242,s'il vous plaît éteindre les lumières dans la salle de bains,fr,iot_hue_lightoff,massive_ood,ood_massive_5242,hors_voyage
+ood_massive_en_5242,please turn the lights off in the bathroom,en,iot_hue_lightoff,massive_ood,ood_massive_5242,hors_voyage
+ood_massive_msa_5242,تكفى طفي اللمبات في الحمام,msa,iot_hue_lightoff,massive_ood,ood_massive_5242,hors_voyage
+ood_massive_fr_3641,s'il te plait allumer les lumières dans ma maison,fr,iot_hue_lighton,massive_ood,ood_massive_3641,hors_voyage
+ood_massive_en_3641,please turn on the lights in my house,en,iot_hue_lighton,massive_ood,ood_massive_3641,hors_voyage
+ood_massive_msa_3641,من فضلك شغل الأضواء في المنزل الخاص بي,msa,iot_hue_lighton,massive_ood,ood_massive_3641,hors_voyage
+ood_massive_fr_267,il fait terriblement sombre ici,fr,iot_hue_lighton,massive_ood,ood_massive_267,hors_voyage
+ood_massive_en_267,it's awfully dark here,en,iot_hue_lighton,massive_ood,ood_massive_267,hors_voyage
+ood_massive_msa_267,الظلام يخوف هنا,msa,iot_hue_lighton,massive_ood,ood_massive_267,hors_voyage
+ood_massive_fr_3522,s'il te plait allume les lumières de mon balcon,fr,iot_hue_lighton,massive_ood,ood_massive_3522,hors_voyage
+ood_massive_en_3522,please turn on my balcony lights,en,iot_hue_lighton,massive_ood,ood_massive_3522,hors_voyage
+ood_massive_msa_3522,شغل لمبات البلكونة حقي لو سمحت,msa,iot_hue_lighton,massive_ood,ood_massive_3522,hors_voyage
+ood_massive_fr_312,il fait trop sombre ici,fr,iot_hue_lighton,massive_ood,ood_massive_312,hors_voyage
+ood_massive_en_312,it's too dark here,en,iot_hue_lighton,massive_ood,ood_massive_312,hors_voyage
+ood_massive_msa_312,مره ظلام هنا,msa,iot_hue_lighton,massive_ood,ood_massive_312,hors_voyage
+ood_massive_fr_3519,pouvons-nous allumer les lumières,fr,iot_hue_lightup,massive_ood,ood_massive_3519,hors_voyage
+ood_massive_en_3519,can we turn up the lights,en,iot_hue_lightup,massive_ood,ood_massive_3519,hors_voyage
+ood_massive_msa_3519,نقدر نزيد اللمبات,msa,iot_hue_lightup,massive_ood,ood_massive_3519,hors_voyage
+ood_massive_fr_5003,augmente la lumière,fr,iot_hue_lightup,massive_ood,ood_massive_5003,hors_voyage
+ood_massive_en_5003,increase the light,en,iot_hue_lightup,massive_ood,ood_massive_5003,hors_voyage
+ood_massive_msa_5003,ارفع الإضاءة,msa,iot_hue_lightup,massive_ood,ood_massive_5003,hors_voyage
+ood_massive_fr_1419,plus de lumière s'il vous plait,fr,iot_hue_lightup,massive_ood,ood_massive_1419,hors_voyage
+ood_massive_en_1419,more light please,en,iot_hue_lightup,massive_ood,ood_massive_1419,hors_voyage
+ood_massive_msa_1419,أبغى نور أكثر,msa,iot_hue_lightup,massive_ood,ood_massive_1419,hors_voyage
+ood_massive_fr_961,veuillez augmenter la luminosité dans cette chambre,fr,iot_hue_lightup,massive_ood,ood_massive_961,hors_voyage
+ood_massive_en_961,please increase the brightness in this room,en,iot_hue_lightup,massive_ood,ood_massive_961,hors_voyage
+ood_massive_msa_961,increase brightness in this room الحين,msa,iot_hue_lightup,massive_ood,ood_massive_961,hors_voyage
+ood_massive_fr_5228,veuillez éteindre la prise intelligente,fr,iot_wemo_off,massive_ood,ood_massive_5228,hors_voyage
+ood_massive_en_5228,please make the smart socket turn off,en,iot_wemo_off,massive_ood,ood_massive_5228,hors_voyage
+ood_massive_msa_5228,اجعل قابس ذكي تتحول لحالة الإطفاء من فضلك,msa,iot_wemo_off,massive_ood,ood_massive_5228,hors_voyage
+ood_massive_fr_4746,désactive la prise,fr,iot_wemo_off,massive_ood,ood_massive_4746,hors_voyage
+ood_massive_en_4746,deactivate the socket,en,iot_wemo_off,massive_ood,ood_massive_4746,hors_voyage
+ood_massive_msa_4746,عطل لي مأخذ التوصيل,msa,iot_wemo_off,massive_ood,ood_massive_4746,hors_voyage
+ood_massive_fr_3326,éteindre la prise,fr,iot_wemo_off,massive_ood,ood_massive_3326,hors_voyage
+ood_massive_en_3326,turn the plug off,en,iot_wemo_off,massive_ood,ood_massive_3326,hors_voyage
+ood_massive_msa_3326,أطفئ القابس إيقاف,msa,iot_wemo_off,massive_ood,ood_massive_3326,hors_voyage
+ood_massive_fr_5857,désactiver la prise intelligente,fr,iot_wemo_off,massive_ood,ood_massive_5857,hors_voyage
+ood_massive_en_5857,deactivate smart plug socket,en,iot_wemo_off,massive_ood,ood_massive_5857,hors_voyage
+ood_massive_msa_5857,عطل فيش الكهرباء,msa,iot_wemo_off,massive_ood,ood_massive_5857,hors_voyage
+ood_massive_fr_3024,allumer la prise,fr,iot_wemo_on,massive_ood,ood_massive_3024,hors_voyage
+ood_massive_en_3024,turn on plug,en,iot_wemo_on,massive_ood,ood_massive_3024,hors_voyage
+ood_massive_msa_3024,شغل الفيش,msa,iot_wemo_on,massive_ood,ood_massive_3024,hors_voyage
+ood_massive_fr_4618,activer la prise intelligente,fr,iot_wemo_on,massive_ood,ood_massive_4618,hors_voyage
+ood_massive_en_4618,enable smart socket,en,iot_wemo_on,massive_ood,ood_massive_4618,hors_voyage
+ood_massive_msa_4618,شغل الفيش الذكي,msa,iot_wemo_on,massive_ood,ood_massive_4618,hors_voyage
+ood_massive_fr_390,changer la prise de courant intelligente,fr,iot_wemo_on,massive_ood,ood_massive_390,hors_voyage
+ood_massive_en_390,switch the smart plug socket,en,iot_wemo_on,massive_ood,ood_massive_390,hors_voyage
+ood_massive_msa_390,شغل الفيش الذكي,msa,iot_wemo_on,massive_ood,ood_massive_390,hors_voyage
+ood_massive_fr_3184,arrêter de démarrer le jus,fr,iot_wemo_on,massive_ood,ood_massive_3184,hors_voyage
+ood_massive_en_3184,stop start the juice,en,iot_wemo_on,massive_ood,ood_massive_3184,hors_voyage
+ood_massive_msa_3184,توقف عن بدء العصير,msa,iot_wemo_on,massive_ood,ood_massive_3184,hors_voyage
+ood_massive_fr_11177,ajouter une montre-bracelet à la liste de courses,fr,lists_createoradd,massive_ood,ood_massive_11177,hors_voyage
+ood_massive_en_11177,add a wrist watch to the shopping list,en,lists_createoradd,massive_ood,ood_massive_11177,hors_voyage
+ood_massive_msa_11177,زيد ساعة اليد لقائمة التسوق,msa,lists_createoradd,massive_ood,ood_massive_11177,hors_voyage
+ood_massive_fr_10478,s'il vous plaît mettre du pain sur la liste d' épicerie,fr,lists_createoradd,massive_ood,ood_massive_10478,hors_voyage
+ood_massive_en_10478,please put bread on the grocery list,en,lists_createoradd,massive_ood,ood_massive_10478,hors_voyage
+ood_massive_msa_10478,زيد خبز على قائمة البقالة لو سمحت,msa,lists_createoradd,massive_ood,ood_massive_10478,hors_voyage
+ood_massive_fr_11158,fais moi une nouvelle checklist,fr,lists_createoradd,massive_ood,ood_massive_11158,hors_voyage
+ood_massive_en_11158,make me a new checklist,en,lists_createoradd,massive_ood,ood_massive_11158,hors_voyage
+ood_massive_msa_11158,اعمل قائمة تحقق جديدة,msa,lists_createoradd,massive_ood,ood_massive_11158,hors_voyage
+ood_massive_fr_10704,créer une nouvelle liste des idées brillantes,fr,lists_createoradd,massive_ood,ood_massive_10704,hors_voyage
+ood_massive_en_10704,create new list for brilliant ideas,en,lists_createoradd,massive_ood,ood_massive_10704,hors_voyage
+ood_massive_msa_10704,سوي قائمة جديدة للأفكار الحلوة,msa,lists_createoradd,massive_ood,ood_massive_10704,hors_voyage
+ood_massive_fr_11002,vérifie ma liste de choses à faire,fr,lists_query,massive_ood,ood_massive_11002,hors_voyage
+ood_massive_en_11002,check out my to do list,en,lists_query,massive_ood,ood_massive_11002,hors_voyage
+ood_massive_msa_11002,تأكد من قائمة المهام حقي,msa,lists_query,massive_ood,ood_massive_11002,hors_voyage
+ood_massive_fr_10829,quelle est la prochaine chose sur ma liste,fr,lists_query,massive_ood,ood_massive_10829,hors_voyage
+ood_massive_en_10829,what's next on my list,en,lists_query,massive_ood,ood_massive_10829,hors_voyage
+ood_massive_msa_10829,ايش فيه كمان على القائمة حقي,msa,lists_query,massive_ood,ood_massive_10829,hors_voyage
+ood_massive_fr_10518,quelles sont les listes disponibles,fr,lists_query,massive_ood,ood_massive_10518,hors_voyage
+ood_massive_en_10518,what lists are available,en,lists_query,massive_ood,ood_massive_10518,hors_voyage
+ood_massive_msa_10518,ايش القوائم الموجودة,msa,lists_query,massive_ood,ood_massive_10518,hors_voyage
+ood_massive_fr_10758,lire les objets de la liste de course,fr,lists_query,massive_ood,ood_massive_10758,hors_voyage
+ood_massive_en_10758,read shopping list items,en,lists_query,massive_ood,ood_massive_10758,hors_voyage
+ood_massive_msa_10758,اقرأ أغراض قائمة التسوق,msa,lists_query,massive_ood,ood_massive_10758,hors_voyage
+ood_massive_fr_11168,jette ma liste,fr,lists_remove,massive_ood,ood_massive_11168,hors_voyage
+ood_massive_en_11168,trash my list,en,lists_remove,massive_ood,ood_massive_11168,hors_voyage
+ood_massive_msa_11168,امسح القائمة حقي,msa,lists_remove,massive_ood,ood_massive_11168,hors_voyage
+ood_massive_fr_11199,supprimer ma liste de choses à faire,fr,lists_remove,massive_ood,ood_massive_11199,hors_voyage
+ood_massive_en_11199,remove my to do list,en,lists_remove,massive_ood,ood_massive_11199,hors_voyage
+ood_massive_msa_11199,احذف قائمة المهام حقي,msa,lists_remove,massive_ood,ood_massive_11199,hors_voyage
+ood_massive_fr_10859,supprimer cet événement de la liste,fr,lists_remove,massive_ood,ood_massive_10859,hors_voyage
+ood_massive_en_10859,remove that event from list,en,lists_remove,massive_ood,ood_massive_10859,hors_voyage
+ood_massive_msa_10859,أحذف هذا الحدث من القائمة,msa,lists_remove,massive_ood,ood_massive_10859,hors_voyage
+ood_massive_fr_11138,s'il te plaît supprime la liste,fr,lists_remove,massive_ood,ood_massive_11138,hors_voyage
+ood_massive_en_11138,please remove the list,en,lists_remove,massive_ood,ood_massive_11138,hors_voyage
+ood_massive_msa_11138,امسح القائمة لو سمحت,msa,lists_remove,massive_ood,ood_massive_11138,hors_voyage
+ood_massive_fr_3029,je déteste cette chanson,fr,music_dislikeness,massive_ood,ood_massive_3029,hors_voyage
+ood_massive_en_3029,i hate this song,en,music_dislikeness,massive_ood,ood_massive_3029,hors_voyage
+ood_massive_msa_3029,أكره ذي الأغنية,msa,music_dislikeness,massive_ood,ood_massive_3029,hors_voyage
+ood_massive_fr_1698,je n'aime pas cette chanson éteint la,fr,music_dislikeness,massive_ood,ood_massive_1698,hors_voyage
+ood_massive_en_1698,i don't like that song turn it off,en,music_dislikeness,massive_ood,ood_massive_1698,hors_voyage
+ood_massive_msa_1698,أنا لم تعجبني الاغنية قفلها,msa,music_dislikeness,massive_ood,ood_massive_1698,hors_voyage
+ood_massive_fr_3573,salut google cette chanson est trop bruyante,fr,music_dislikeness,massive_ood,ood_massive_3573,hors_voyage
+ood_massive_en_3573,hi google this song is too noisy,en,music_dislikeness,massive_ood,ood_massive_3573,hors_voyage
+ood_massive_msa_3573,هاي جوجل هذل الأغنية صاخبة جدا,msa,music_dislikeness,massive_ood,ood_massive_3573,hors_voyage
+ood_massive_fr_3113,je déteste cette chanson s'il te plaît souviens-toi de ça pour que je n'écoute plus jamais cette chanson,fr,music_dislikeness,massive_ood,ood_massive_3113,hors_voyage
+ood_massive_en_3113,i hate this song please remember that so that i don't hear this song ever again,en,music_dislikeness,massive_ood,ood_massive_3113,hors_voyage
+ood_massive_msa_3113,اكره هذي الاغنية مابغى اسمعها ثانية,msa,music_dislikeness,massive_ood,ood_massive_3113,hors_voyage
+ood_massive_fr_6109,enregistre l'avis sur la chanson,fr,music_likeness,massive_ood,ood_massive_6109,hors_voyage
+ood_massive_en_6109,store opinion on song,en,music_likeness,massive_ood,ood_massive_6109,hors_voyage
+ood_massive_msa_6109,حمل أحبك جداً على song,msa,music_likeness,massive_ood,ood_massive_6109,hors_voyage
+ood_massive_fr_4279,j' aime les meilleures musique quarante,fr,music_likeness,massive_ood,ood_massive_4279,hors_voyage
+ood_massive_en_4279,i like top forty music,en,music_likeness,massive_ood,ood_massive_4279,hors_voyage
+ood_massive_msa_4279,انا الأعلى من أربعون موسيقى,msa,music_likeness,massive_ood,ood_massive_4279,hors_voyage
+ood_massive_fr_1527,rappelle moi que je aime cette chanson,fr,music_likeness,massive_ood,ood_massive_1527,hors_voyage
+ood_massive_en_1527,remind me that i like that song,en,music_likeness,massive_ood,ood_massive_1527,hors_voyage
+ood_massive_msa_1527,ذكريني انا هذه,msa,music_likeness,massive_ood,ood_massive_1527,hors_voyage
+ood_massive_fr_2400,n'est-ce pas une belle chanson garde-la pour moi s'il te plaît,fr,music_likeness,massive_ood,ood_massive_2400,hors_voyage
+ood_massive_en_2400,isn't it a lovely song please save this for me,en,music_likeness,massive_ood,ood_massive_2400,hors_voyage
+ood_massive_msa_2400,this,msa,music_likeness,massive_ood,ood_massive_2400,hors_voyage
+ood_massive_fr_1331,quelle est cette chanson,fr,music_query,massive_ood,ood_massive_1331,hors_voyage
+ood_massive_en_1331,whose song is this,en,music_query,massive_ood,ood_massive_1331,hors_voyage
+ood_massive_msa_1331,هذي اغنية,msa,music_query,massive_ood,ood_massive_1331,hors_voyage
+ood_massive_fr_1883,quel est le titre de cette chanson,fr,music_query,massive_ood,ood_massive_1883,hors_voyage
+ood_massive_en_1883,what is the name of that song,en,music_query,massive_ood,ood_massive_1883,hors_voyage
+ood_massive_msa_1883,وش اسم هذيك الأغنية,msa,music_query,massive_ood,ood_massive_1883,hors_voyage
+ood_massive_fr_5514,donne moi le nom et le type de cette musique,fr,music_query,massive_ood,ood_massive_5514,hors_voyage
+ood_massive_en_5514,give me name and type of this music,en,music_query,massive_ood,ood_massive_5514,hors_voyage
+ood_massive_msa_5514,الموسيقى هذا,msa,music_query,massive_ood,ood_massive_5514,hors_voyage
+ood_massive_fr_3846,quel type de musique je aime,fr,music_query,massive_ood,ood_massive_3846,hors_voyage
+ood_massive_en_3846,what type of music do i enjoy,en,music_query,massive_ood,ood_massive_3846,hors_voyage
+ood_massive_msa_3846,موسيقى,msa,music_query,massive_ood,ood_massive_3846,hors_voyage
+ood_massive_fr_2961,répète tout,fr,music_settings,massive_ood,ood_massive_2961,hors_voyage
+ood_massive_en_2961,repeat all,en,music_settings,massive_ood,ood_massive_2961,hors_voyage
+ood_massive_msa_2961,كرر الكل,msa,music_settings,massive_ood,ood_massive_2961,hors_voyage
+ood_massive_fr_5153,répète la dernière chanson s'il vous plaît,fr,music_settings,massive_ood,ood_massive_5153,hors_voyage
+ood_massive_en_5153,please repeat the last song,en,music_settings,massive_ood,ood_massive_5153,hors_voyage
+ood_massive_msa_5153,كرر آخر أغنية من فضلك,msa,music_settings,massive_ood,ood_massive_5153,hors_voyage
+ood_massive_fr_5107,google mélange la playlist,fr,music_settings,massive_ood,ood_massive_5107,hors_voyage
+ood_massive_en_5107,google shuffle playlist,en,music_settings,massive_ood,ood_massive_5107,hors_voyage
+ood_massive_msa_5107,جوجل اخلط قايمة الأغاني,msa,music_settings,massive_ood,ood_massive_5107,hors_voyage
+ood_massive_fr_5068,s'il te plaît mets cette playlist en lecture aléatoire,fr,music_settings,massive_ood,ood_massive_5068,hors_voyage
+ood_massive_en_5068,please put this playlist on shuffle,en,music_settings,massive_ood,ood_massive_5068,hors_voyage
+ood_massive_msa_5068,عشوائي,msa,music_settings,massive_ood,ood_massive_5068,hors_voyage
+ood_massive_fr_2201,c. n. n. titres,fr,news_query,massive_ood,ood_massive_2201,hors_voyage
+ood_massive_en_2201,c. n. n. headlines,en,news_query,massive_ood,ood_massive_2201,hors_voyage
+ood_massive_msa_2201,عناوين الجزيرة,msa,news_query,massive_ood,ood_massive_2201,hors_voyage
+ood_massive_fr_1424,tiens moi au courant des nouvelles élection,fr,news_query,massive_ood,ood_massive_1424,hors_voyage
+ood_massive_en_1424,let me know about election new,en,news_query,massive_ood,ood_massive_1424,hors_voyage
+ood_massive_msa_1424,خليني أعرف عن أخبار الانتخابات,msa,news_query,massive_ood,ood_massive_1424,hors_voyage
+ood_massive_fr_4885,quelles sont les nouvelles en afrique,fr,news_query,massive_ood,ood_massive_4885,hors_voyage
+ood_massive_en_4885,what's the news about in africa,en,news_query,massive_ood,ood_massive_4885,hors_voyage
+ood_massive_msa_4885,ما الجديد في أفريقيا,msa,news_query,massive_ood,ood_massive_4885,hors_voyage
+ood_massive_fr_4666,c. n. n. nouvelles,fr,news_query,massive_ood,ood_massive_4666,hors_voyage
+ood_massive_en_4666,c. n. n. news,en,news_query,massive_ood,ood_massive_4666,hors_voyage
+ood_massive_msa_4666,أخبار الجزيرة,msa,news_query,massive_ood,ood_massive_4666,hors_voyage
+ood_massive_fr_9686,reprends l'agent secret,fr,play_audiobook,massive_ood,ood_massive_9686,hors_voyage
+ood_massive_en_9686,resume the art of war,en,play_audiobook,massive_ood,ood_massive_9686,hors_voyage
+ood_massive_msa_9686,كمل قراية فن الحرب,msa,play_audiobook,massive_ood,ood_massive_9686,hors_voyage
+ood_massive_fr_9876,continuer avec mon livre audio s'il te plait,fr,play_audiobook,massive_ood,ood_massive_9876,hors_voyage
+ood_massive_en_9876,continue with my audiobook please,en,play_audiobook,massive_ood,ood_massive_9876,hors_voyage
+ood_massive_msa_9876,أكمل مع كتاب أغاني الخاص بي,msa,play_audiobook,massive_ood,ood_massive_9876,hors_voyage
+ood_massive_fr_9675,pouvez-vous jouer ma préférée livre audio de l'agent secret,fr,play_audiobook,massive_ood,ood_massive_9675,hors_voyage
+ood_massive_en_9675,can you play my favorite audio book of king kong,en,play_audiobook,massive_ood,ood_massive_9675,hors_voyage
+ood_massive_msa_9675,my favorite audio book king kong,msa,play_audiobook,massive_ood,ood_massive_9675,hors_voyage
+ood_massive_fr_9906,lire ce livre audio,fr,play_audiobook,massive_ood,ood_massive_9906,hors_voyage
+ood_massive_en_9906,play this audiobook,en,play_audiobook,massive_ood,ood_massive_9906,hors_voyage
+ood_massive_msa_9906,شغل هذا الكتاب الصوتي,msa,play_audiobook,massive_ood,ood_massive_9906,hors_voyage
+ood_massive_fr_10272,joue au solitaire ouvert avec moi,fr,play_game,massive_ood,ood_massive_10272,hors_voyage
+ood_massive_en_10272,open solitaire play with me,en,play_game,massive_ood,ood_massive_10272,hors_voyage
+ood_massive_msa_10272,solitaire,msa,play_game,massive_ood,ood_massive_10272,hors_voyage
+ood_massive_fr_10284,démarre candy crush,fr,play_game,massive_ood,ood_massive_10284,hors_voyage
+ood_massive_en_10284,start candy crush,en,play_game,massive_ood,ood_massive_10284,hors_voyage
+ood_massive_msa_10284,شغل كاندي كراش,msa,play_game,massive_ood,ood_massive_10284,hors_voyage
+ood_massive_fr_10415,jouons au tic tac toe,fr,play_game,massive_ood,ood_massive_10415,hors_voyage
+ood_massive_en_10415,lets play tic tac toe,en,play_game,massive_ood,ood_massive_10415,hors_voyage
+ood_massive_msa_10415,tic tac toe,msa,play_game,massive_ood,ood_massive_10415,hors_voyage
+ood_massive_fr_10285,s'il te plait joue à clash of clans,fr,play_game,massive_ood,ood_massive_10285,hors_voyage
+ood_massive_en_10285,please play clash of clans,en,play_game,massive_ood,ood_massive_10285,hors_voyage
+ood_massive_msa_10285,من فضلك شغل فيفا,msa,play_game,massive_ood,ood_massive_10285,hors_voyage
+ood_massive_fr_5656,joues moi la musique de jacques brel,fr,play_music,massive_ood,ood_massive_5656,hors_voyage
+ood_massive_en_5656,play for me the music by michael jackson,en,play_music,massive_ood,ood_massive_5656,hors_voyage
+ood_massive_msa_5656,music by michael jackson,msa,play_music,massive_ood,ood_massive_5656,hors_voyage
+ood_massive_fr_4691,pouvez-vous jouer la chanson de phoenix,fr,play_music,massive_ood,ood_massive_4691,hors_voyage
+ood_massive_en_4691,can you play a song by aerosmith,en,play_music,massive_ood,ood_massive_4691,hors_voyage
+ood_massive_msa_4691,ممكن تشغلي أغنية لكاظم الساهر,msa,play_music,massive_ood,ood_massive_4691,hors_voyage
+ood_massive_fr_2935,joue ma playlist de country,fr,play_music,massive_ood,ood_massive_2935,hors_voyage
+ood_massive_en_2935,play my country playlist,en,play_music,massive_ood,ood_massive_2935,hors_voyage
+ood_massive_msa_2935,شغل قائمة الأغاني الخاصة بي,msa,play_music,massive_ood,ood_massive_2935,hors_voyage
+ood_massive_fr_4003,il est temps d'écouter un peu de céline dion,fr,play_music,massive_ood,ood_massive_4003,hors_voyage
+ood_massive_en_4003,time to hear me some blake shelton,en,play_music,massive_ood,ood_massive_4003,hors_voyage
+ood_massive_msa_4003,وقت انك تشغلي شوية اغاني ل محمد عبده,msa,play_music,massive_ood,ood_massive_4003,hors_voyage
+ood_massive_fr_11287,ouvrir le podcast par céline dion,fr,play_podcasts,massive_ood,ood_massive_11287,hors_voyage
+ood_massive_en_11287,open podcast by the young turks,en,play_podcasts,massive_ood,ood_massive_11287,hors_voyage
+ood_massive_msa_11287,افتح بودكاست على هواها سعودي,msa,play_podcasts,massive_ood,ood_massive_11287,hors_voyage
+ood_massive_fr_11463,montre moi les podcasts les mieux notés,fr,play_podcasts,massive_ood,ood_massive_11463,hors_voyage
+ood_massive_en_11463,show me the top rated podcasts,en,play_podcasts,massive_ood,ood_massive_11463,hors_voyage
+ood_massive_msa_11463,أظهر بودكاست الأكثر تقييمًأ,msa,play_podcasts,massive_ood,ood_massive_11463,hors_voyage
+ood_massive_fr_11461,joue ce podcast s'il vous plaît,fr,play_podcasts,massive_ood,ood_massive_11461,hors_voyage
+ood_massive_en_11461,play that podcast please,en,play_podcasts,massive_ood,ood_massive_11461,hors_voyage
+ood_massive_msa_11461,that podcast,msa,play_podcasts,massive_ood,ood_massive_11461,hors_voyage
+ood_massive_fr_11508,aller au dernier épisode,fr,play_podcasts,massive_ood,ood_massive_11508,hors_voyage
+ood_massive_en_11508,go to the last episode,en,play_podcasts,massive_ood,ood_massive_11508,hors_voyage
+ood_massive_msa_11508,روح الحلقة الأخيرة,msa,play_podcasts,massive_ood,ood_massive_11508,hors_voyage
+ood_massive_fr_9510,régler la fréquence de la radio,fr,play_radio,massive_ood,ood_massive_9510,hors_voyage
+ood_massive_en_9510,set frequency of the radio,en,play_radio,massive_ood,ood_massive_9510,hors_voyage
+ood_massive_msa_9510,اضبط تردد الراديو,msa,play_radio,massive_ood,ood_massive_9510,hors_voyage
+ood_massive_fr_9333,capter la radio nrj,fr,play_radio,massive_ood,ood_massive_9333,hors_voyage
+ood_massive_en_9333,turn on the radio to ten fifty three,en,play_radio,massive_ood,ood_massive_9333,hors_voyage
+ood_massive_msa_9333,راديو عشرة وثلاثة وخمسون,msa,play_radio,massive_ood,ood_massive_9333,hors_voyage
+ood_massive_fr_9528,allume n. p. r. et joue-les sur mes haut-parleurs,fr,play_radio,massive_ood,ood_massive_9528,hors_voyage
+ood_massive_en_9528,turn on some n. p. r. and play them out of my speakers,en,play_radio,massive_ood,ood_massive_9528,hors_voyage
+ood_massive_msa_9528,n. p. r. and play them out of my speakers,msa,play_radio,massive_ood,ood_massive_9528,hors_voyage
+ood_massive_fr_9201,s'il vous plaît commence radio,fr,play_radio,massive_ood,ood_massive_9201,hors_voyage
+ood_massive_en_9201,please start radio,en,play_radio,massive_ood,ood_massive_9201,hors_voyage
+ood_massive_msa_9201,radio,msa,play_radio,massive_ood,ood_massive_9201,hors_voyage
+ood_massive_fr_14998,pouvez-vous s'il vous plaît décrire l'iphone sept,fr,qa_definition,massive_ood,ood_massive_14998,hors_voyage
+ood_massive_en_14998,can you please describe the iphone seven,en,qa_definition,massive_ood,ood_massive_14998,hors_voyage
+ood_massive_msa_14998,من فضلك صف لي آيفون سبعة,msa,qa_definition,massive_ood,ood_massive_14998,hors_voyage
+ood_massive_fr_15086,que signifie ce mot,fr,qa_definition,massive_ood,ood_massive_15086,hors_voyage
+ood_massive_en_15086,what does this word means,en,qa_definition,massive_ood,ood_massive_15086,hors_voyage
+ood_massive_msa_15086,وش تعني هذي الكلمة,msa,qa_definition,massive_ood,ood_massive_15086,hors_voyage
+ood_massive_fr_13238,synonymes,fr,qa_definition,massive_ood,ood_massive_13238,hors_voyage
+ood_massive_en_13238,synonyms,en,qa_definition,massive_ood,ood_massive_13238,hors_voyage
+ood_massive_msa_13238,المرادفات,msa,qa_definition,massive_ood,ood_massive_13238,hors_voyage
+ood_massive_fr_14999,décrivez un smart t de cinquante pouces intelligent t. v.,fr,qa_definition,massive_ood,ood_massive_14999,hors_voyage
+ood_massive_en_14999,describe a fifty inch smart t. v.,en,qa_definition,massive_ood,ood_massive_14999,hors_voyage
+ood_massive_msa_14999,وصف تلفاز بطول خمسين إنش,msa,qa_definition,massive_ood,ood_massive_14999,hors_voyage
+ood_massive_fr_14471,histoire de jacques chirac,fr,qa_factoid,massive_ood,ood_massive_14471,hors_voyage
+ood_massive_en_14471,history of abraham lincoln,en,qa_factoid,massive_ood,ood_massive_14471,hors_voyage
+ood_massive_msa_14471,تاريخ صدام حسين,msa,qa_factoid,massive_ood,ood_massive_14471,hors_voyage
+ood_massive_fr_15116,vérifié la récente actualité dédié à une personne,fr,qa_factoid,massive_ood,ood_massive_15116,hors_voyage
+ood_massive_en_15116,check recent news on someone,en,qa_factoid,massive_ood,ood_massive_15116,hors_voyage
+ood_massive_msa_15116,تحقق من الأخبار الأخيرة عن شخص ما,msa,qa_factoid,massive_ood,ood_massive_15116,hors_voyage
+ood_massive_fr_13761,qu'est-ce qu'un parsec,fr,qa_factoid,massive_ood,ood_massive_13761,hors_voyage
+ood_massive_en_13761,what's a parsec,en,qa_factoid,massive_ood,ood_massive_13761,hors_voyage
+ood_massive_msa_13761,ما هو فرسخ,msa,qa_factoid,massive_ood,ood_massive_13761,hors_voyage
+ood_massive_fr_14793,quand est date de naissance de francis,fr,qa_factoid,massive_ood,ood_massive_14793,hors_voyage
+ood_massive_en_14793,when is elvis birthday,en,qa_factoid,massive_ood,ood_massive_14793,hors_voyage
+ood_massive_msa_14793,متى عيد ميلاد رابح,msa,qa_factoid,massive_ood,ood_massive_14793,hors_voyage
+ood_massive_fr_13293,je dois trouver ce pourcentage,fr,qa_maths,massive_ood,ood_massive_13293,hors_voyage
+ood_massive_en_13293,i need to figure out this percentage,en,qa_maths,massive_ood,ood_massive_13293,hors_voyage
+ood_massive_msa_13293,أنا بحاجة لمعرفة هذه النسبة المئوية,msa,qa_maths,massive_ood,ood_massive_13293,hors_voyage
+ood_massive_fr_13047,solution pour quatre-vingt-un divisé par neuf,fr,qa_maths,massive_ood,ood_massive_13047,hors_voyage
+ood_massive_en_13047,solution for eighty one divided by nine,en,qa_maths,massive_ood,ood_massive_13047,hors_voyage
+ood_massive_msa_13047,حل واحد وثمانين تقسيم تسعة,msa,qa_maths,massive_ood,ood_massive_13047,hors_voyage
+ood_massive_fr_13199,tu connais les maths,fr,qa_maths,massive_ood,ood_massive_13199,hors_voyage
+ood_massive_en_13199,do you know math,en,qa_maths,massive_ood,ood_massive_13199,hors_voyage
+ood_massive_msa_13199,تفهم في الرياضيات,msa,qa_maths,massive_ood,ood_massive_13199,hors_voyage
+ood_massive_fr_13359,combien font douze plus cent quatre vingt seize,fr,qa_maths,massive_ood,ood_massive_13359,hors_voyage
+ood_massive_en_13359,what is twelve plus one hundred and ninety six,en,qa_maths,massive_ood,ood_massive_13359,hors_voyage
+ood_massive_msa_13359,ما هو اثنا عشر زائد مائة وستة وتسعون,msa,qa_maths,massive_ood,ood_massive_13359,hors_voyage
+ood_massive_fr_13857,je veux connaitre les stocks amazon,fr,qa_stock,massive_ood,ood_massive_13857,hors_voyage
+ood_massive_en_13857,i want to know the stocks of amazon,en,qa_stock,massive_ood,ood_massive_13857,hors_voyage
+ood_massive_msa_13857,أبغى أعرف أسهم ارامكو,msa,qa_stock,massive_ood,ood_massive_13857,hors_voyage
+ood_massive_fr_14494,quelle est la valeur des actions d'i. b. m.,fr,qa_stock,massive_ood,ood_massive_14494,hors_voyage
+ood_massive_en_14494,what is i. b. m.'s stock worth,en,qa_stock,massive_ood,ood_massive_14494,hors_voyage
+ood_massive_msa_14494,كم يعادل سهم كارفور,msa,qa_stock,massive_ood,ood_massive_14494,hors_voyage
+ood_massive_fr_681,tiens moi au courant prix du marché d'approvisionnement,fr,qa_stock,massive_ood,ood_massive_681,hors_voyage
+ood_massive_en_681,keep me updated on stock market prices,en,qa_stock,massive_ood,ood_massive_681,hors_voyage
+ood_massive_msa_681,أطلعني على أسعار سوق البورصة,msa,qa_stock,massive_ood,ood_massive_681,hors_voyage
+ood_massive_fr_14965,quel est le taux en vigueur pour le stock de wells fargo,fr,qa_stock,massive_ood,ood_massive_14965,hors_voyage
+ood_massive_en_14965,what is the going rate for wells fargo stock,en,qa_stock,massive_ood,ood_massive_14965,hors_voyage
+ood_massive_msa_14965,ما هو المعدل السائد لمخزون كارفور,msa,qa_stock,massive_ood,ood_massive_14965,hors_voyage
+ood_massive_fr_12080,s'il te plaît vérifie les films diffusés dans les cinémas proches de moi,fr,recommendation_movies,massive_ood,ood_massive_12080,hors_voyage
+ood_massive_en_12080,please check on the movies playing in theaters nearby,en,recommendation_movies,massive_ood,ood_massive_12080,hors_voyage
+ood_massive_msa_12080,لو سمحت شوف وش الأفلام اللي تنعرض في الصالات القريبة,msa,recommendation_movies,massive_ood,ood_massive_12080,hors_voyage
+ood_massive_fr_11736,est-ce que la fille au sous sol est un bon film,fr,recommendation_movies,massive_ood,ood_massive_11736,hors_voyage
+ood_massive_en_11736,is swat a good movie,en,recommendation_movies,massive_ood,ood_massive_11736,hors_voyage
+ood_massive_msa_11736,فيلم ظلال الصمت حلو ولا لا,msa,recommendation_movies,massive_ood,ood_massive_11736,hors_voyage
+ood_massive_fr_11862,recommande un film pour moi,fr,recommendation_movies,massive_ood,ood_massive_11862,hors_voyage
+ood_massive_en_11862,recommend a movie for me,en,recommendation_movies,massive_ood,ood_massive_11862,hors_voyage
+ood_massive_msa_11862,اختار فيلم لي,msa,recommendation_movies,massive_ood,ood_massive_11862,hors_voyage
+ood_massive_fr_13181,vérifie tous les prix des salles de cinéma et la disponibilité d'un film nouvellement sorti dans ma région,fr,recommendation_movies,massive_ood,ood_massive_13181,hors_voyage
+ood_massive_en_13181,check for all the movie theater prices and availability for a newly released movie in my location,en,recommendation_movies,massive_ood,ood_massive_13181,hors_voyage
+ood_massive_msa_13181,تحقق من أسعار كل دور السينما وإن كانت تعرض أفلام جيدة في موقعي,msa,recommendation_movies,massive_ood,ood_massive_13181,hors_voyage
+ood_massive_fr_15365,envoyer une plainte à sony à propos de ce t. v. qui a cessé de fonctionner,fr,social_post,massive_ood,ood_massive_15365,hors_voyage
+ood_massive_en_15365,send a complaint to sony about this t. v. that quit working,en,social_post,massive_ood,ood_massive_15365,hors_voyage
+ood_massive_msa_15365,أرسل شكوى إلى سوني بخصوص هذا الأمر تلفاز توقف عن العمل,msa,social_post,massive_ood,ood_massive_15365,hors_voyage
+ood_massive_fr_15570,je veux voir le gestionnaire twitter de samsung,fr,social_post,massive_ood,ood_massive_15570,hors_voyage
+ood_massive_en_15570,i want to see the twitter handler of samsung,en,social_post,massive_ood,ood_massive_15570,hors_voyage
+ood_massive_msa_15570,أريد شوف مستخدم تويتر من سامسونغ,msa,social_post,massive_ood,ood_massive_15570,hors_voyage
+ood_massive_fr_15271,poste ceci sur mon facebook l. o. l.,fr,social_post,massive_ood,ood_massive_15271,hors_voyage
+ood_massive_en_15271,post this to my facebook l. o. l.,en,social_post,massive_ood,ood_massive_15271,hors_voyage
+ood_massive_msa_15271,بعد هذا على فيسبوك الخاص بي لول,msa,social_post,massive_ood,ood_massive_15271,hors_voyage
+ood_massive_fr_15639,tweete pour moi la plainte concernant l'étouffement du drainage,fr,social_post,massive_ood,ood_massive_15639,hors_voyage
+ood_massive_en_15639,tweet for me the complaint about drainage choke up,en,social_post,massive_ood,ood_massive_15639,hors_voyage
+ood_massive_msa_15639,غردلي شكوه بخصوص انسداد الماء,msa,social_post,massive_ood,ood_massive_15639,hors_voyage
+ood_massive_fr_15281,instagram,fr,social_query,massive_ood,ood_massive_15281,hors_voyage
+ood_massive_en_15281,instagram,en,social_query,massive_ood,ood_massive_15281,hors_voyage
+ood_massive_msa_15281,انستغرام,msa,social_query,massive_ood,ood_massive_15281,hors_voyage
+ood_massive_fr_15425,est-ce que quelqu'un s'est fiancé ou a accouché parmi mes amis en ligne,fr,social_query,massive_ood,ood_massive_15425,hors_voyage
+ood_massive_en_15425,did anyone get engaged or give birth among my online friends,en,social_query,massive_ood,ood_massive_15425,hors_voyage
+ood_massive_msa_15425,فيه احد انخطب ولا جاه ولد من اصحابي الاونلاين,msa,social_query,massive_ood,ood_massive_15425,hors_voyage
+ood_massive_fr_15227,quelle est la tendance sur twitter,fr,social_query,massive_ood,ood_massive_15227,hors_voyage
+ood_massive_en_15227,what is trending on twitter,en,social_query,massive_ood,ood_massive_15227,hors_voyage
+ood_massive_msa_15227,ايش السردة على تويتر,msa,social_query,massive_ood,ood_massive_15227,hors_voyage
+ood_massive_fr_15201,quelle est la tendance sur twitter,fr,social_query,massive_ood,ood_massive_15201,hors_voyage
+ood_massive_en_15201,what's trending on twitter,en,social_query,massive_ood,ood_massive_15201,hors_voyage
+ood_massive_msa_15201,ما هو سرد الشائع على تويتر,msa,social_query,massive_ood,ood_massive_15201,hors_voyage
+ood_massive_fr_3067,commande moi livraison de mcdonald,fr,takeaway_order,massive_ood,ood_massive_3067,hors_voyage
+ood_massive_en_3067,order me postmates of mcdonald,en,takeaway_order,massive_ood,ood_massive_3067,hors_voyage
+ood_massive_msa_3067,postmates of mcdonald,msa,takeaway_order,massive_ood,ood_massive_3067,hors_voyage
+ood_massive_fr_1627,sélection de restaurants,fr,takeaway_order,massive_ood,ood_massive_1627,hors_voyage
+ood_massive_en_1627,selection of restaurants,en,takeaway_order,massive_ood,ood_massive_1627,hors_voyage
+ood_massive_msa_1627,مطاعم,msa,takeaway_order,massive_ood,ood_massive_1627,hors_voyage
+ood_massive_fr_4616,commande une grande pizza à la poêle au jambon et aux champignons de chez pizza hut,fr,takeaway_order,massive_ood,ood_massive_4616,hors_voyage
+ood_massive_en_4616,order a large pan pizza with ham and mushrooms from pizza hut,en,takeaway_order,massive_ood,ood_massive_4616,hors_voyage
+ood_massive_msa_4616,اطلب بيتزا كبير بلحم البقر والخضار من pizza hut,msa,takeaway_order,massive_ood,ood_massive_4616,hors_voyage
+ood_massive_fr_4575,je veux commander des plats à emporter,fr,takeaway_order,massive_ood,ood_massive_4575,hors_voyage
+ood_massive_en_4575,i want to order some take-out food,en,takeaway_order,massive_ood,ood_massive_4575,hors_voyage
+ood_massive_msa_4575,بعض توصيل اكل,msa,takeaway_order,massive_ood,ood_massive_4575,hors_voyage
+ood_massive_fr_51,olly liste les options de livraison les plus cotées pour la nourriture chinoise,fr,takeaway_query,massive_ood,ood_massive_51,hors_voyage
+ood_massive_en_51,olly list most rated delivery options for chinese food,en,takeaway_query,massive_ood,ood_massive_51,hors_voyage
+ood_massive_msa_51,توصيل صيني,msa,takeaway_query,massive_ood,ood_massive_51,hors_voyage
+ood_massive_fr_4934,à quelle heure ma commande de domino's doit-elle arriver,fr,takeaway_query,massive_ood,ood_massive_4934,hors_voyage
+ood_massive_en_4934,what time is my domino's order expected to arrive,en,takeaway_query,massive_ood,ood_massive_4934,hors_voyage
+ood_massive_msa_4934,domino's طلب,msa,takeaway_query,massive_ood,ood_massive_4934,hors_voyage
+ood_massive_fr_2844,comment se passe la livraison du restaurant,fr,takeaway_query,massive_ood,ood_massive_2844,hors_voyage
+ood_massive_en_2844,how's the restaurant's delivery going,en,takeaway_query,massive_ood,ood_massive_2844,hors_voyage
+ood_massive_msa_2844,المطعم توصيل,msa,takeaway_query,massive_ood,ood_massive_2844,hors_voyage
+ood_massive_fr_4064,est-ce que cet endroit fait des plats à emporter,fr,takeaway_query,massive_ood,ood_massive_4064,hors_voyage
+ood_massive_en_4064,does this place do takeaway,en,takeaway_query,massive_ood,ood_massive_4064,hors_voyage
+ood_massive_msa_4064,المكان فيه طلبيات خارجية,msa,takeaway_query,massive_ood,ood_massive_4064,hors_voyage
