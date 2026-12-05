@@ -58,5 +58,21 @@
 
 &#x20; kNN no better than OCSVM; hard negatives remain hard (43 %). Caveats: 1 split, no Arabizi negatives yet.
 
+\## Real users (2026-12-05) — 28 form respondents, 142 sentences, human-verified labels
 
+\- Labels: form rows pre-labelled by LLM + annotator's own, all verified by the annotator (142/142).
+
+&#x20; Frequent confusion: meilleure\_periode vs meteo\_prevision (9 corrections). 16 answers hors\_voyage (11 %).
+
+\- Module 1 on test (301, incl. \~125 real Arabizi): generated tn\_lat 100 % vs real tn\_lat \~92 % for both
+
+&#x20; TF-IDF and char-CNN. Errors: French/English code-switching, very short queries, mixed scripts,
+
+&#x20; debatable labels ("Prix 1TND en USD" = French?).
+
+\- Module 2: real Tunisian off-topic rejected only 25 % (4/16) by the best method (MiniLM+logreg),
+
+&#x20; 0 % by TF-IDF+logreg. Hypothesis: shortcut "Arabizi => travel" (no Arabizi negatives in training).
+
+&#x20; Small n (16). Fix to test: Arabizi negatives (TUNIZI) in training, form kept in test.
 

@@ -154,7 +154,7 @@ def main():
     ap.add_argument("--data-dir", type=Path, default=Path("data/processed"))
     ap.add_argument("--ood", type=Path, nargs="+",
                     default=[Path("data/interim/ood_massive.csv"), Path("data/interim/ood_madar.csv"),
-                             Path("data/processed/ood_form.csv")])
+                             Path("data/interim/ood_tunizi.csv"), Path("data/processed/ood_form.csv")])
     ap.add_argument("--embeddings", choices=["tfidf", "minilm", "both"], default="both")
     ap.add_argument("--min-kept", type=float, default=0.90, help="minimum share of travel queries kept (val)")
     ap.add_argument("--report", type=Path, default=Path("reports/travel_filter.txt"))
