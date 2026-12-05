@@ -6,3 +6,4 @@ __pycache__/
 data/interim/madar_pool.csv
 data/interim/annotation_sheet.csv
 data/raw/form_responses.csv
+data/processed/*.csv

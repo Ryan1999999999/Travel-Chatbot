@@ -1,0 +1,53 @@
+TF-IDF char 1-4 grams + logistic regression | 7913 features | trained in 0.2 s on 871 queries
+
+===== VAL (179 queries) =====
+accuracy: 0.994   |   0.053 ms per query
+              precision    recall  f1-score   support
+
+          fr      1.000     1.000     1.000        36
+          en      1.000     1.000     1.000        36
+         msa      1.000     0.973     0.986        37
+       tn_ar      0.974     1.000     0.987        37
+      tn_lat      1.000     1.000     1.000        33
+
+    accuracy                          0.994       179
+   macro avg      0.995     0.995     0.995       179
+weighted avg      0.995     0.994     0.994       179
+
+confusion matrix:
+             pred_fr  pred_en  pred_msa  pred_tn_ar  pred_tn_lat
+true_fr           36        0         0           0            0
+true_en            0       36         0           0            0
+true_msa           0        0        36           1            0
+true_tn_ar         0        0         0          37            0
+true_tn_lat        0        0         0           0           33
+
+errors (1):
+                          text lang  pred source
+ما متوسط درجة الحرارة في سوسة؟  msa tn_ar    llm
+
+===== TEST (175 queries) =====
+accuracy: 0.994   |   0.059 ms per query
+              precision    recall  f1-score   support
+
+          fr      1.000     1.000     1.000        36
+          en      1.000     1.000     1.000        35
+         msa      0.973     1.000     0.986        36
+       tn_ar      1.000     0.972     0.986        36
+      tn_lat      1.000     1.000     1.000        32
+
+    accuracy                          0.994       175
+   macro avg      0.995     0.994     0.994       175
+weighted avg      0.994     0.994     0.994       175
+
+confusion matrix:
+             pred_fr  pred_en  pred_msa  pred_tn_ar  pred_tn_lat
+true_fr           36        0         0           0            0
+true_en            0       35         0           0            0
+true_msa           0        0        36           0            0
+true_tn_ar         0        0         1          35            0
+true_tn_lat        0        0         0           0           32
+
+errors (1):
+                  text  lang pred      source
+أوروبا العطلة سيف سنة. tn_ar  msa madar_tunis
