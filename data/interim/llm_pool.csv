@@ -1,0 +1,166 @@
+﻿id,text,lang,category,subcategory,entities,source,group_id,verified
+llm_fr_climat_general_01,Quel est le climat à Tozeur en général ?,fr,meteo_saison,climat_general,,llm,llm_climat_01,0
+llm_en_climat_general_01,What's the climate like in Tozeur?,en,meteo_saison,climat_general,,llm,llm_climat_01,0
+llm_msa_climat_general_01,ما هو مناخ توزر بشكل عام؟,msa,meteo_saison,climat_general,,llm,llm_climat_01,0
+llm_tn_ar_climat_general_01,كيفاش المناخ في توزر عموما؟,tn_ar,meteo_saison,climat_general,,llm,llm_climat_01,0
+llm_tn_lat_climat_general_01,kifech el climat f Tozeur 3omoman?,tn_lat,meteo_saison,climat_general,,llm,llm_climat_01,0
+llm_fr_climat_general_02,Il fait chaud toute l'année à Djerba ?,fr,meteo_saison,climat_general,,llm,llm_climat_02,0
+llm_en_climat_general_02,Is Djerba hot all year round?,en,meteo_saison,climat_general,,llm,llm_climat_02,0
+llm_msa_climat_general_02,هل الطقس حار في جربة طوال السنة؟,msa,meteo_saison,climat_general,,llm,llm_climat_02,0
+llm_tn_ar_climat_general_02,جربة ديما سخونة طول العام؟,tn_ar,meteo_saison,climat_general,,llm,llm_climat_02,0
+llm_tn_lat_climat_general_02,Djerba dima s5ouna tol el 3am?,tn_lat,meteo_saison,climat_general,,llm,llm_climat_02,0
+llm_fr_climat_general_03,Est-ce qu'il pleut beaucoup à Ain Draham d'habitude ?,fr,meteo_saison,climat_general,,llm,llm_climat_03,0
+llm_en_climat_general_03,Does it usually rain a lot in Ain Draham?,en,meteo_saison,climat_general,,llm,llm_climat_03,0
+llm_msa_climat_general_03,هل تمطر كثيرا عادة في عين دراهم؟,msa,meteo_saison,climat_general,,llm,llm_climat_03,0
+llm_tn_ar_climat_general_03,عين دراهم تصب فيها برشة مطر عادة؟,tn_ar,meteo_saison,climat_general,,llm,llm_climat_03,0
+llm_tn_lat_climat_general_03,Ain Draham tsob fiha barcha chta 3ada?,tn_lat,meteo_saison,climat_general,,llm,llm_climat_03,0
+llm_fr_climat_general_04,Les nuits sont froides dans le désert ?,fr,meteo_saison,climat_general,,llm,llm_climat_04,0
+llm_en_climat_general_04,Is the desert cold at night?,en,meteo_saison,climat_general,,llm,llm_climat_04,0
+llm_msa_climat_general_04,هل تكون الصحراء باردة في الليل؟,msa,meteo_saison,climat_general,,llm,llm_climat_04,0
+llm_tn_ar_climat_general_04,الصحراء تبرد في الليل؟,tn_ar,meteo_saison,climat_general,,llm,llm_climat_04,0
+llm_tn_lat_climat_general_04,sahra tobrod fel lil?,tn_lat,meteo_saison,climat_general,,llm,llm_climat_04,0
+llm_fr_climat_general_05,Le climat de Tabarka est humide ?,fr,meteo_saison,climat_general,,llm,llm_climat_05,0
+llm_en_climat_general_05,Is the climate in Tabarka humid?,en,meteo_saison,climat_general,,llm,llm_climat_05,0
+llm_msa_climat_general_05,هل مناخ طبرقة رطب؟,msa,meteo_saison,climat_general,,llm,llm_climat_05,0
+llm_tn_ar_climat_general_05,طبرقة الجو فيها رطب ولا لا؟,tn_ar,meteo_saison,climat_general,,llm,llm_climat_05,0
+llm_tn_lat_climat_general_05,Tabarka el jaw fiha rteb wala le?,tn_lat,meteo_saison,climat_general,,llm,llm_climat_05,0
+llm_fr_climat_general_06,Quelle est la température moyenne à Sousse ?,fr,meteo_saison,climat_general,,llm,llm_climat_06,0
+llm_en_climat_general_06,What's the average temperature in Sousse?,en,meteo_saison,climat_general,,llm,llm_climat_06,0
+llm_msa_climat_general_06,ما متوسط درجة الحرارة في سوسة؟,msa,meteo_saison,climat_general,,llm,llm_climat_06,0
+llm_tn_ar_climat_general_06,قداش الحرارة في سوسة في العادة؟,tn_ar,meteo_saison,climat_general,,llm,llm_climat_06,0
+llm_tn_lat_climat_general_06,9addech el 7rara f Sousse fel 3ada?,tn_lat,meteo_saison,climat_general,,llm,llm_climat_06,0
+llm_fr_climat_general_07,Il neige parfois en Tunisie ?,fr,meteo_saison,climat_general,,llm,llm_climat_07,0
+llm_en_climat_general_07,Does it ever snow in Tunisia?,en,meteo_saison,climat_general,,llm,llm_climat_07,0
+llm_msa_climat_general_07,هل يتساقط الثلج أحيانا في تونس؟,msa,meteo_saison,climat_general,,llm,llm_climat_07,0
+llm_tn_ar_climat_general_07,يصب الثلج في تونس ساعات؟,tn_ar,meteo_saison,climat_general,,llm,llm_climat_07,0
+llm_tn_lat_climat_general_07,ysob ethalj f tounes sa3at?,tn_lat,meteo_saison,climat_general,,llm,llm_climat_07,0
+llm_fr_climat_general_08,Le climat de Dubaï est sec ?,fr,meteo_saison,climat_general,,llm,llm_climat_08,0
+llm_en_climat_general_08,Is Dubai's climate dry?,en,meteo_saison,climat_general,,llm,llm_climat_08,0
+llm_msa_climat_general_08,هل مناخ دبي جاف؟,msa,meteo_saison,climat_general,,llm,llm_climat_08,0
+llm_tn_ar_climat_general_08,دبي الجو فيها ناشف؟,tn_ar,meteo_saison,climat_general,,llm,llm_climat_08,0
+llm_tn_lat_climat_general_08,Dubai el jaw fiha nachef?,tn_lat,meteo_saison,climat_general,,llm,llm_climat_08,0
+llm_fr_climat_general_09,Comment est le climat à Istanbul en général ?,fr,meteo_saison,climat_general,,llm,llm_climat_09,0
+llm_en_climat_general_09,What's Istanbul's climate usually like?,en,meteo_saison,climat_general,,llm,llm_climat_09,0
+llm_msa_climat_general_09,كيف هو المناخ في إسطنبول عادة؟,msa,meteo_saison,climat_general,,llm,llm_climat_09,0
+llm_tn_ar_climat_general_09,اسطنبول كيفاش الجو متاعها عادة؟,tn_ar,meteo_saison,climat_general,,llm,llm_climat_09,0
+llm_tn_lat_climat_general_09,Istanbul kifech jaw mte3ha 3ada?,tn_lat,meteo_saison,climat_general,,llm,llm_climat_09,0
+llm_fr_climat_general_10,Il y a beaucoup de vent à Bizerte d'habitude ?,fr,meteo_saison,climat_general,,llm,llm_climat_10,0
+llm_en_climat_general_10,Is Bizerte usually windy?,en,meteo_saison,climat_general,,llm,llm_climat_10,0
+llm_msa_climat_general_10,هل الرياح قوية في بنزرت عادة؟,msa,meteo_saison,climat_general,,llm,llm_climat_10,0
+llm_tn_ar_climat_general_10,بنزرت فيها برشة ريح ديما؟,tn_ar,meteo_saison,climat_general,,llm,llm_climat_10,0
+llm_tn_lat_climat_general_10,Bizerte fiha barcha rih dima?,tn_lat,meteo_saison,climat_general,,llm,llm_climat_10,0
+llm_fr_climat_general_11,Les étés sont très chauds à Kairouan ?,fr,meteo_saison,climat_general,,llm,llm_climat_11,0
+llm_en_climat_general_11,Are summers very hot in Kairouan?,en,meteo_saison,climat_general,,llm,llm_climat_11,0
+llm_msa_climat_general_11,هل الصيف شديد الحرارة في القيروان؟,msa,meteo_saison,climat_general,,llm,llm_climat_11,0
+llm_tn_ar_climat_general_11,القيروان الصيف فيها سخون برشة؟,tn_ar,meteo_saison,climat_general,,llm,llm_climat_11,0
+llm_tn_lat_climat_general_11,Kairouan fel sif s5ouna barcha?,tn_lat,meteo_saison,climat_general,,llm,llm_climat_11,0
+llm_fr_climat_general_12,Le climat à Paris est plutôt doux ou froid ?,fr,meteo_saison,climat_general,,llm,llm_climat_12,0
+llm_en_climat_general_12,Is Paris's climate mild or cold?,en,meteo_saison,climat_general,,llm,llm_climat_12,0
+llm_msa_climat_general_12,هل مناخ باريس معتدل أم بارد؟,msa,meteo_saison,climat_general,,llm,llm_climat_12,0
+llm_tn_ar_climat_general_12,باريس الجو فيها بارد ولا معتدل؟,tn_ar,meteo_saison,climat_general,,llm,llm_climat_12,0
+llm_tn_lat_climat_general_12,Paris el jaw fiha bered wala mo3tadel?,tn_lat,meteo_saison,climat_general,,llm,llm_climat_12,0
+llm_fr_climat_general_13,Le climat de Hammamet est méditerranéen ?,fr,meteo_saison,climat_general,,llm,llm_climat_13,0
+llm_en_climat_general_13,Does Hammamet have a Mediterranean climate?,en,meteo_saison,climat_general,,llm,llm_climat_13,0
+llm_msa_climat_general_13,هل مناخ الحمامات متوسطي؟,msa,meteo_saison,climat_general,,llm,llm_climat_13,0
+llm_tn_ar_climat_general_13,الحمامات المناخ متاعها كيفاش؟,tn_ar,meteo_saison,climat_general,,llm,llm_climat_13,0
+llm_tn_lat_climat_general_13,Hammamet climat mte3ha kifech?,tn_lat,meteo_saison,climat_general,,llm,llm_climat_13,0
+llm_fr_climat_general_14,Le climat au Maroc ressemble à celui de la Tunisie ?,fr,meteo_saison,climat_general,,llm,llm_climat_14,0
+llm_en_climat_general_14,Is Morocco's climate similar to Tunisia's?,en,meteo_saison,climat_general,,llm,llm_climat_14,0
+llm_msa_climat_general_14,هل مناخ المغرب يشبه مناخ تونس؟,msa,meteo_saison,climat_general,,llm,llm_climat_14,0
+llm_tn_ar_climat_general_14,المغرب الجو فيه كيف تونس؟,tn_ar,meteo_saison,climat_general,,llm,llm_climat_14,0
+llm_tn_lat_climat_general_14,el maghreb jaw mte3ou kif tounes?,tn_lat,meteo_saison,climat_general,,llm,llm_climat_14,0
+llm_fr_climat_general_15,C'est quoi le climat dans le sud tunisien ?,fr,meteo_saison,climat_general,,llm,llm_climat_15,0
+llm_en_climat_general_15,What's the climate like in southern Tunisia?,en,meteo_saison,climat_general,,llm,llm_climat_15,0
+llm_msa_climat_general_15,ما هو المناخ في الجنوب التونسي؟,msa,meteo_saison,climat_general,,llm,llm_climat_15,0
+llm_tn_ar_climat_general_15,شنوة المناخ في الجنوب التونسي؟,tn_ar,meteo_saison,climat_general,,llm,llm_climat_15,0
+llm_tn_lat_climat_general_15,chnowa el climat fel jnoub?,tn_lat,meteo_saison,climat_general,,llm,llm_climat_15,0
+llm_fr_recherche_hotel_01,Je cherche un hôtel à Sousse près de la plage,fr,hebergement,recherche_hotel,,llm,llm_recherche_hotel_01,0
+llm_en_recherche_hotel_01,I'm looking for a hotel in Sousse near the beach,en,hebergement,recherche_hotel,,llm,llm_recherche_hotel_01,0
+llm_fr_recherche_hotel_02,Tu peux me trouver un hôtel pas cher à Tunis centre ?,fr,hebergement,recherche_hotel,,llm,llm_recherche_hotel_02,0
+llm_en_recherche_hotel_02,Can you find me a cheap hotel in downtown Tunis?,en,hebergement,recherche_hotel,,llm,llm_recherche_hotel_02,0
+llm_fr_recherche_hotel_03,Quels sont les meilleurs hôtels à Djerba pour une famille ?,fr,hebergement,recherche_hotel,,llm,llm_recherche_hotel_03,0
+llm_en_recherche_hotel_03,What are the best family hotels in Djerba?,en,hebergement,recherche_hotel,,llm,llm_recherche_hotel_03,0
+llm_fr_recherche_hotel_04,Un hôtel 4 étoiles à Hammamet pour ce weekend ?,fr,hebergement,recherche_hotel,,llm,llm_recherche_hotel_04,0
+llm_en_recherche_hotel_04,Any 4-star hotels in Hammamet for this weekend?,en,hebergement,recherche_hotel,,llm,llm_recherche_hotel_04,0
+llm_fr_recherche_hotel_05,Je veux un hôtel à Rome près du Colisée,fr,hebergement,recherche_hotel,,llm,llm_recherche_hotel_05,0
+llm_en_recherche_hotel_05,I want a hotel near the Colosseum in Rome,en,hebergement,recherche_hotel,,llm,llm_recherche_hotel_05,0
+llm_fr_recherche_hotel_06,Il y a des maisons d'hôtes à Sidi Bou Saïd ?,fr,hebergement,recherche_hotel,,llm,llm_recherche_hotel_06,0
+llm_en_recherche_hotel_06,Are there guesthouses in Sidi Bou Said?,en,hebergement,recherche_hotel,,llm,llm_recherche_hotel_06,0
+llm_fr_recherche_hotel_07,Je cherche un hôtel all inclusive à Monastir,fr,hebergement,recherche_hotel,,llm,llm_recherche_hotel_07,0
+llm_en_recherche_hotel_07,Looking for an all-inclusive resort in Monastir,en,hebergement,recherche_hotel,,llm,llm_recherche_hotel_07,0
+llm_fr_recherche_hotel_08,Des hôtels à Tozeur avec vue sur l'oasis ?,fr,hebergement,recherche_hotel,,llm,llm_recherche_hotel_08,0
+llm_en_recherche_hotel_08,Hotels in Tozeur with a view of the oasis?,en,hebergement,recherche_hotel,,llm,llm_recherche_hotel_08,0
+llm_fr_recherche_hotel_09,Trouve-moi un hébergement à Istanbul pour 3 nuits,fr,hebergement,recherche_hotel,,llm,llm_recherche_hotel_09,0
+llm_en_recherche_hotel_09,Find me accommodation in Istanbul for 3 nights,en,hebergement,recherche_hotel,,llm,llm_recherche_hotel_09,0
+llm_fr_recherche_hotel_10,un hotel a tabarka pres de la foret svp,fr,hebergement,recherche_hotel,,llm,llm_recherche_hotel_10,0
+llm_en_recherche_hotel_10,hotel in tabarka close to the forest pls,en,hebergement,recherche_hotel,,llm,llm_recherche_hotel_10,0
+llm_fr_recherche_hotel_11,Tu connais une auberge de jeunesse à Barcelone ?,fr,hebergement,recherche_hotel,,llm,llm_recherche_hotel_11,0
+llm_en_recherche_hotel_11,Is there a hostel in Barcelona you'd recommend?,en,hebergement,recherche_hotel,,llm,llm_recherche_hotel_11,0
+llm_fr_recherche_hotel_12,Quel hôtel me conseilles-tu à Mahdia ?,fr,hebergement,recherche_hotel,,llm,llm_recherche_hotel_12,0
+llm_en_recherche_hotel_12,Which hotel would you suggest in Mahdia?,en,hebergement,recherche_hotel,,llm,llm_recherche_hotel_12,0
+llm_fr_recherche_hotel_13,"On est 4, il nous faut un appartement à Nabeul",fr,hebergement,recherche_hotel,,llm,llm_recherche_hotel_13,0
+llm_en_recherche_hotel_13,"We're 4 people, we need an apartment in Nabeul",en,hebergement,recherche_hotel,,llm,llm_recherche_hotel_13,0
+llm_fr_recherche_hotel_14,hôtel calme à Ain Draham pour un couple,fr,hebergement,recherche_hotel,,llm,llm_recherche_hotel_14,0
+llm_en_recherche_hotel_14,quiet hotel in Ain Draham for a couple,en,hebergement,recherche_hotel,,llm,llm_recherche_hotel_14,0
+llm_fr_recherche_hotel_15,Il y a des hôtels près de l'aéroport Tunis-Carthage ?,fr,hebergement,recherche_hotel,,llm,llm_recherche_hotel_15,0
+llm_en_recherche_hotel_15,Are there hotels near Tunis-Carthage airport?,en,hebergement,recherche_hotel,,llm,llm_recherche_hotel_15,0
+llm_fr_prix_disponibilite_01,Combien coûte une nuit d'hôtel à Djerba en août ?,fr,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_01,0
+llm_en_prix_disponibilite_01,How much is a hotel night in Djerba in August?,en,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_01,0
+llm_fr_prix_disponibilite_02,Il reste des chambres libres à Hammamet du 10 au 15 juillet ?,fr,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_02,0
+llm_en_prix_disponibilite_02,Any rooms left in Hammamet from July 10 to 15?,en,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_02,0
+llm_fr_prix_disponibilite_03,Quel est le prix d'une chambre double à Tozeur ?,fr,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_03,0
+llm_en_prix_disponibilite_03,What's the price of a double room in Tozeur?,en,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_03,0
+llm_fr_prix_disponibilite_04,"Une chambre pour deux ce vendredi à Sousse, c'est dispo ?",fr,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_04,0
+llm_en_prix_disponibilite_04,Is a room for two available this Friday in Sousse?,en,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_04,0
+llm_fr_prix_disponibilite_05,Les prix des hôtels à Monastir baissent en hiver ?,fr,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_05,0
+llm_en_prix_disponibilite_05,Do hotel prices in Monastir drop in winter?,en,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_05,0
+llm_fr_prix_disponibilite_06,C'est combien la nuit en demi-pension à Mahdia ?,fr,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_06,0
+llm_en_prix_disponibilite_06,How much is half board per night in Mahdia?,en,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_06,0
+llm_fr_prix_disponibilite_07,Il y a une suite de disponible le 31 décembre ?,fr,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_07,0
+llm_en_prix_disponibilite_07,Is there a suite available on December 31?,en,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_07,0
+llm_fr_prix_disponibilite_08,Quel est le tarif pour une famille avec deux enfants ?,fr,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_08,0
+llm_en_prix_disponibilite_08,What's the rate for a family with two kids?,en,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_08,0
+llm_fr_prix_disponibilite_09,Je veux une chambre à moins de 100 dinars la nuit à Nabeul,fr,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_09,0
+llm_en_prix_disponibilite_09,I need a room under 100 dinars a night in Nabeul,en,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_09,0
+llm_fr_prix_disponibilite_10,L'hôtel est complet le weekend prochain ?,fr,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_10,0
+llm_en_prix_disponibilite_10,Is the hotel fully booked next weekend?,en,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_10,0
+llm_fr_prix_disponibilite_11,prix d'une chambre single a Tunis pour 2 nuits,fr,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_11,0
+llm_en_prix_disponibilite_11,price of a single room in Tunis for 2 nights,en,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_11,0
+llm_fr_prix_disponibilite_12,Combien pour une semaine en all inclusive à Djerba ?,fr,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_12,0
+llm_en_prix_disponibilite_12,How much for a week all-inclusive in Djerba?,en,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_12,0
+llm_fr_prix_disponibilite_13,Les chambres avec vue mer sont plus chères ?,fr,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_13,0
+llm_en_prix_disponibilite_13,Are sea view rooms more expensive?,en,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_13,0
+llm_fr_prix_disponibilite_14,Il y a encore de la place à Tabarka pour le 1er mai ?,fr,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_14,0
+llm_en_prix_disponibilite_14,Is there still availability in Tabarka on May 1st?,en,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_14,0
+llm_fr_prix_disponibilite_15,Quelle est la nuit la moins chère que tu trouves à Paris ?,fr,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_15,0
+llm_en_prix_disponibilite_15,What's the cheapest night you can find in Paris?,en,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_15,0
+llm_fr_services_equipements_01,L'hôtel a une piscine ?,fr,hebergement,services_equipements,,llm,llm_services_equipements_01,0
+llm_en_services_equipements_01,Does the hotel have a pool?,en,hebergement,services_equipements,,llm,llm_services_equipements_01,0
+llm_fr_services_equipements_02,Le petit-déjeuner est inclus ?,fr,hebergement,services_equipements,,llm,llm_services_equipements_02,0
+llm_en_services_equipements_02,Is breakfast included?,en,hebergement,services_equipements,,llm,llm_services_equipements_02,0
+llm_fr_services_equipements_03,Il y a le wifi gratuit dans les chambres ?,fr,hebergement,services_equipements,,llm,llm_services_equipements_03,0
+llm_en_services_equipements_03,Is there free wifi in the rooms?,en,hebergement,services_equipements,,llm,llm_services_equipements_03,0
+llm_fr_services_equipements_04,L'hôtel accepte les animaux ?,fr,hebergement,services_equipements,,llm,llm_services_equipements_04,0
+llm_en_services_equipements_04,Are pets allowed at the hotel?,en,hebergement,services_equipements,,llm,llm_services_equipements_04,0
+llm_fr_services_equipements_05,Il y a un parking à l'hôtel ?,fr,hebergement,services_equipements,,llm,llm_services_equipements_05,0
+llm_en_services_equipements_05,Is there parking at the hotel?,en,hebergement,services_equipements,,llm,llm_services_equipements_05,0
+llm_fr_services_equipements_06,Les chambres sont climatisées ?,fr,hebergement,services_equipements,,llm,llm_services_equipements_06,0
+llm_en_services_equipements_06,Do the rooms have air conditioning?,en,hebergement,services_equipements,,llm,llm_services_equipements_06,0
+llm_fr_services_equipements_07,Il y a une navette depuis l'aéroport ?,fr,hebergement,services_equipements,,llm,llm_services_equipements_07,0
+llm_en_services_equipements_07,Is there an airport shuttle?,en,hebergement,services_equipements,,llm,llm_services_equipements_07,0
+llm_fr_services_equipements_08,L'hôtel a un spa ou un hammam ?,fr,hebergement,services_equipements,,llm,llm_services_equipements_08,0
+llm_en_services_equipements_08,Does the hotel have a spa or hammam?,en,hebergement,services_equipements,,llm,llm_services_equipements_08,0
+llm_fr_services_equipements_09,Il y a un club enfants ?,fr,hebergement,services_equipements,,llm,llm_services_equipements_09,0
+llm_en_services_equipements_09,Is there a kids club?,en,hebergement,services_equipements,,llm,llm_services_equipements_09,0
+llm_fr_services_equipements_10,À quelle heure est le check-in ?,fr,hebergement,services_equipements,,llm,llm_services_equipements_10,0
+llm_en_services_equipements_10,What time is check-in?,en,hebergement,services_equipements,,llm,llm_services_equipements_10,0
+llm_fr_services_equipements_11,La plage de l'hôtel est privée ?,fr,hebergement,services_equipements,,llm,llm_services_equipements_11,0
+llm_en_services_equipements_11,Is the hotel beach private?,en,hebergement,services_equipements,,llm,llm_services_equipements_11,0
+llm_fr_services_equipements_12,L'hôtel est accessible en fauteuil roulant ?,fr,hebergement,services_equipements,,llm,llm_services_equipements_12,0
+llm_en_services_equipements_12,Is the hotel wheelchair accessible?,en,hebergement,services_equipements,,llm,llm_services_equipements_12,0
+llm_fr_services_equipements_13,il y a une salle de sport a l'hotel ?,fr,hebergement,services_equipements,,llm,llm_services_equipements_13,0
+llm_en_services_equipements_13,is there a gym at the hotel,en,hebergement,services_equipements,,llm,llm_services_equipements_13,0
+llm_fr_services_equipements_14,Le restaurant propose des plats végétariens ?,fr,hebergement,services_equipements,,llm,llm_services_equipements_14,0
+llm_en_services_equipements_14,Does the restaurant have vegetarian options?,en,hebergement,services_equipements,,llm,llm_services_equipements_14,0
+llm_fr_services_equipements_15,On peut annuler la réservation gratuitement ?,fr,hebergement,services_equipements,,llm,llm_services_equipements_15,0
+llm_en_services_equipements_15,Can I cancel the booking for free?,en,hebergement,services_equipements,,llm,llm_services_equipements_15,0
