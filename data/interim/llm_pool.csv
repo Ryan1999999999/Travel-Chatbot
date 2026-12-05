@@ -164,3 +164,213 @@ llm_fr_services_equipements_14,Le restaurant propose des plats végétariens ?,f
 llm_en_services_equipements_14,Does the restaurant have vegetarian options?,en,hebergement,services_equipements,,llm,llm_services_equipements_14,0
 llm_fr_services_equipements_15,On peut annuler la réservation gratuitement ?,fr,hebergement,services_equipements,,llm,llm_services_equipements_15,0
 llm_en_services_equipements_15,Can I cancel the booking for free?,en,hebergement,services_equipements,,llm,llm_services_equipements_15,0
+llm_tn_lat_vols_01,nheb nchri billet tayara l Paris nhar 15 janvier,tn_lat,transport,vols,,llm,llm_tnlat_vols_01,0
+llm_tn_lat_vols_02,9addech soum el billet Tunis Istanbul?,tn_lat,transport,vols,,llm,llm_tnlat_vols_02,0
+llm_tn_lat_vols_03,famma vol direct men Tunis l Montreal?,tn_lat,transport,vols,,llm,llm_tnlat_vols_03,0
+llm_tn_lat_vols_04,"ena f Djerba w nheb nemchi l Lyon, chnowa a7sen vol?",tn_lat,transport,vols,,llm,llm_tnlat_vols_04,0
+llm_tn_lat_vols_05,wa9tech yo5rej el vol mta3 Tunisair l Rome ghodwa?,tn_lat,transport,vols,,llm,llm_tnlat_vols_05,0
+llm_tn_lat_vols_06,nheb aller-retour Tunis Marseille l semaine el jeya,tn_lat,transport,vols,,llm,llm_tnlat_vols_06,0
+llm_tn_lat_vols_07,9addech el bagage el masmou7 fi tayara?,tn_lat,transport,vols,,llm,llm_tnlat_vols_07,0
+llm_tn_lat_vols_08,famma vols rkhas l Dubai fel sif?,tn_lat,transport,vols,,llm,llm_tnlat_vols_08,0
+llm_tn_lat_vols_09,kifech nbaddel la date mta3 el vol?,tn_lat,transport,vols,,llm,llm_tnlat_vols_09,0
+llm_tn_lat_vols_10,"nheb nsafer l Madrid ena w mrati, 9addech el prix?",tn_lat,transport,vols,,llm,llm_tnlat_vols_10,0
+llm_tn_lat_vols_11,el vol l Nice fih escale?,tn_lat,transport,vols,,llm,llm_tnlat_vols_11,0
+llm_tn_lat_vols_12,a3tini les horaires mta3 tayarat Tunis Paris nhar sebt,tn_lat,transport,vols,,llm,llm_tnlat_vols_12,0
+llm_tn_lat_vols_13,ama compagnie tetla3 l Berlin men Monastir?,tn_lat,transport,vols,,llm,llm_tnlat_vols_13,0
+llm_tn_lat_vols_14,9addech to93od e rehla men Tunis l Doha?,tn_lat,transport,vols,,llm,llm_tnlat_vols_14,0
+llm_tn_lat_vols_15,nheb n7ajez vol l Djerba ba3d ghodwa,tn_lat,transport,vols,,llm,llm_tnlat_vols_15,0
+llm_tn_lat_train_bus_louage_01,wa9tech yo5rej el train men Tunis l Sousse?,tn_lat,transport,train_bus_louage,,llm,llm_tnlat_train_bus_louage_01,0
+llm_tn_lat_train_bus_louage_02,famma louage men Tunis l Kairouan tawa?,tn_lat,transport,train_bus_louage,,llm,llm_tnlat_train_bus_louage_02,0
+llm_tn_lat_train_bus_louage_03,9addech el billet mta3 el train l Gabes?,tn_lat,transport,train_bus_louage,,llm,llm_tnlat_train_bus_louage_03,0
+llm_tn_lat_train_bus_louage_04,win nal9a station louage mta3 Moncef Bey?,tn_lat,transport,train_bus_louage,,llm,llm_tnlat_train_bus_louage_04,0
+llm_tn_lat_train_bus_louage_05,el car mta3 SNTRI l Tozeur wa9tech yemchi?,tn_lat,transport,train_bus_louage,,llm,llm_tnlat_train_bus_louage_05,0
+llm_tn_lat_train_bus_louage_06,"nheb nemchi l Bizerte bel train, famma?",tn_lat,transport,train_bus_louage,,llm,llm_tnlat_train_bus_louage_06,0
+llm_tn_lat_train_bus_louage_07,el metro l Bab Saadoun men win nerkbou?,tn_lat,transport,train_bus_louage,,llm,llm_tnlat_train_bus_louage_07,0
+llm_tn_lat_train_bus_louage_08,9addech to93od el louage men Sfax l Tunis?,tn_lat,transport,train_bus_louage,,llm,llm_tnlat_train_bus_louage_08,0
+llm_tn_lat_train_bus_louage_09,famma bus men l'aeroport l centre ville?,tn_lat,transport,train_bus_louage,,llm,llm_tnlat_train_bus_louage_09,0
+llm_tn_lat_train_bus_louage_10,el TGM yemchi l Sidi Bou Said?,tn_lat,transport,train_bus_louage,,llm,llm_tnlat_train_bus_louage_10,0
+llm_tn_lat_train_bus_louage_11,horaires mta3 el train Tunis Nabeul ghodwa sbe7,tn_lat,transport,train_bus_louage,,llm,llm_tnlat_train_bus_louage_11,0
+llm_tn_lat_train_bus_louage_12,a7sen 7aja l Hammamet: train wala louage?,tn_lat,transport,train_bus_louage,,llm,llm_tnlat_train_bus_louage_12,0
+llm_tn_lat_train_bus_louage_13,famma train de nuit l Gafsa?,tn_lat,transport,train_bus_louage,,llm,llm_tnlat_train_bus_louage_13,0
+llm_tn_lat_train_bus_louage_14,el car l Djerba lezem n7ajez 9bal?,tn_lat,transport,train_bus_louage,,llm,llm_tnlat_train_bus_louage_14,0
+llm_tn_lat_train_bus_louage_15,kifech nemchi men Sousse l Monastir b transport commun?,tn_lat,transport,train_bus_louage,,llm,llm_tnlat_train_bus_louage_15,0
+llm_tn_lat_voiture_taxi_01,nheb nekri karhba f Djerba jem3a,tn_lat,transport,voiture_taxi,,llm,llm_tnlat_voiture_taxi_01,0
+llm_tn_lat_voiture_taxi_02,9addech el location mta3 karhba f Tunis lel nhar?,tn_lat,transport,voiture_taxi,,llm,llm_tnlat_voiture_taxi_02,0
+llm_tn_lat_voiture_taxi_03,3ayetli taxi lel aeroport tawa,tn_lat,transport,voiture_taxi,,llm,llm_tnlat_voiture_taxi_03,0
+llm_tn_lat_voiture_taxi_04,9addech yekhou taxi men Carthage l Sousse?,tn_lat,transport,voiture_taxi,,llm,llm_tnlat_voiture_taxi_04,0
+llm_tn_lat_voiture_taxi_05,famma Bolt wala Yassir f Sousse?,tn_lat,transport,voiture_taxi,,llm,llm_tnlat_voiture_taxi_05,0
+llm_tn_lat_voiture_taxi_06,nheb karhba automatique f Hammamet,tn_lat,transport,voiture_taxi,,llm,llm_tnlat_voiture_taxi_06,0
+llm_tn_lat_voiture_taxi_07,lezem permis international bech nekri karhba f France?,tn_lat,transport,voiture_taxi,,llm,llm_tnlat_voiture_taxi_07,0
+llm_tn_lat_voiture_taxi_08,famma location karhba f l'aeroport Enfidha?,tn_lat,transport,voiture_taxi,,llm,llm_tnlat_voiture_taxi_08,0
+llm_tn_lat_voiture_taxi_09,taxi men el gare lel hotel 9addech?,tn_lat,transport,voiture_taxi,,llm,llm_tnlat_voiture_taxi_09,0
+llm_tn_lat_voiture_taxi_10,nheb chauffeur yhezni l Tozeur,tn_lat,transport,voiture_taxi,,llm,llm_tnlat_voiture_taxi_10,0
+llm_tn_lat_voiture_taxi_11,famma karhba 7 places lel location f Nabeul?,tn_lat,transport,voiture_taxi,,llm,llm_tnlat_voiture_taxi_11,0
+llm_tn_lat_voiture_taxi_12,l'assurance mta3 el location dakhla fel prix?,tn_lat,transport,voiture_taxi,,llm,llm_tnlat_voiture_taxi_12,0
+llm_tn_lat_voiture_taxi_13,win nal9a taxi fel lil f Monastir?,tn_lat,transport,voiture_taxi,,llm,llm_tnlat_voiture_taxi_13,0
+llm_tn_lat_voiture_taxi_14,nheb nekri scooter f Djerba,tn_lat,transport,voiture_taxi,,llm,llm_tnlat_voiture_taxi_14,0
+llm_tn_lat_voiture_taxi_15,"ena f Paris, kifech njib taxi l Orly?",tn_lat,transport,voiture_taxi,,llm,llm_tnlat_voiture_taxi_15,0
+llm_tn_lat_recherche_hotel_01,nlawej 3la hotel f Sousse 9rib lel b7ar,tn_lat,hebergement,recherche_hotel,,llm,llm_recherche_hotel_01,0
+llm_tn_lat_recherche_hotel_02,a3tini hotel rkhis f Tunis centre,tn_lat,hebergement,recherche_hotel,,llm,llm_recherche_hotel_02,0
+llm_tn_lat_recherche_hotel_03,chnowa a7sen hotel f Djerba lel 3a2ila?,tn_lat,hebergement,recherche_hotel,,llm,llm_recherche_hotel_03,0
+llm_tn_lat_recherche_hotel_04,famma hotel 4 etoiles f Hammamet el weekend hedha?,tn_lat,hebergement,recherche_hotel,,llm,llm_recherche_hotel_04,0
+llm_tn_lat_recherche_hotel_05,nheb hotel f Rome 9rib lel Colisee,tn_lat,hebergement,recherche_hotel,,llm,llm_recherche_hotel_05,0
+llm_tn_lat_recherche_hotel_06,famma maison d'hote f Sidi Bou Said?,tn_lat,hebergement,recherche_hotel,,llm,llm_recherche_hotel_06,0
+llm_tn_lat_recherche_hotel_07,hotel all inclusive f Monastir chnowa tnasa7ni?,tn_lat,hebergement,recherche_hotel,,llm,llm_recherche_hotel_07,0
+llm_tn_lat_recherche_hotel_08,hotel f Tozeur 3andou vue 3al oasis,tn_lat,hebergement,recherche_hotel,,llm,llm_recherche_hotel_08,0
+llm_tn_lat_recherche_hotel_09,l9alli hebergement f Istanbul l 3 lyeli,tn_lat,hebergement,recherche_hotel,,llm,llm_recherche_hotel_09,0
+llm_tn_lat_recherche_hotel_10,hotel f Tabarka 9rib lel ghaba svp,tn_lat,hebergement,recherche_hotel,,llm,llm_recherche_hotel_10,0
+llm_tn_lat_recherche_hotel_11,famma auberge de jeunesse f Barcelone?,tn_lat,hebergement,recherche_hotel,,llm,llm_recherche_hotel_11,0
+llm_tn_lat_recherche_hotel_12,ama hotel tnasa7ni f Mahdia?,tn_lat,hebergement,recherche_hotel,,llm,llm_recherche_hotel_12,0
+llm_tn_lat_recherche_hotel_13,"a7na 4, n7ebou appartement f Nabeul",tn_lat,hebergement,recherche_hotel,,llm,llm_recherche_hotel_13,0
+llm_tn_lat_recherche_hotel_14,hotel hedi f Ain Draham l couple,tn_lat,hebergement,recherche_hotel,,llm,llm_recherche_hotel_14,0
+llm_tn_lat_recherche_hotel_15,famma hotels 9rib l'aeroport Tunis-Carthage?,tn_lat,hebergement,recherche_hotel,,llm,llm_recherche_hotel_15,0
+llm_tn_lat_prix_disponibilite_01,9addech el lila f hotel f Djerba f out?,tn_lat,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_01,0
+llm_tn_lat_prix_disponibilite_02,famma chambres fer8in f Hammamet men 10 l 15 juillet?,tn_lat,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_02,0
+llm_tn_lat_prix_disponibilite_03,9addech soum chambre double f Tozeur?,tn_lat,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_03,0
+llm_tn_lat_prix_disponibilite_04,chambre l zouz nhar jem3a f Sousse disponible?,tn_lat,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_04,0
+llm_tn_lat_prix_disponibilite_05,el prix ynazlou fel chta f Monastir?,tn_lat,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_05,0
+llm_tn_lat_prix_disponibilite_06,demi-pension f Mahdia 9addech fel lila?,tn_lat,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_06,0
+llm_tn_lat_prix_disponibilite_07,famma suite disponible lilet ras el 3am?,tn_lat,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_07,0
+llm_tn_lat_prix_disponibilite_08,9addech l famille b zouz sghar?,tn_lat,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_08,0
+llm_tn_lat_prix_disponibilite_09,nheb chambre b a9al men 100 dinars f Nabeul,tn_lat,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_09,0
+llm_tn_lat_prix_disponibilite_10,el hotel complet el weekend el jey?,tn_lat,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_10,0
+llm_tn_lat_prix_disponibilite_11,9addech chambre single f Tunis l lilten?,tn_lat,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_11,0
+llm_tn_lat_prix_disponibilite_12,jem3a all inclusive f Djerba 9addech?,tn_lat,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_12,0
+llm_tn_lat_prix_disponibilite_13,el chambres vue mer aghla?,tn_lat,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_13,0
+llm_tn_lat_prix_disponibilite_14,mazel famma blasa f Tabarka nhar 1 mai?,tn_lat,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_14,0
+llm_tn_lat_prix_disponibilite_15,a9al prix lel lila f Paris 9addech?,tn_lat,hebergement,prix_disponibilite,,llm,llm_prix_disponibilite_15,0
+llm_tn_lat_services_equipements_01,el hotel fih piscine?,tn_lat,hebergement,services_equipements,,llm,llm_services_equipements_01,0
+llm_tn_lat_services_equipements_02,el ftour dakhel fel prix?,tn_lat,hebergement,services_equipements,,llm,llm_services_equipements_02,0
+llm_tn_lat_services_equipements_03,famma wifi gratuit fel chambre?,tn_lat,hebergement,services_equipements,,llm,llm_services_equipements_03,0
+llm_tn_lat_services_equipements_04,najem njib kalbi m3aya lel hotel?,tn_lat,hebergement,services_equipements,,llm,llm_services_equipements_04,0
+llm_tn_lat_services_equipements_05,famma parking fel hotel?,tn_lat,hebergement,services_equipements,,llm,llm_services_equipements_05,0
+llm_tn_lat_services_equipements_06,el chambre fiha climatiseur?,tn_lat,hebergement,services_equipements,,llm,llm_services_equipements_06,0
+llm_tn_lat_services_equipements_07,famma navette men l'aeroport?,tn_lat,hebergement,services_equipements,,llm,llm_services_equipements_07,0
+llm_tn_lat_services_equipements_08,el hotel fih hammam wala spa?,tn_lat,hebergement,services_equipements,,llm,llm_services_equipements_08,0
+llm_tn_lat_services_equipements_09,famma club enfants?,tn_lat,hebergement,services_equipements,,llm,llm_services_equipements_09,0
+llm_tn_lat_services_equipements_10,wa9tech el check-in?,tn_lat,hebergement,services_equipements,,llm,llm_services_equipements_10,0
+llm_tn_lat_services_equipements_11,el plage mta3 el hotel privee?,tn_lat,hebergement,services_equipements,,llm,llm_services_equipements_11,0
+llm_tn_lat_services_equipements_12,el hotel accessible l fauteuil roulant?,tn_lat,hebergement,services_equipements,,llm,llm_services_equipements_12,0
+llm_tn_lat_services_equipements_13,famma salle de sport?,tn_lat,hebergement,services_equipements,,llm,llm_services_equipements_13,0
+llm_tn_lat_services_equipements_14,el restau ya3mel mekla vegetarienne?,tn_lat,hebergement,services_equipements,,llm,llm_services_equipements_14,0
+llm_tn_lat_services_equipements_15,najem nannuli el reservation bla flous?,tn_lat,hebergement,services_equipements,,llm,llm_services_equipements_15,0
+llm_tn_lat_meteo_prevision_01,kifech el jaw ghodwa f Tunis?,tn_lat,meteo_saison,meteo_prevision,,llm,llm_tnlat_meteo_prevision_01,0
+llm_tn_lat_meteo_prevision_02,bech tsob chta f Sousse el weekend hedha?,tn_lat,meteo_saison,meteo_prevision,,llm,llm_tnlat_meteo_prevision_02,0
+llm_tn_lat_meteo_prevision_03,9addech el 7rara f Djerba tawa?,tn_lat,meteo_saison,meteo_prevision,,llm,llm_tnlat_meteo_prevision_03,0
+llm_tn_lat_meteo_prevision_04,el jaw f Paris el jem3a el jeya kifech?,tn_lat,meteo_saison,meteo_prevision,,llm,llm_tnlat_meteo_prevision_04,0
+llm_tn_lat_meteo_prevision_05,ghodwa famma rih f Bizerte?,tn_lat,meteo_saison,meteo_prevision,,llm,llm_tnlat_meteo_prevision_05,0
+llm_tn_lat_meteo_prevision_06,bech ykoun s5oun nhar sebt f Hammamet?,tn_lat,meteo_saison,meteo_prevision,,llm,llm_tnlat_meteo_prevision_06,0
+llm_tn_lat_meteo_prevision_07,meteo mta3 Tabarka ba3d ghodwa,tn_lat,meteo_saison,meteo_prevision,,llm,llm_tnlat_meteo_prevision_07,0
+llm_tn_lat_meteo_prevision_08,lezem nhez parapluie l Istanbul ghodwa?,tn_lat,meteo_saison,meteo_prevision,,llm,llm_tnlat_meteo_prevision_08,0
+llm_tn_lat_meteo_prevision_09,el b7ar mhayej ghodwa f Kelibia?,tn_lat,meteo_saison,meteo_prevision,,llm,llm_tnlat_meteo_prevision_09,0
+llm_tn_lat_meteo_prevision_10,famma ghbar f Tozeur tawa?,tn_lat,meteo_saison,meteo_prevision,,llm,llm_tnlat_meteo_prevision_10,0
+llm_tn_lat_meteo_prevision_11,9addech el 7rara fel lil f Ain Draham el lila?,tn_lat,meteo_saison,meteo_prevision,,llm,llm_tnlat_meteo_prevision_11,0
+llm_tn_lat_meteo_prevision_12,el jaw f Rome nhar el a7ad?,tn_lat,meteo_saison,meteo_prevision,,llm,llm_tnlat_meteo_prevision_12,0
+llm_tn_lat_meteo_prevision_13,el jaw behi lel b7ar ghodwa f Mahdia?,tn_lat,meteo_saison,meteo_prevision,,llm,llm_tnlat_meteo_prevision_13,0
+llm_tn_lat_meteo_prevision_14,meteo f Londres el semaine hedhi,tn_lat,meteo_saison,meteo_prevision,,llm,llm_tnlat_meteo_prevision_14,0
+llm_tn_lat_meteo_prevision_15,bech ysob ethalj f Ain Draham el weekend?,tn_lat,meteo_saison,meteo_prevision,,llm,llm_tnlat_meteo_prevision_15,0
+llm_tn_lat_meilleure_periode_01,wa9tech a7sen wa9t bech nemchi l Djerba?,tn_lat,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_01,0
+llm_tn_lat_meilleure_periode_02,chnowa a7sen chhar l Tozeur?,tn_lat,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_02,0
+llm_tn_lat_meilleure_periode_03,el sif behi l Istanbul wala s5oun barcha?,tn_lat,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_03,0
+llm_tn_lat_meilleure_periode_04,wa9tech famma a9al 3bed f Hammamet?,tn_lat,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_04,0
+llm_tn_lat_meilleure_periode_05,a7sen saison bech nzour Paris?,tn_lat,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_05,0
+llm_tn_lat_meilleure_periode_06,f chta behi nemchi lel sahra?,tn_lat,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_06,0
+llm_tn_lat_meilleure_periode_07,ramdhan behi lel safra l Tunis?,tn_lat,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_07,0
+llm_tn_lat_meilleure_periode_08,wa9tech el prix yhabtou f Sousse?,tn_lat,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_08,0
+llm_tn_lat_meilleure_periode_09,avril behi l Rome?,tn_lat,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_09,0
+llm_tn_lat_meilleure_periode_10,wa9tech a7sen wa9t lel plage f Tabarka?,tn_lat,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_10,0
+llm_tn_lat_meilleure_periode_11,mazel najmou n3oumou f Djerba f novembre?,tn_lat,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_11,0
+llm_tn_lat_meilleure_periode_12,wa9tech a7sen wa9t bech nchouf ethalj f Ain Draham?,tn_lat,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_12,0
+llm_tn_lat_meilleure_periode_13,el printemps wala l'automne a7sen lel Maroc?,tn_lat,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_13,0
+llm_tn_lat_meilleure_periode_14,a7sen wa9t lel safra l Dubai?,tn_lat,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_14,0
+llm_tn_lat_meilleure_periode_15,wa9tech yebda el sif bel 7a9 f Monastir?,tn_lat,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_15,0
+llm_tn_lat_taux_change_01,9addech el euro b dinar tawa?,tn_lat,budget_change,taux_change,,llm,llm_tnlat_taux_change_01,0
+llm_tn_lat_taux_change_02,1000 dinar 9addech ta3mel b dollar?,tn_lat,budget_change,taux_change,,llm,llm_tnlat_taux_change_02,0
+llm_tn_lat_taux_change_03,win nbaddel flous f Djerba?,tn_lat,budget_change,taux_change,,llm,llm_tnlat_taux_change_03,0
+llm_tn_lat_taux_change_04,el taux mta3 el livre sterling el youm?,tn_lat,budget_change,taux_change,,llm,llm_tnlat_taux_change_04,0
+llm_tn_lat_taux_change_05,a7sen nbaddel f Tunis wala f France?,tn_lat,budget_change,taux_change,,llm,llm_tnlat_taux_change_05,0
+llm_tn_lat_taux_change_06,9addech el dirham marocain b dinar?,tn_lat,budget_change,taux_change,,llm,llm_tnlat_taux_change_06,0
+llm_tn_lat_taux_change_07,bureau de change f l'aeroport m7loul tawa?,tn_lat,budget_change,taux_change,,llm,llm_tnlat_taux_change_07,0
+llm_tn_lat_taux_change_08,500 euro 9addech b dinar?,tn_lat,budget_change,taux_change,,llm,llm_tnlat_taux_change_08,0
+llm_tn_lat_taux_change_09,el lira turque 9addech?,tn_lat,budget_change,taux_change,,llm,llm_tnlat_taux_change_09,0
+llm_tn_lat_taux_change_10,najem nbaddel dinar f Paris?,tn_lat,budget_change,taux_change,,llm,llm_tnlat_taux_change_10,0
+llm_tn_lat_taux_change_11,el dollar tla3 wala hbat el youm?,tn_lat,budget_change,taux_change,,llm,llm_tnlat_taux_change_11,0
+llm_tn_lat_taux_change_12,9addech el riyal saoudien b dinar?,tn_lat,budget_change,taux_change,,llm,llm_tnlat_taux_change_12,0
+llm_tn_lat_taux_change_13,famma commission ki nbaddel fel banka?,tn_lat,budget_change,taux_change,,llm,llm_tnlat_taux_change_13,0
+llm_tn_lat_taux_change_14,200 dinar ki nbaddelhom euro 9addech yjiw?,tn_lat,budget_change,taux_change,,llm,llm_tnlat_taux_change_14,0
+llm_tn_lat_taux_change_15,el franc suisse 9addech?,tn_lat,budget_change,taux_change,,llm,llm_tnlat_taux_change_15,0
+llm_tn_lat_cout_estime_01,9addech ykalef voyage l Istanbul jem3a?,tn_lat,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_01,0
+llm_tn_lat_cout_estime_02,budget weekend f Djerba ena w s7abi 9addech?,tn_lat,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_02,0
+llm_tn_lat_cout_estime_03,9addech el mekla f Paris fel nhar?,tn_lat,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_03,0
+llm_tn_lat_cout_estime_04,safra l Tozeur b 500 dinar tesslek?,tn_lat,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_04,0
+llm_tn_lat_cout_estime_05,9addech ykalfou les visites f Rome?,tn_lat,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_05,0
+llm_tn_lat_cout_estime_06,9addech el dokhla l musee du Bardo?,tn_lat,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_06,0
+llm_tn_lat_cout_estime_07,voyage organise l Turquie 9addech?,tn_lat,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_07,0
+llm_tn_lat_cout_estime_08,el 3icha f Dubai ghalia?,tn_lat,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_08,0
+llm_tn_lat_cout_estime_09,9addech n7ott budget l 10 iyem f France?,tn_lat,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_09,0
+llm_tn_lat_cout_estime_10,9addech soum excursion fel sahra?,tn_lat,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_10,0
+llm_tn_lat_cout_estime_11,el sejour f Hammamet ghali fel sif?,tn_lat,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_11,0
+llm_tn_lat_cout_estime_12,9addech ykalef el transport f Londres fel nhar?,tn_lat,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_12,0
+llm_tn_lat_cout_estime_13,safra l Maroc arkhes men Turquie?,tn_lat,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_13,0
+llm_tn_lat_cout_estime_14,9addech soum el quad f Douz?,tn_lat,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_14,0
+llm_tn_lat_cout_estime_15,budget mta3 lune de miel f Djerba 9addech?,tn_lat,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_15,0
+llm_tn_lat_paiement_budget_01,najem nkhalles b carte f Djerba?,tn_lat,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_01,0
+llm_tn_lat_paiement_budget_02,lezem nhez cash l Istanbul?,tn_lat,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_02,0
+llm_tn_lat_paiement_budget_03,el hotel ye9bel carte visa?,tn_lat,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_03,0
+llm_tn_lat_paiement_budget_04,najem nkhalles bel ta9sit?,tn_lat,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_04,0
+llm_tn_lat_paiement_budget_05,famma DAB 9rib lel hotel?,tn_lat,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_05,0
+llm_tn_lat_paiement_budget_06,carte e-dinar temchi fel kharej?,tn_lat,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_06,0
+llm_tn_lat_paiement_budget_07,9addech max najem nkharej flous men Tounes?,tn_lat,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_07,0
+llm_tn_lat_paiement_budget_08,lezem nkhalles avance bech n7ajez?,tn_lat,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_08,0
+llm_tn_lat_paiement_budget_09,najem nkhalles b PayPal?,tn_lat,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_09,0
+llm_tn_lat_paiement_budget_10,ki nkhalles bel carte f France famma frais?,tn_lat,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_10,0
+llm_tn_lat_paiement_budget_11,a7sen tari9a bech nkhalles fel kharej?,tn_lat,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_11,0
+llm_tn_lat_paiement_budget_12,el louage yekhou carte wala cash bark?,tn_lat,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_12,0
+llm_tn_lat_paiement_budget_13,najem nkhalles bel dinar f l'aeroport?,tn_lat,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_13,0
+llm_tn_lat_paiement_budget_14,famma remise ken nkhalles cash?,tn_lat,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_14,0
+llm_tn_lat_paiement_budget_15,"nheb nkhalles bel carte technologique, temchi?",tn_lat,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_15,0
+llm_tn_lat_activites_visites_01,chnowa najem na3mel f Djerba?,tn_lat,destinations_activites,activites_visites,,llm,llm_tnlat_activites_visites_01,0
+llm_tn_lat_activites_visites_02,famma visite guidee f Carthage?,tn_lat,destinations_activites,activites_visites,,llm,llm_tnlat_activites_visites_02,0
+llm_tn_lat_activites_visites_03,win nemchi f Tunis el weekend?,tn_lat,destinations_activites,activites_visites,,llm,llm_tnlat_activites_visites_03,0
+llm_tn_lat_activites_visites_04,9addech el dokhla lel Colisee?,tn_lat,destinations_activites,activites_visites,,llm,llm_tnlat_activites_visites_04,0
+llm_tn_lat_activites_visites_05,famma excursion l Ksar Ghilane?,tn_lat,destinations_activites,activites_visites,,llm,llm_tnlat_activites_visites_05,0
+llm_tn_lat_activites_visites_06,nheb na3mel plongee f Tabarka,tn_lat,destinations_activites,activites_visites,,llm,llm_tnlat_activites_visites_06,0
+llm_tn_lat_activites_visites_07,chnowa el blayes elli lezem nzourhom f Istanbul?,tn_lat,destinations_activites,activites_visites,,llm,llm_tnlat_activites_visites_07,0
+llm_tn_lat_activites_visites_08,famma randonnee f Ain Draham?,tn_lat,destinations_activites,activites_visites,,llm,llm_tnlat_activites_visites_08,0
+llm_tn_lat_activites_visites_09,el musee du Bardo m7loul nhar el a7ad?,tn_lat,destinations_activites,activites_visites,,llm,llm_tnlat_activites_visites_09,0
+llm_tn_lat_activites_visites_10,nheb na3mel balade 3al jmel f Douz,tn_lat,destinations_activites,activites_visites,,llm,llm_tnlat_activites_visites_10,0
+llm_tn_lat_activites_visites_11,famma activites lel sghar f Hammamet?,tn_lat,destinations_activites,activites_visites,,llm,llm_tnlat_activites_visites_11,0
+llm_tn_lat_activites_visites_12,famma soirees f Sousse?,tn_lat,destinations_activites,activites_visites,,llm,llm_tnlat_activites_visites_12,0
+llm_tn_lat_activites_visites_13,el medina mta3 Kairouan tetzar f nhar?,tn_lat,destinations_activites,activites_visites,,llm,llm_tnlat_activites_visites_13,0
+llm_tn_lat_activites_visites_14,"nheb nchouf match f Barcelone, famma tickets?",tn_lat,destinations_activites,activites_visites,,llm,llm_tnlat_activites_visites_14,0
+llm_tn_lat_activites_visites_15,chnowa a7sen plage f Bizerte?,tn_lat,destinations_activites,activites_visites,,llm,llm_tnlat_activites_visites_15,0
+llm_tn_lat_suggestion_destination_01,chnowa tnasa7ni nemchi f lune de miel?,tn_lat,destinations_activites,suggestion_destination,,llm,llm_tnlat_suggestion_destination_01,0
+llm_tn_lat_suggestion_destination_02,win nemchi fel sif b budget sghir?,tn_lat,destinations_activites,suggestion_destination,,llm,llm_tnlat_suggestion_destination_02,0
+llm_tn_lat_suggestion_destination_03,destination behya lel chta?,tn_lat,destinations_activites,suggestion_destination,,llm,llm_tnlat_suggestion_destination_03,0
+llm_tn_lat_suggestion_destination_04,a7sen blasa f Tounes lel weekend?,tn_lat,destinations_activites,suggestion_destination,,llm,llm_tnlat_suggestion_destination_04,0
+llm_tn_lat_suggestion_destination_05,nheb blasa hedya fel tbi3a,tn_lat,destinations_activites,suggestion_destination,,llm,llm_tnlat_suggestion_destination_05,0
+llm_tn_lat_suggestion_destination_06,chnowa a7sen pays bla visa lel Tounsi?,tn_lat,destinations_activites,suggestion_destination,,llm,llm_tnlat_suggestion_destination_06,0
+llm_tn_lat_suggestion_destination_07,win nemchi ena w s7abi lel plage?,tn_lat,destinations_activites,suggestion_destination,,llm,llm_tnlat_suggestion_destination_07,0
+llm_tn_lat_suggestion_destination_08,a7sen ville f Turquie bech nzourha?,tn_lat,destinations_activites,suggestion_destination,,llm,llm_tnlat_suggestion_destination_08,0
+llm_tn_lat_suggestion_destination_09,tnasa7ni b Tozeur wala Douz?,tn_lat,destinations_activites,suggestion_destination,,llm,llm_tnlat_suggestion_destination_09,0
+llm_tn_lat_suggestion_destination_10,win nemchi bel famille fel sif?,tn_lat,destinations_activites,suggestion_destination,,llm,llm_tnlat_suggestion_destination_10,0
+llm_tn_lat_suggestion_destination_11,destination romantique f Europe?,tn_lat,destinations_activites,suggestion_destination,,llm,llm_tnlat_suggestion_destination_11,0
+llm_tn_lat_suggestion_destination_12,famma blasa fiha ski 9rib l Tounes?,tn_lat,destinations_activites,suggestion_destination,,llm,llm_tnlat_suggestion_destination_12,0
+llm_tn_lat_suggestion_destination_13,chnowa a7sen jazira f Tounes?,tn_lat,destinations_activites,suggestion_destination,,llm,llm_tnlat_suggestion_destination_13,0
+llm_tn_lat_suggestion_destination_14,win nemchi 3 iyem fel Maroc?,tn_lat,destinations_activites,suggestion_destination,,llm,llm_tnlat_suggestion_destination_14,0
+llm_tn_lat_suggestion_destination_15,tnasa7ni b destination fiha thalj?,tn_lat,destinations_activites,suggestion_destination,,llm,llm_tnlat_suggestion_destination_15,0
+llm_tn_lat_formalites_visa_01,lezem visa l Turquie lel Tounsi?,tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_01,0
+llm_tn_lat_formalites_visa_02,kifech na3mel visa Schengen?,tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_02,0
+llm_tn_lat_formalites_visa_03,9addech wa9t yekhou el visa l France?,tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_03,0
+llm_tn_lat_formalites_visa_04,"el passport mte3i yofa f mars, najem nsafer?",tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_04,0
+llm_tn_lat_formalites_visa_05,lezem passport wala la carte d'identite tekfi l Libya?,tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_05,0
+llm_tn_lat_formalites_visa_06,chnowa el papiers lel visa Canada?,tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_06,0
+llm_tn_lat_formalites_visa_07,el Maroc lezmou visa?,tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_07,0
+llm_tn_lat_formalites_visa_08,fel douane 9addech najem nhez flous?,tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_08,0
+llm_tn_lat_formalites_visa_09,lezem assurance voyage lel visa?,tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_09,0
+llm_tn_lat_formalites_visa_10,famma e-visa l Masr?,tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_10,0
+llm_tn_lat_formalites_visa_11,9addech soum el visa l Italie?,tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_11,0
+llm_tn_lat_formalites_visa_12,el sghir lezmou passport wa7dou?,tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_12,0
+llm_tn_lat_formalites_visa_13,win n7ott el dossier mta3 el visa?,tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_13,0
+llm_tn_lat_formalites_visa_14,lezem certificat vaccin lel safra?,tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_14,0
+llm_tn_lat_formalites_visa_15,najem nod5ol Dubai b visa a l'arrivee?,tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_15,0
