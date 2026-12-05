@@ -1,0 +1,63 @@
+XLM-R base fine-tuned | 278,047,493 parameters | 1129 MB on disk | trained in 3290 s on 871 queries (GPU) | max_len 64, 5 epochs, lr 2e-05
+
+===== VAL (seed 42) (179 queries) =====
+accuracy: 0.966   |   macro-F1: 0.967   |   110.5 ms per query (one at a time, CPU)
+              precision    recall  f1-score   support
+
+          fr      1.000     0.972     0.986        36
+          en      1.000     1.000     1.000        36
+         msa      0.881     1.000     0.937        37
+       tn_ar      1.000     0.865     0.928        37
+      tn_lat      0.971     1.000     0.985        33
+
+    accuracy                          0.966       179
+   macro avg      0.970     0.967     0.967       179
+weighted avg      0.970     0.966     0.966       179
+
+confusion matrix:
+             pred_fr  pred_en  pred_msa  pred_tn_ar  pred_tn_lat
+true_fr           35        0         0           0            1
+true_en            0       36         0           0            0
+true_msa           0        0        37           0            0
+true_tn_ar         0        0         5          32            0
+true_tn_lat        0        0         0           0           33
+
+errors (6):
+                                                                    text  lang   pred      source
+                                                                    uber    fr tn_lat     massive
+                                                         هذا طريق لوتيل؟ tn_ar    msa madar_tunis
+هاك. أعطي هذا للوتيل دوبا ما توصل. وهاذي خريطة المدينة. عدي إقامة باهية. tn_ar    msa madar_tunis
+                                            أعمل فاتورات منفصلين، يعيشك. tn_ar    msa madar_tunis
+                                               المغرب الجو فيه كيف تونس؟ tn_ar    msa         llm
+                                                      عندك رحلات سياحية؟ tn_ar    msa madar_tunis
+
+===== TEST (seed 42) (175 queries) =====
+accuracy: 0.989   |   macro-F1: 0.989   |   110.5 ms per query (one at a time, CPU)
+              precision    recall  f1-score   support
+
+          fr      0.973     1.000     0.986        36
+          en      1.000     1.000     1.000        35
+         msa      0.973     1.000     0.986        36
+       tn_ar      1.000     0.972     0.986        36
+      tn_lat      1.000     0.969     0.984        32
+
+    accuracy                          0.989       175
+   macro avg      0.989     0.988     0.989       175
+weighted avg      0.989     0.989     0.989       175
+
+confusion matrix:
+             pred_fr  pred_en  pred_msa  pred_tn_ar  pred_tn_lat
+true_fr           36        0         0           0            0
+true_en            0       35         0           0            0
+true_msa           0        0        36           0            0
+true_tn_ar         0        0         1          35            0
+true_tn_lat        1        0         0           0           31
+
+errors (2):
+                                  text   lang pred      source
+مرحبا بيكم على الخطوط الجوية ار فرانس.  tn_ar  msa madar_tunis
+      lezem assurance voyage lel visa? tn_lat   fr         llm
+
+===== 1 SEED (CPU run) =====
+ seed  val_f1  test_acc  test_f1   train_s
+   42   0.967    0.9886   0.9885 3289.8279
