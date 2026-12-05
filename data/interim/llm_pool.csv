@@ -374,3 +374,139 @@ llm_tn_lat_formalites_visa_12,el sghir lezmou passport wa7dou?,tn_lat,destinatio
 llm_tn_lat_formalites_visa_13,win n7ott el dossier mta3 el visa?,tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_13,0
 llm_tn_lat_formalites_visa_14,lezem certificat vaccin lel safra?,tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_14,0
 llm_tn_lat_formalites_visa_15,najem nod5ol Dubai b visa a l'arrivee?,tn_lat,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_15,0
+llm_fr_meilleure_periode_01,Quelle est la meilleure période pour visiter Djerba ?,fr,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_01,0
+llm_en_meilleure_periode_01,When is the best time to visit Djerba?,en,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_01,0
+llm_fr_meilleure_periode_02,Quel mois est idéal pour aller à Tozeur ?,fr,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_02,0
+llm_en_meilleure_periode_02,Which month is ideal for Tozeur?,en,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_02,0
+llm_fr_meilleure_periode_03,C'est une bonne idée d'aller à Istanbul en été ?,fr,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_03,0
+llm_en_meilleure_periode_03,Is summer a good time for Istanbul?,en,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_03,0
+llm_fr_meilleure_periode_04,Quand est-ce qu'il y a le moins de touristes à Hammamet ?,fr,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_04,0
+llm_en_meilleure_periode_04,When are there the fewest tourists in Hammamet?,en,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_04,0
+llm_fr_meilleure_periode_05,Quelle saison choisir pour visiter Paris ?,fr,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_05,0
+llm_en_meilleure_periode_05,Which season is best to visit Paris?,en,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_05,0
+llm_fr_meilleure_periode_06,On peut aller dans le désert en hiver ?,fr,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_06,0
+llm_en_meilleure_periode_06,Is winter a good time for the desert?,en,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_06,0
+llm_fr_meilleure_periode_07,"Voyager pendant le ramadan en Tunisie, c'est conseillé ?",fr,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_07,0
+llm_en_meilleure_periode_07,Is it a good idea to travel in Tunisia during Ramadan?,en,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_07,0
+llm_fr_meilleure_periode_08,Quand les prix sont-ils les plus bas à Sousse ?,fr,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_08,0
+llm_en_meilleure_periode_08,When are prices lowest in Sousse?,en,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_08,0
+llm_fr_meilleure_periode_09,"Avril, c'est bien pour Rome ?",fr,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_09,0
+llm_en_meilleure_periode_09,Is April a good month for Rome?,en,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_09,0
+llm_fr_meilleure_periode_10,Quelle est la meilleure saison pour la plage à Tabarka ?,fr,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_10,0
+llm_en_meilleure_periode_10,What's the best beach season in Tabarka?,en,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_10,0
+llm_fr_meilleure_periode_11,On peut encore se baigner à Djerba en novembre ?,fr,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_11,0
+llm_en_meilleure_periode_11,Can you still swim in Djerba in November?,en,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_11,0
+llm_fr_meilleure_periode_12,Quand peut-on voir de la neige à Ain Draham ?,fr,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_12,0
+llm_en_meilleure_periode_12,When can you see snow in Ain Draham?,en,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_12,0
+llm_fr_meilleure_periode_13,Printemps ou automne pour le Maroc ?,fr,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_13,0
+llm_en_meilleure_periode_13,Spring or autumn for Morocco?,en,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_13,0
+llm_fr_meilleure_periode_14,Quelle est la meilleure période pour aller à Dubaï ?,fr,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_14,0
+llm_en_meilleure_periode_14,When's the best time to go to Dubai?,en,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_14,0
+llm_fr_meilleure_periode_15,À partir de quand l'été commence vraiment à Monastir ?,fr,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_15,0
+llm_en_meilleure_periode_15,When does summer really start in Monastir?,en,meteo_saison,meilleure_periode,,llm,llm_tnlat_meilleure_periode_15,0
+llm_fr_meilleure_periode_16,c quoi le meilleur moment pour voir les cerisiers au Japon,fr,meteo_saison,meilleure_periode,,llm,llm_meilleure_periode_16,0
+llm_en_meilleure_periode_16,best time to see cherry blossoms in japan?,en,meteo_saison,meilleure_periode,,llm,llm_meilleure_periode_16,0
+llm_fr_meilleure_periode_17,"Décembre, c'est une bonne période pour Londres ?",fr,meteo_saison,meilleure_periode,,llm,llm_meilleure_periode_17,0
+llm_en_meilleure_periode_17,Is December a good time to visit London?,en,meteo_saison,meilleure_periode,,llm,llm_meilleure_periode_17,0
+llm_fr_cout_estime_01,Combien coûte un voyage d'une semaine à Istanbul ?,fr,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_01,0
+llm_en_cout_estime_01,How much does a week in Istanbul cost?,en,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_01,0
+llm_fr_cout_estime_02,Quel budget prévoir pour un weekend à Djerba entre amis ?,fr,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_02,0
+llm_en_cout_estime_02,What budget for a weekend in Djerba with friends?,en,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_02,0
+llm_fr_cout_estime_03,Combien on dépense pour manger par jour à Paris ?,fr,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_03,0
+llm_en_cout_estime_03,How much do you spend on food per day in Paris?,en,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_03,0
+llm_fr_cout_estime_04,On peut faire Tozeur avec 500 dinars ?,fr,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_04,0
+llm_en_cout_estime_04,Can I do Tozeur on 500 dinars?,en,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_04,0
+llm_fr_cout_estime_05,Combien coûtent les visites à Rome ?,fr,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_05,0
+llm_en_cout_estime_05,How much do sightseeing tours cost in Rome?,en,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_05,0
+llm_fr_cout_estime_06,Quel est le prix d'entrée au musée du Bardo ?,fr,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_06,0
+llm_en_cout_estime_06,What's the entrance fee for the Bardo Museum?,en,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_06,0
+llm_fr_cout_estime_07,Combien coûte un voyage organisé en Turquie ?,fr,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_07,0
+llm_en_cout_estime_07,How much is an organized trip to Turkey?,en,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_07,0
+llm_fr_cout_estime_08,La vie est chère à Dubaï ?,fr,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_08,0
+llm_en_cout_estime_08,Is Dubai expensive?,en,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_08,0
+llm_fr_cout_estime_09,Quel budget pour 10 jours en France ?,fr,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_09,0
+llm_en_cout_estime_09,What budget for 10 days in France?,en,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_09,0
+llm_fr_cout_estime_10,Combien coûte une excursion dans le désert ?,fr,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_10,0
+llm_en_cout_estime_10,How much is a desert excursion?,en,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_10,0
+llm_fr_cout_estime_11,"Un séjour à Hammamet en été, c'est cher ?",fr,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_11,0
+llm_en_cout_estime_11,Is a summer stay in Hammamet expensive?,en,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_11,0
+llm_fr_cout_estime_12,Combien coûtent les transports à Londres par jour ?,fr,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_12,0
+llm_en_cout_estime_12,How much is public transport in London per day?,en,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_12,0
+llm_fr_cout_estime_13,Le Maroc est moins cher que la Turquie ?,fr,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_13,0
+llm_en_cout_estime_13,Is Morocco cheaper than Turkey?,en,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_13,0
+llm_fr_cout_estime_14,Combien coûte une balade en quad à Douz ?,fr,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_14,0
+llm_en_cout_estime_14,How much is a quad ride in Douz?,en,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_14,0
+llm_fr_cout_estime_15,Quel budget pour une lune de miel à Djerba ?,fr,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_15,0
+llm_en_cout_estime_15,What budget for a honeymoon in Djerba?,en,budget_change,cout_estime,,llm,llm_tnlat_cout_estime_15,0
+llm_fr_cout_estime_16,combien pour un billet d'entrée a Disneyland Paris,fr,budget_change,cout_estime,,llm,llm_cout_estime_16,0
+llm_en_cout_estime_16,how much is a ticket to Disneyland Paris,en,budget_change,cout_estime,,llm,llm_cout_estime_16,0
+llm_fr_cout_estime_17,Ça revient à combien un road trip dans le sud tunisien ?,fr,budget_change,cout_estime,,llm,llm_cout_estime_17,0
+llm_en_cout_estime_17,How much would a road trip in southern Tunisia cost?,en,budget_change,cout_estime,,llm,llm_cout_estime_17,0
+llm_fr_paiement_budget_01,Je peux payer par carte à Djerba ?,fr,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_01,0
+llm_en_paiement_budget_01,Can I pay by card in Djerba?,en,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_01,0
+llm_fr_paiement_budget_02,Faut-il prendre du cash pour Istanbul ?,fr,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_02,0
+llm_en_paiement_budget_02,Should I bring cash to Istanbul?,en,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_02,0
+llm_fr_paiement_budget_03,L'hôtel accepte la carte Visa ?,fr,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_03,0
+llm_en_paiement_budget_03,Does the hotel accept Visa?,en,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_03,0
+llm_fr_paiement_budget_04,Je peux payer en plusieurs fois ?,fr,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_04,0
+llm_en_paiement_budget_04,Can I pay in installments?,en,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_04,0
+llm_fr_paiement_budget_05,Il y a un distributeur près de l'hôtel ?,fr,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_05,0
+llm_en_paiement_budget_05,Is there an ATM near the hotel?,en,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_05,0
+llm_fr_paiement_budget_06,La carte e-dinar marche à l'étranger ?,fr,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_06,0
+llm_en_paiement_budget_06,Does the e-dinar card work abroad?,en,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_06,0
+llm_fr_paiement_budget_07,Combien d'argent je peux sortir de Tunisie au maximum ?,fr,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_07,0
+llm_en_paiement_budget_07,What's the maximum amount of money I can take out of Tunisia?,en,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_07,0
+llm_fr_paiement_budget_08,Il faut payer un acompte pour réserver ?,fr,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_08,0
+llm_en_paiement_budget_08,Do I need to pay a deposit to book?,en,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_08,0
+llm_fr_paiement_budget_09,Je peux payer avec PayPal ?,fr,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_09,0
+llm_en_paiement_budget_09,Can I pay with PayPal?,en,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_09,0
+llm_fr_paiement_budget_10,Il y a des frais quand je paie par carte en France ?,fr,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_10,0
+llm_en_paiement_budget_10,Are there fees when I pay by card in France?,en,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_10,0
+llm_fr_paiement_budget_11,Quelle est la meilleure façon de payer à l'étranger ?,fr,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_11,0
+llm_en_paiement_budget_11,What's the best way to pay abroad?,en,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_11,0
+llm_fr_paiement_budget_12,Les louages acceptent la carte ou seulement le cash ?,fr,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_12,0
+llm_en_paiement_budget_12,Do louages take cards or only cash?,en,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_12,0
+llm_fr_paiement_budget_13,Je peux payer en dinars à l'aéroport ?,fr,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_13,0
+llm_en_paiement_budget_13,Can I pay in dinars at the airport?,en,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_13,0
+llm_fr_paiement_budget_14,Il y a une réduction si je paie en espèces ?,fr,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_14,0
+llm_en_paiement_budget_14,Is there a discount if I pay cash?,en,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_14,0
+llm_fr_paiement_budget_15,La carte technologique marche pour réserver en ligne ?,fr,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_15,0
+llm_en_paiement_budget_15,Does the carte technologique work for online booking?,en,budget_change,paiement_budget,,llm,llm_tnlat_paiement_budget_15,0
+llm_fr_paiement_budget_16,Je peux payer le taxi par carte à Paris ?,fr,budget_change,paiement_budget,,llm,llm_paiement_budget_16,0
+llm_en_paiement_budget_16,Can I pay for a taxi by card in Paris?,en,budget_change,paiement_budget,,llm,llm_paiement_budget_16,0
+llm_fr_paiement_budget_17,Vous acceptez Apple Pay ?,fr,budget_change,paiement_budget,,llm,llm_paiement_budget_17,0
+llm_en_paiement_budget_17,Do you accept Apple Pay?,en,budget_change,paiement_budget,,llm,llm_paiement_budget_17,0
+llm_fr_formalites_visa_01,Les Tunisiens ont besoin d'un visa pour la Turquie ?,fr,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_01,0
+llm_en_formalites_visa_01,Do Tunisians need a visa for Turkey?,en,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_01,0
+llm_fr_formalites_visa_02,Comment faire une demande de visa Schengen ?,fr,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_02,0
+llm_en_formalites_visa_02,How do I apply for a Schengen visa?,en,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_02,0
+llm_fr_formalites_visa_03,Combien de temps pour obtenir un visa pour la France ?,fr,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_03,0
+llm_en_formalites_visa_03,How long does it take to get a French visa?,en,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_03,0
+llm_fr_formalites_visa_04,"Mon passeport expire en mars, je peux voyager ?",fr,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_04,0
+llm_en_formalites_visa_04,"My passport expires in March, can I still travel?",en,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_04,0
+llm_fr_formalites_visa_05,La carte d'identité suffit pour aller en Libye ?,fr,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_05,0
+llm_en_formalites_visa_05,Is an ID card enough to go to Libya?,en,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_05,0
+llm_fr_formalites_visa_06,Quels documents pour un visa canadien ?,fr,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_06,0
+llm_en_formalites_visa_06,What documents do I need for a Canadian visa?,en,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_06,0
+llm_fr_formalites_visa_07,Il faut un visa pour le Maroc ?,fr,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_07,0
+llm_en_formalites_visa_07,Do I need a visa for Morocco?,en,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_07,0
+llm_fr_formalites_visa_08,Combien d'argent je peux déclarer à la douane ?,fr,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_08,0
+llm_en_formalites_visa_08,How much money can I declare at customs?,en,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_08,0
+llm_fr_formalites_visa_09,L'assurance voyage est obligatoire pour le visa ?,fr,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_09,0
+llm_en_formalites_visa_09,Is travel insurance required for the visa?,en,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_09,0
+llm_fr_formalites_visa_10,Il existe un e-visa pour l'Égypte ?,fr,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_10,0
+llm_en_formalites_visa_10,Is there an e-visa for Egypt?,en,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_10,0
+llm_fr_formalites_visa_11,Combien coûte le visa pour l'Italie ?,fr,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_11,0
+llm_en_formalites_visa_11,How much does an Italian visa cost?,en,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_11,0
+llm_fr_formalites_visa_12,Un enfant a besoin de son propre passeport ?,fr,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_12,0
+llm_en_formalites_visa_12,Does a child need their own passport?,en,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_12,0
+llm_fr_formalites_visa_13,Où déposer mon dossier de visa ?,fr,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_13,0
+llm_en_formalites_visa_13,Where do I submit my visa application?,en,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_13,0
+llm_fr_formalites_visa_14,Il faut un certificat de vaccination pour voyager ?,fr,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_14,0
+llm_en_formalites_visa_14,Do I need a vaccination certificate to travel?,en,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_14,0
+llm_fr_formalites_visa_15,On peut avoir un visa à l'arrivée à Dubaï ?,fr,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_15,0
+llm_en_formalites_visa_15,Can I get a visa on arrival in Dubai?,en,destinations_activites,formalites_visa,,llm,llm_tnlat_formalites_visa_15,0
+llm_fr_formalites_visa_16,C'est quoi les conditions pour un visa étudiant en Allemagne ?,fr,destinations_activites,formalites_visa,,llm,llm_formalites_visa_16,0
+llm_en_formalites_visa_16,What are the requirements for a student visa in Germany?,en,destinations_activites,formalites_visa,,llm,llm_formalites_visa_16,0
+llm_fr_formalites_visa_17,Faut-il un visa de transit pour une escale à Londres ?,fr,destinations_activites,formalites_visa,,llm,llm_formalites_visa_17,0
+llm_en_formalites_visa_17,Do I need a transit visa for a layover in London?,en,destinations_activites,formalites_visa,,llm,llm_formalites_visa_17,0
