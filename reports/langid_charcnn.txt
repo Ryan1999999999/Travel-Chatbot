@@ -1,0 +1,56 @@
+char-CNN from scratch | 33,285 parameters | 0.14 MB on disk | trained in 3.0 s on 871 queries (cpu) | best val macro-F1 0.989
+
+===== VAL (179 queries) =====
+accuracy: 0.989   |   macro-F1: 0.989   |   0.311 ms per query (one at a time, CPU)
+              precision    recall  f1-score   support
+
+          fr      1.000     1.000     1.000        36
+          en      1.000     1.000     1.000        36
+         msa      1.000     0.946     0.972        37
+       tn_ar      0.949     1.000     0.974        37
+      tn_lat      1.000     1.000     1.000        33
+
+    accuracy                          0.989       179
+   macro avg      0.990     0.989     0.989       179
+weighted avg      0.989     0.989     0.989       179
+
+confusion matrix:
+             pred_fr  pred_en  pred_msa  pred_tn_ar  pred_tn_lat
+true_fr           36        0         0           0            0
+true_en            0       36         0           0            0
+true_msa           0        0        35           2            0
+true_tn_ar         0        0         0          37            0
+true_tn_lat        0        0         0           0           33
+
+errors (2):
+                          text lang  pred source
+ما متوسط درجة الحرارة في سوسة؟  msa tn_ar    llm
+ هل الرياح قوية في بنزرت عادة؟  msa tn_ar    llm
+
+===== TEST (175 queries) =====
+accuracy: 0.983   |   macro-F1: 0.983   |   0.335 ms per query (one at a time, CPU)
+              precision    recall  f1-score   support
+
+          fr      0.947     1.000     0.973        36
+          en      1.000     0.943     0.971        35
+         msa      1.000     0.972     0.986        36
+       tn_ar      0.973     1.000     0.986        36
+      tn_lat      1.000     1.000     1.000        32
+
+    accuracy                          0.983       175
+   macro avg      0.984     0.983     0.983       175
+weighted avg      0.984     0.983     0.983       175
+
+confusion matrix:
+             pred_fr  pred_en  pred_msa  pred_tn_ar  pred_tn_lat
+true_fr           36        0         0           0            0
+true_en            2       33         0           0            0
+true_msa           0        0        35           1            0
+true_tn_ar         0        0         0          36            0
+true_tn_lat        0        0         0           0           32
+
+errors (3):
+                                          text lang  pred source
+We're 4 people, we need an apartment in Nabeul   en    fr    llm
+                      Do you accept Apple Pay?   en    fr    llm
+               ما هو المناخ في الجنوب التونسي؟  msa tn_ar    llm
