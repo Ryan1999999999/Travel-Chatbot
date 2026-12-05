@@ -10,21 +10,53 @@
 
 &#x20; (variants → canonical name + country) before any API call.
 
-\## Module 4 — places (2026-12-05)
+\## Module 4 — dates (2026-12-05)
 
-\- Gazetteer of \~85 places (34 Tunisian cities, foreign cities, countries, regions), variants in
+\- Rule-based (no library handles Tunisian: ghodwa, nhar sebt, lilet ras el 3am). Types: date, range, duration, event.
 
-&#x20; Latin, Arabizi and Arabic, most taken from the form answers.
+\- Past dates → next occurrence. Tunisian ambiguities: jem3a = Friday after "nhar", else "a week";
 
-\- Matching: normalization → longest phrase first → glued prepositions (lcanada, لجربة) → fuzzy (difflib, 0.85).
+&#x20; chta = winter after "f/fel", else rain (ignored). "May"/"été" alone not taken as dates.
 
-\- On the 97 real form answers: 21/21 places found, 0 false positives (taxi, train, visa, sfara never matched).
+\- Checked on 97 real answers + 346 generated sentences: all dates correct, 0 false positives.
 
-\- Geocoding with canonical name + country code: 73/75 found; Aïn Draham and Ksar Ghilane unknown,
+&#x20; 3 bugs found and fixed on real data: "el semaine hedhi" (Tunisian word order), "lhad jay" (next Sunday), surface cut.
 
-&#x20; Mecca → "Mecca East" (wrong place) → fixed coordinates for these 3.
+\- Limitation: English month-first ranges ("July 10 to 15") not handled.
 
-\- 76 of 97 real answers contain NO place → clarification question will be needed often
+\- 36 unit tests (dates 18, places 10, APIs 8), "today" fixed for reproducibility.
 
-&#x20; (or the intent doesn't need one, e.g. visa questions).
+\## Module 2 — travel filter (2026-12-05)
+
+\- v1: One-Class SVM, threshold optimizing macro-F1: MiniLM kept only 67 % of travel (63 % non-travel rejected);
+
+&#x20; TF-IDF kept 3 % (rejects everything). Errors: short hotel-service questions rejected ("Is breakfast included?");
+
+&#x20; "alarme pour le vol du matin" accepted.
+
+\- Data finding: MASSIVE ar-SA ("msa") is often Saudi/Gulf dialect (وش, أبي, حقي) — also affects module 1 labels.
+
+\- Hard negatives added: 120 MADAR sentences out of scope (restaurant, shopping, health...), Tunis + MSA, reviewed.
+
+\- v2: threshold = keep >= 90 % of travel on val, then max rejection. Non-travel split in thirds by group\_id.
+
+&#x20; Test (travel kept / non-travel rejected / easy MASSIVE / hard MADAR / ms per query):
+
+&#x20;   tfidf  ocsvm   83.4 / 3.9  / 5.1  / 2.0  / 6.7
+
+&#x20;   tfidf  knn     80.0 / 37.1 / 44.9 / 25.0 / 5.6
+
+&#x20;   tfidf  logreg  89.7 / 49.6 / 57.7 / 37.0 / 5.7
+
+&#x20;   minilm ocsvm   88.6 / 48.0 / 60.9 / 28.0 / 19.3
+
+&#x20;   minilm knn     92.0 / 45.3 / 60.9 / 21.0 / 24.8
+
+&#x20;   minilm logreg  92.6 / 71.5 / 89.7 / 43.0 / 18.8   <- chosen
+
+\- Findings: representation matters most for one-class; negatives add +23 pts rejection at equal travel kept;
+
+&#x20; kNN no better than OCSVM; hard negatives remain hard (43 %). Caveats: 1 split, no Arabizi negatives yet.
+
+
 

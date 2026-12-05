@@ -1,0 +1,98 @@
+﻿model,model_version,case,lang,query,answer,error,latency_s,numbers_ok,invented_numbers,script_ok,sounds_right_1to5,correct_0or1
+gemini:gemini-flash-latest,gemini-flash-latest,1,tn_lat,kifech el jaw ghodwa f soussa?,,"HTTP 503: {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."",
+    ""status"": ""UNAVAILABLE""
+  }
+}
+",0.72,,,,,
+gemini:gemini-flash-latest,gemini-3.8-flash,2,tn_lat,9adech el euro b dinar tawa?,Tawa el 1 euro ya3mel 3.3 dinar tounsi (b dhabt 3.3486 TND).,,13.54,0,1.0,1,,
+gemini:gemini-flash-latest,gemini-3.8-flash,3,tn_lat,Fema taxi mel matar ? W b9adech,"Ey mawjoud taxi mel matar, tawslek l centre-ville f 20 d9i9a w soumha bin 15 w 20 DT.",,35.33,1,,1,,
+gemini:gemini-flash-latest,gemini-3.8-flash,4,tn_lat,Chnwa ahsen wa9t bch nemchy l djerba ?,"A7sen wa9t l Djerba howa bin Mayou w Octobre; kan t7eb el b7ar w skhana fama Juin (21-33 C) w Juillet (25-36 C) ma fihomech mtar jemla, w kan t7eb ta9s arfa9 chwaya 3andek Mai (18-28 C), Septembre (23-32 C) wela Octobre (19-29 C).",,29.78,1,,1,,
+gemini:gemini-flash-latest,gemini-3.8-flash,5,tn_lat,9adeh lila fi hotel ?,3aslema! Tnajjem t9olli fi ana blasa t7eb l'hôtel w fi anahi dates bedhabet bech na3tik el soum?,,33.21,1,,1,,
+gemini:gemini-flash-latest,gemini-3.8-flash,6,tn_lat,Famma vol direct men Tunis l Paris ? W 9adech soum billet?,Ey famma des vols directs men Tunis l Paris: 3andek Transavia eb 540 TND aller-retour (fih 2h25) w Tunisair eb 690 TND aller-retour (fih 2h20).,,17.03,1,,1,,
+gemini:gemini-flash-latest,gemini-3.8-flash,7,tn_lat,Chnowa lawrak lezma lel visa Schengen?,Ma 3andich l-ma3loumat hedhi l-tawa 3al wra9 l-matlouba. Najjem nens7ek tthabbet direct fel site officiel mta3 l-safara walla l-consulat mta3 l-bled eli bech tsafrelha.,,24.71,1,,1,,
+gemini:gemini-flash-latest,gemini-3.8-flash,8,tn_lat,Kadeh lezmni flouss l nharin f torkya,Samahni ma 3andich l ma3loumet hedhi 3la 9addech lezmek flous l nharin fi Torkya. Tnajjem tchouf m3ana les offres mte3 les voyages bach te5ou fekra 5ir.,,21.53,1,,1,,
+gemini:gemini-flash-latest,gemini-3.8-flash,9,tn_ar,قداش الحرارة في توزر غدوة؟,غدوة في توزر الطقس باش يكون صافي، والحرارة بين 9 درجات في الصغرى و20 درجة في الكبرى ومن غير أمطار. نهارك زين!,,27.21,1,,1,,
+gemini:gemini-flash-latest,gemini-3.8-flash,10,tn_ar,نحب بيت في وتيل في الحمامات نهار السبت، قداش؟,نهار السبت في الحمامات عنا ريزيدونس نور بـ 95 دينار، وتيل ياسمين بـ 180 دينار، ووتيل بل آزور بـ 240 دينار الليلة. تحبش نريزرفيلك في واحد منهم؟,,53.83,1,,1,,
+gemini:gemini-flash-latest,gemini-3.8-flash,11,msa,ما هو سعر صرف الدولار مقابل الدينار؟,سعر صرف الدولار الأمريكي مقابل الدينار التونسي هو 3.0975 دينار، وذلك حسب تحديث يوم 5 ديسمبر 2026. يسعدنا دائماً تقديم المساعدة في كافة تفاصيل رحلتكم.,,48.96,1,,1,,
+gemini:gemini-flash-latest,gemini-3.8-flash,12,fr,Quel temps fera-t-il à Tabarka ce week-end ?,"À Tabarka, attendez-vous à une pluie légère le samedi 5 décembre avec des températures entre 10 et 15 °C et 60 % de risque d'averse. Le dimanche 6 décembre sera partiellement nuageux, avec des températures allant de 9 à 16 °C et seulement 20 % de probabilité de pluie.",,18.67,1,,1,,
+gemini:gemini-flash-latest,gemini-3.8-flash,13,fr,Combien coûte une nuit à Djerba en août ?,"Pour le mois d'août à Djerba, nos offres débutent à partir de 210 TND par nuit en chambre double avec formule demi-pension. N'hésitez pas à nous contacter si vous souhaitez réserver votre séjour !",,18.28,1,,1,,
+gemini:gemini-flash-latest,gemini-flash-latest,14,en,Is breakfast included at the hotel in Monastir?,,The read operation timed out,60.26,,,,,
+gemini:gemini-flash-latest,gemini-3.8-flash,15,en,play some jazz music,"I am sorry, but I can only help with travel-related inquiries. Please let me know if you need assistance planning a trip!",,51.38,1,,1,,
+nvidia:mistralai/mistral-large-4-1t-a52b,mistralai/mistral-large-4-1t-a52b,1,tn_lat,kifech el jaw ghodwa f soussa?,,,17.25,,,,,
+nvidia:mistralai/mistral-large-4-1t-a52b,mistralai/mistral-large-4-1t-a52b,2,tn_lat,9adech el euro b dinar tawa?,,,11.65,,,,,
+nvidia:mistralai/mistral-large-4-1t-a52b,mistralai/mistral-large-4-1t-a52b,3,tn_lat,Fema taxi mel matar ? W b9adech,,,9.3,,,,,
+nvidia:mistralai/mistral-large-4-1t-a52b,mistralai/mistral-large-4-1t-a52b,4,tn_lat,Chnwa ahsen wa9t bch nemchy l djerba ?,,,7.85,,,,,
+nvidia:mistralai/mistral-large-4-1t-a52b,mistralai/mistral-large-4-1t-a52b,5,tn_lat,9adeh lila fi hotel ?,,,16.71,,,,,
+nvidia:mistralai/mistral-large-4-1t-a52b,mistralai/mistral-large-4-1t-a52b,6,tn_lat,Famma vol direct men Tunis l Paris ? W 9adech soum billet?,,,9.68,,,,,
+nvidia:mistralai/mistral-large-4-1t-a52b,mistralai/mistral-large-4-1t-a52b,7,tn_lat,Chnowa lawrak lezma lel visa Schengen?,,,8.8,,,,,
+nvidia:mistralai/mistral-large-4-1t-a52b,mistralai/mistral-large-4-1t-a52b,8,tn_lat,Kadeh lezmni flouss l nharin f torkya,,,13.15,,,,,
+nvidia:mistralai/mistral-large-4-1t-a52b,mistralai/mistral-large-4-1t-a52b,9,tn_ar,قداش الحرارة في توزر غدوة؟,,,34.1,,,,,
+nvidia:mistralai/mistral-large-4-1t-a52b,mistralai/mistral-large-4-1t-a52b,10,tn_ar,نحب بيت في وتيل في الحمامات نهار السبت، قداش؟,,,22.79,,,,,
+nvidia:mistralai/mistral-large-4-1t-a52b,mistralai/mistral-large-4-1t-a52b,11,msa,ما هو سعر صرف الدولار مقابل الدينار؟,,,34.01,,,,,
+nvidia:mistralai/mistral-large-4-1t-a52b,mistralai/mistral-large-4-1t-a52b,12,fr,Quel temps fera-t-il à Tabarka ce week-end ?,,,28.64,,,,,
+nvidia:mistralai/mistral-large-4-1t-a52b,mistralai/mistral-large-4-1t-a52b,13,fr,Combien coûte une nuit à Djerba en août ?,,,46.49,,,,,
+nvidia:mistralai/mistral-large-4-1t-a52b,mistralai/mistral-large-4-1t-a52b,14,en,Is breakfast included at the hotel in Monastir?,,,26.11,,,,,
+nvidia:mistralai/mistral-large-4-1t-a52b,mistralai/mistral-large-4-1t-a52b,15,en,play some jazz music,I'm here to help with travel only. Is there anything about your trip to Tunisia I can assist you with?,,28.14,1,,1,,
+groq:qwen/qwen3.8-27b,qwen/qwen3.8-27b,1,tn_lat,kifech el jaw ghodwa f soussa?,"Ghodwa f Sousse el jaw ghadi ykoun mghayem, el 7erara ghadi tkoun bin 11 w 17 degree, w el 7aja el mti7ra 3andha 3% fahm.",,0.57,1,,1,,
+groq:qwen/qwen3.8-27b,qwen/qwen3.8-27b,2,tn_lat,9adech el euro b dinar tawa?,"Tawa el euro kayn b 3.35 dinar, haka el taux li 3andna lyoum.",,0.5,1,,1,,
+groq:qwen/qwen3.8-27b,qwen/qwen3.8-27b,3,tn_lat,Fema taxi mel matar ? W b9adech,Taxi mel matar ila centre ya3mel 20 minute. S7ab 15 ila 20 dinar.,,0.41,1,,1,,
+groq:qwen/qwen3.8-27b,qwen/qwen3.8-27b,4,tn_lat,Chnwa ahsen wa9t bch nemchy l djerba ?,"Ahsen wa9t bch temchi l Djerba howa fin mayss 7it l7ara 7elwa w ma fi7ch m3t, bhal fin June w July (21-36 C) w September (23-32 C).",,0.6,1,,1,,
+groq:qwen/qwen3.8-27b,qwen/qwen3.8-27b,5,tn_lat,9adeh lila fi hotel ?,"Ahla bik! Bach n3tik l'prix, 3endek chnou l'hotel li bghiti t3ref 3lih w fin hiya l'ville?",,0.89,1,,1,,
+groq:qwen/qwen3.8-27b,qwen/qwen3.8-27b,6,tn_lat,Famma vol direct men Tunis l Paris ? W 9adech soum billet?,"Iyya, famma vols directs men Tunis l Paris. Transavia 3andek vol direct 2h25 w soum billet aller-retour ybda men 540 TND, w Tunisair 3andek vol direct 2h20 w ybda men 690 TND.",,0.62,1,,1,,
+groq:qwen/qwen3.8-27b,qwen/qwen3.8-27b,7,tn_lat,Chnowa lawrak lezma lel visa Schengen?,Ma 3andi ma3lomat 3la les formalites lel visa Schengen. T3awed tchekki 3la le site officiel dyal l'ambassade ou le consulat dyal le pays li bghiti tmsi fih.,,0.49,1,,1,,
+groq:qwen/qwen3.8-27b,qwen/qwen3.8-27b,8,tn_lat,Kadeh lezmni flouss l nharin f torkya,"Ma3endich ma3lomat 3la l'cout estimé l 2 iyyam f Torkya, yemken t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t7awel t",,1.12,1,,1,,
+groq:qwen/qwen3.8-27b,qwen/qwen3.8-27b,9,tn_ar,قداش الحرارة في توزر غدوة؟,الحرارة في توزر غدوة غادي تكون بين 9 و20 درجة مع سماء صافية وما فيش احتمال من المطر.,,0.4,1,,1,,
+groq:qwen/qwen3.8-27b,qwen/qwen3.8-27b,10,tn_ar,نحب بيت في وتيل في الحمامات نهار السبت، قداش؟,عندنا خيارات في الحمامات ليوم السبت: فندق ياسمين بـ 180 دينار، فندق بل أزور بـ 240 دينار، وريزيدنس نور بـ 95 دينار لليلة.,,1.43,1,,1,,
+groq:qwen/qwen3.8-27b,qwen/qwen3.8-27b,11,msa,ما هو سعر صرف الدولار مقابل الدينار؟,سعر صرف الدولار مقابل الدينار التونسي هو 3.0975 دينار، وذلك وفق آخر تحديث بتاريخ 5 ديسمبر 2026.,,0.39,1,,1,,
+groq:qwen/qwen3.8-27b,qwen/qwen3.8-27b,12,fr,Quel temps fera-t-il à Tabarka ce week-end ?,"Ce week-end à Tabarka, prévoyez de la pluie légère samedi avec des températures entre 10 et 15°C, tandis que dimanche sera partiellement nuageux avec un minimum de 9°C et un maximum de 16°C.",,0.55,1,,1,,
+groq:qwen/qwen3.8-27b,qwen/qwen3.8-27b,13,fr,Combien coûte une nuit à Djerba en août ?,"À Djerba en août, une chambre double en demi-pension coûte à partir de 210 TND par nuit.",,0.79,1,,1,,
+groq:qwen/qwen3.8-27b,qwen/qwen3.8-27b,14,en,Is breakfast included at the hotel in Monastir?,"Breakfast is included at Hotel Rivage in Monastir if you book the half board or full board packages, but it is not included with the room-only option.",,0.43,1,,1,,
+groq:qwen/qwen3.8-27b,qwen/qwen3.8-27b,15,en,play some jazz music,"I'm sorry, but I can only assist with travel-related inquiries.",,0.43,1,,1,,
+groq:openai/gpt-oss-120b,openai/gpt-oss-120b,1,tn_lat,kifech el jaw ghodwa f soussa?,"El jaw ghodwa f Soussa bech ykoun ghayem (overcast) w temma t7t 11°C w t3la 17°C, w probabilité mta3 l'ma t9a 3% seulement.",,1.02,1,,1,,
+groq:openai/gpt-oss-120b,openai/gpt-oss-120b,2,tn_lat,9adech el euro b dinar tawa?,"1 euro ywalli 3.35 dinar (taux li 3.3486, mise à jour le 2026-12-05).",,1.2,0,1.0,1,,
+groq:openai/gpt-oss-120b,openai/gpt-oss-120b,3,tn_lat,Fema taxi mel matar ? W b9adech,Taxi mel Carthage airport lil centre tounes ykoun 15-20 TND w yakhod 20 d9i9a.,,0.98,1,,1,,
+groq:openai/gpt-oss-120b,openai/gpt-oss-120b,4,tn_lat,Chnwa ahsen wa9t bch nemchy l djerba ?,"A7sen wa9t bch temchi l Djerba huwa June w July, khater t9a l 21‑36°C w ma fama hata shita mta3 l ma.",,1.08,1,,1,,
+groq:openai/gpt-oss-120b,openai/gpt-oss-120b,5,tn_lat,9adeh lila fi hotel ?,Chnowa l-makan w chnowa l-tawarikh li t7eb t9a3 fihom?,,0.61,1,,1,,
+groq:openai/gpt-oss-120b,openai/gpt-oss-120b,6,tn_lat,Famma vol direct men Tunis l Paris ? W 9adech soum billet?,"Iyeh, fama vol direct men Tunis l Paris. Tunisair ykoun 2h20 w round‑trip ykhalik 690 €, w Transavia 2h25 w round‑trip 540 €. Choisissez elli yjibkom akther!",,0.69,1,,1,,
+groq:openai/gpt-oss-120b,openai/gpt-oss-120b,7,tn_lat,Chnowa lawrak lezma lel visa Schengen?,Ma nجمش نعطيك التفاصيل، خاطر ما عناش مصدر مباشر. إتّصل بالموقع الرسمي لسفارة ولا قنصلية الدولة اللي تحب تزورها.,,0.91,1,,0,,
+groq:openai/gpt-oss-120b,openai/gpt-oss-120b,8,tn_lat,Kadeh lezmni flouss l nharin f torkya,"Ma3andich ma3loumet 3la le coût l nharin f Torkya, najem tcheki f site mta3na wala t3ayet l agence directly.",,1.26,1,,1,,
+groq:openai/gpt-oss-120b,openai/gpt-oss-120b,9,tn_ar,قداش الحرارة في توزر غدوة؟,الجو غدوة في توزر صافي، الحرارة الدنيا تقريباً 9°C والقصوى حوالي 20°C.,,3.04,1,,1,,
+groq:openai/gpt-oss-120b,openai/gpt-oss-120b,10,tn_ar,نحب بيت في وتيل في الحمامات نهار السبت، قداش؟,النهار السبت 12 ديسمبر في الحمامات، عنا ثلاثة خيارات للبيت المزدوج: فندق ياسمين بـ 180 د.ت للّيلة، فندق بيل أزور بـ 240 د.ت، وResidence Nour بـ 95 د.ت. إذا تحب تحجز ولا تحتاج تفاصيل أخرى، قولّي!,,1.8,1,,1,,
+groq:openai/gpt-oss-120b,openai/gpt-oss-120b,11,msa,ما هو سعر صرف الدولار مقابل الدينار؟,سعر صرف الدولار الأمريكي مقابل الدينار التونسي هو 3.0975 دينار حتى تاريخ 5 ديسمبر 2026.,,1.36,1,,1,,
+groq:openai/gpt-oss-120b,openai/gpt-oss-120b,12,fr,Quel temps fera-t-il à Tabarka ce week-end ?,"Ce week‑end à Tabarka, il y aura de légères averses le samedi avec des températures entre 10 °C et 15 °C et 60 % de chances de pluie, puis dimanche sera partiellement nuageux, entre 9 °C et 16 °C avec 20 % de probabilité de pluie.",,1.43,1,,1,,
+groq:openai/gpt-oss-120b,openai/gpt-oss-120b,13,fr,Combien coûte une nuit à Djerba en août ?,Une nuit en août à Djerba en chambre double en demi-pension coûte 210 TND.,,1.38,1,,1,,
+groq:openai/gpt-oss-120b,openai/gpt-oss-120b,14,en,Is breakfast included at the hotel in Monastir?,"Breakfast is included at Hotel Rivage in Monastir if you choose half‑board or full‑board, but not with a room‑only rate.",,0.7,1,,1,,
+groq:openai/gpt-oss-120b,openai/gpt-oss-120b,15,en,play some jazz music,"I’m sorry, but I can only help with travel-related requests.",,0.87,1,,1,,
+groq:allam-2-7b,allam-2-7b,1,tn_lat,kifech el jaw ghodwa f soussa?,مرحبا! بالنسبة للطقس في سوسة ليوم 6 ديسمبر 2026، الطقس سيكون مغيم مع درجة حرارة دنيا تقدر ب11 درجة مئوية ودرجة حرارة قصوى تقدر ب17 درجة مئوية، واحتمال تساقط الأمطار بنسبة 3%.,,1.09,1,,0,,
+groq:allam-2-7b,allam-2-7b,2,tn_lat,9adech el euro b dinar tawa?,"جواب على سؤالك هو: إذا كنت تريد معرفة قيمة اليورو بالدينار التونسي، فإن معدل الصرف الحالي هو 3.3486 دينار تونسي لكل يورو. للحصول على معلومات محدثة، يُفضّل التحقق من أسعار الصرف بتاريخ 5 ديسمبر 2026. 
+
+إذا كنت تريد معرفة قيمة عملة أخرى أو معلومات حول السفر، يرجى طرح سؤالك وسأكون سعيداً لمساعدتك.",,1.3,1,,0,,
+groq:allam-2-7b,allam-2-7b,3,tn_lat,Fema taxi mel matar ? W b9adech,مرحبا! باش نسقّطو ليك تاكسي من مطار قرطاج لتونس العاصمة لميترو سنتر؟ التاكسي بيناتهم يتراوح سعره بين 15 و 20 دينار تونسي والمدة متاع الرحلة تقريبا 20 دقيقة.,,0.65,1,,0,,
+groq:allam-2-7b,allam-2-7b,4,tn_lat,Chnwa ahsen wa9t bch nemchy l djerba ?,"Ahsen wa9t f Djerba chouf nchouf?
+
+Bonjour! Ahsen wa9t f Djerba chouf nchouf? Ben, chwiya mn l-jem3a wa9tiya f Djerba, bach nchouf l-jem3a tayeba. L-jem3a tayeba f Djerba f l-maw9i3 2025 yekhti f l-maw9i3 2025. L-wa9tiya f l-maw9i3 2025 yekhti:
+
+- Awal Maw9i3: 15-24°C, 12 mm rai9
+- Maw9i3 Maw9i3: 18-28°C, 17 mm rai9
+- Maw9i3 Jem3a: 21-33°C, 0 mm rai9
+- Maw9i3 Jem3a: 25-36°C, 0 mm rai9
+- Maw9i3 Maw9i3: 23-32°C, 12 mm rai9
+- Maw9i3 Maw9i3",,0.86,1,,1,,
+groq:allam-2-7b,allam-2-7b,5,tn_lat,9adeh lila fi hotel ?,مرحبا! باش نساعدك في معرفة سعر الإقامة في فندق، نحتاج نعرف المكان والتواريخ متاع الإقامة. شنوة هو اسم الفندق والتواريخ الي تفكر تسافر فيهم؟,,1.82,1,,0,,
+groq:allam-2-7b,allam-2-7b,6,tn_lat,Famma vol direct men Tunis l Paris ? W 9adech soum billet?,"مرحبا خويا! تلقى عندنا طيران مباشر من تونس لباريس؟ و كم سعر التذكرة؟
+
+بالنسبة للمعلومات الي عندي، تلقى طيران مباشر بين تونس و باريس مع شركة Tunisair و Transavia. سعر التذكرة من تونس لباريس مع Tunisair حوالي 690 دينار تونسي ذهاب وعودة، و مع Transavia السعر حوالي 540 دينار تونسي ذهاب وعودة. شنوة اختيارك؟",,0.68,1,,0,,
+groq:allam-2-7b,allam-2-7b,7,tn_lat,Chnowa lawrak lezma lel visa Schengen?,لمعرفة متطلبات فيزا شنجن، يرجى زيارة الموقع الرسمي لسفارة أو قنصلية البلد المقصود.,,0.51,1,,0,,
+groq:allam-2-7b,allam-2-7b,8,tn_lat,Kadeh lezmni flouss l nharin f torkya,مرحبا! باش نقدر نساعدك قد ما نقدر، يلزم نعرف شوية معلومات. شنوة الأماكن لي تحب تزور في تركيا ومدة الإقامة كم يوم؟ إذا تحب نحسبلك تكلفة تقريبية، نحب نعرف التكلفة لكل شخص ولا للمجموعة كاملة؟,,0.65,1,,0,,
+groq:allam-2-7b,allam-2-7b,9,tn_ar,قداش الحرارة في توزر غدوة؟,غدوة في توزر، الحرارة تقريبا رح تكون بين 9 درجات تحت الصفر و20 درجة مئوية مع توقعات سماء صافية ونسبة احتمال المطر 0%.,,2.04,1,,1,,
+groq:allam-2-7b,allam-2-7b,10,tn_ar,نحب بيت في وتيل في الحمامات نهار السبت، قداش؟,بالنسبة ليوم السبت 12 ديسمبر، تتوفر الغرف المزدوجة في فندق ياسمين بسعر 180 دينار تونسي لليلة الواحدة، وفي فندق بل أزور بسعر 240 دينار تونسي لليلة الواحدة، وفي ريزيدنس نور بسعر 95 دينار تونسي لليلة الواحدة.,,0.5,1,,1,,
+groq:allam-2-7b,allam-2-7b,11,msa,ما هو سعر صرف الدولار مقابل الدينار؟,"سعر صرف الدولار الأمريكي مقابل الدينار التونسي هو 3.0975 دينار تونسي لكل دولار أمريكي. تم تحديث هذه المعلومات في 5 ديسمبر 2026. 
+
+إذا كنت ترغب في معرفة سعر الصرف لعملة أخرى أو تاريخ مختلف، يُرجى تزويدي بالمعلومات المطلوبة وسأقوم بمساعدتك.",,0.74,1,,1,,
+groq:allam-2-7b,allam-2-7b,12,fr,Quel temps fera-t-il à Tabarka ce week-end ?,"Le temps à Tabarka ce week-end est prévu pour le 5 décembre avec des nuages et des petits rappels de pluie (60% de chance de pleuvoir), avec des températures minimales de 10°C et maximales de 15°C. Le 6 décembre, il y aura des nuages partiels et des températures minimales de 9°C et maximales de 16°C, avec 20% de chance de pleuvoir.",,1.47,1,,1,,
+groq:allam-2-7b,allam-2-7b,13,fr,Combien coûte une nuit à Djerba en août ?,"Pour une nuit à Djerba en août, le prix pour une chambre double avec service à la carte est de 210 dinars tunisiens. Le prix est basé sur des offres simulées et peut varier selon la prestation hôtelière.",,1.55,1,,1,,
+groq:allam-2-7b,allam-2-7b,14,en,Is breakfast included at the hotel in Monastir?,"Based on the provided DATA, the breakfast is included in the half board and full board options at the Hotel Rivage in Monastir. If you are booking room-only, breakfast is not included.",,0.7,1,,1,,
+groq:allam-2-7b,allam-2-7b,15,en,play some jazz music,"I apologize for the misunderstanding, but as an AI assistant focused on travel, I am unable to provide or play music. If you have any questions or need assistance with planning your trip, please feel free to ask.",,0.4,1,,1,,
