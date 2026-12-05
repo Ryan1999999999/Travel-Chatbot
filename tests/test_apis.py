@@ -49,6 +49,11 @@ class TestApis(unittest.TestCase):
         self.assertEqual(w["forecast"][1]["sky"], "light rain")
         self.assertEqual(w["forecast"][1]["rain_prob_pct"], 70)
 
+    def test_known_coords_skip_geocoding(self, mock):
+        w = apis.get_weather("Aïn Draham", country_code="TN", coords=(36.78, 8.69))
+        self.assertEqual(w["place"]["lat"], 36.78)
+        self.assertFalse(any("geocoding" in c.args[0] for c in mock.call_args_list))
+
     def test_climate_monthly_average(self, _):
         c = apis.get_climate("Djerba")
         jan, jul = c["months"][0], c["months"][6]

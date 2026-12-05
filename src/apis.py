@@ -48,10 +48,15 @@ def _get_json(url: str, params: dict, ttl_s: int) -> dict:
 
 
 # ---------------------------------------------------------------- geocoding
-def geocode(place: str, lang: str = "fr") -> dict:
-    """City name -> {name, country, lat, lon}. Raises ApiError if nothing is found."""
-    data = _get_json("https://geocoding-api.open-meteo.com/v1/search",
-                     {"name": place, "count": 1, "language": lang, "format": "json"}, ttl_s=30 * 24 * 3600)
+def geocode(place: str, lang: str = "fr", country_code: str = "") -> dict:
+    """City name -> {name, country, lat, lon}. Raises ApiError if nothing is found.
+
+    Always pass the canonical name and country from src/places.py, never the raw user text:
+    without a country, "soussa" matched Soussac (France)."""
+    params = {"name": place, "count": 1, "language": lang, "format": "json"}
+    if country_code:
+        params["countryCode"] = country_code
+    data = _get_json("https://geocoding-api.open-meteo.com/v1/search", params, ttl_s=30 * 24 * 3600)
     results = data.get("results") or []
     if not results:
         raise ApiError(f"place not found: {place!r}")
@@ -70,9 +75,16 @@ WMO = {
 }
 
 
-def get_weather(place: str, days: int = 3, lang: str = "fr") -> dict:
+def _locate(place: str, lang: str, country_code: str, coords) -> dict:
+    """Known coordinates (from src/places.py) skip the geocoder; otherwise geocode name + country."""
+    if coords:
+        return {"name": place, "country": country_code, "lat": coords[0], "lon": coords[1]}
+    return geocode(place, lang, country_code)
+
+
+def get_weather(place: str, days: int = 3, lang: str = "fr", country_code: str = "", coords=None) -> dict:
     """Current weather + daily forecast for `days` days (1-16). Intent: meteo_prevision."""
-    loc = geocode(place, lang)
+    loc = _locate(place, lang, country_code, coords)
     data = _get_json("https://api.open-meteo.com/v1/forecast", {
         "latitude": loc["lat"], "longitude": loc["lon"],
         "current": "temperature_2m,weather_code,wind_speed_10m",
@@ -93,9 +105,9 @@ def get_weather(place: str, days: int = 3, lang: str = "fr") -> dict:
     }
 
 
-def get_climate(place: str, lang: str = "fr") -> dict:
+def get_climate(place: str, lang: str = "fr", country_code: str = "", coords=None) -> dict:
     """Monthly averages over the last full year (archive API). Intents: climat_general, meilleure_periode."""
-    loc = geocode(place, lang)
+    loc = _locate(place, lang, country_code, coords)
     year = date.today().year - 1
     data = _get_json("https://archive-api.open-meteo.com/v1/archive", {
         "latitude": loc["lat"], "longitude": loc["lon"],
@@ -166,15 +178,22 @@ def convert(amount: float, base: str, target: str) -> dict:
 # ---------------------------------------------------------------- manual test
 if __name__ == "__main__":
     import sys
-    place = sys.argv[1] if len(sys.argv) > 1 else "Djerba"
+    from src.places import find_places
+    typed = sys.argv[1] if len(sys.argv) > 1 else "Djerba"
     base, target = (sys.argv[2], sys.argv[3]) if len(sys.argv) > 3 else ("EUR", "TND")
+    found = find_places(typed)
+    if not found:
+        sys.exit(f"module 4 does not know {typed!r}: add it to PLACES in src/places.py")
+    p = found[0]
+    print(f"module 4: {typed!r} -> {p['name']} ({p['country']}, {p['match']} match), geocoded as {p['geocode_name']!r}")
+    place, cc, xy = p["geocode_name"], p["country"], p["coords"]
     t0 = time.perf_counter()
-    w = get_weather(place)
+    w = get_weather(place, country_code=cc, coords=xy)
     print(f"\n== Weather in {w['place']['name']}, {w['place']['country']} ==")
     print(f"now: {w['now']['temp_c']} °C, {w['now']['sky']}, wind {w['now']['wind_kmh']} km/h")
     for f in w["forecast"]:
         print(f"  {f['date']}: {f['sky']}, {f['min_c']}-{f['max_c']} °C, rain {f['rain_prob_pct']} %")
-    c = get_climate(place)
+    c = get_climate(place, country_code=cc, coords=xy)
     hottest = max(c["months"], key=lambda m: m["avg_max_c"] or -99)
     print(f"\n== Climate {c['reference_year']} == hottest month: {hottest['month']} ({hottest['avg_max_c']} °C avg max)")
     for m in c["months"]:
@@ -183,6 +202,6 @@ if __name__ == "__main__":
     print(f"\n== Currency == 100 {base} = {r['converted']} {target} (rate {r['rate']}, {r['updated']})")
     print(f"\ntotal: {time.perf_counter() - t0:.2f} s (first call, no cache)")
     t1 = time.perf_counter()
-    get_weather(place); convert(100, base, target)
+    get_weather(place, country_code=cc, coords=xy); convert(100, base, target)
     print(f"same calls again: {time.perf_counter() - t1:.4f} s (cache)")
     print("\n" + "\n".join(ATTRIBUTION))
