@@ -76,3 +76,23 @@
 
 &#x20; Small n (16). Fix to test: Arabizi negatives (TUNIZI) in training, form kept in test.
 
+
+
+\## Module 2 — Arabizi negatives (2026-12-05)
+
+\- Hypothesis: shortcut "Arabizi => travel" (no Arabizi negatives in training).
+
+\- Intervention: 300 TUNIZI sentences (YouTube comments, Zenodo 4275240; 57k usable, 353 dropped for travel
+
+&#x20; words), split in thirds like other negatives; form answers kept in test only.
+
+\- MiniLM+logreg, before -> after: real Tunisian off-topic 25.0 -> 43.8 % (4 -> 7 of 16); TUNIZI 92.0 %;
+
+&#x20; MASSIVE 89.7 -> 74.0 %; MADAR 43.0 -> 30.2 %; travel kept 92.7 -> 88.0 %.
+
+\- Domain mismatch: TUNIZI = long comments, form off-topic = short questions -> model partly learns style.
+
+&#x20; One-class methods gain nothing (MiniLM OCSVM rejects 7 % of TUNIZI). Small n (16) for real users.
+
+\- Decision: keep MiniLM+logreg with TUNIZI; limitation documented.
+

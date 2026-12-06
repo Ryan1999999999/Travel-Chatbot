@@ -10,13 +10,15 @@ Steps
     2  travel filter       models/filter_final.joblib (MiniLM + logreg). Score >= t_high -> travel. Otherwise
                            the LLM judge decides (cascade, src.llm.judge_travel); if the LLM is unavailable,
                            the binary threshold decides. Not travel -> fixed polite message, no LLM call.
-    3  places + dates      module 4 (src.places, src.dates)
+    3  places + dates      module 4 (src.places, src.dates) + preferences (src.trip: honeymoon, family, beach,
+                           calm..., food topic). Food question -> activites_visites; best period / climate with no
+                           place but a period or preferences -> suggestion_destination.
     4  subcategory         models/category.joblib (tfidf, places/dates masked). If its confidence is below tau
                            (models/category_cascade.json, chosen with scripts/llm_category_cascade.py), the
                            LLM picks the intent (cascade, src.llm.judge_category); no file -> classifier only.
     5  data                live APIs (weather, climate, exchange rates) or the simulated agency catalogue
        answer              LLM (main provider, then fallback provider) writes the answer from DATA only
-Dialogue state: the last places, dates and subcategory. A message without a place reuses the previous one; a very
+Dialogue state: the last places, dates, preferences and subcategory. A message without a place reuses the previous one; a very
 short message with a place or a date but no clear intent ("w f djerba?") keeps the previous intent.
 
 Try it (from the project root):
@@ -32,16 +34,19 @@ from pathlib import Path
 import joblib
 import numpy as np
 
-from src import apis, catalog
+from src import apis, catalog, destinations
 from src.dates import extract_dates
+from src.llm import REWRITE_LATIN, mixed_script
 from src.llm import answer as llm_answer
 from src.llm import judge_category, judge_travel, load_env
 from src.places import find_places, normalize
 from src.textprep import preprocess
+from src.trip import extract_preferences
 
 NEEDS_PLACE = {"meteo_prevision", "climat_general", "meilleure_periode", "recherche_hotel", "prix_disponibilite",
                "services_equipements", "activites_visites", "cout_estime", "vols", "train_bus_louage"}
-USES_DATES = {"meteo_prevision", "climat_general", "prix_disponibilite", "cout_estime", "vols"}
+USES_DATES = {"meteo_prevision", "climat_general", "prix_disponibilite", "cout_estime", "vols",
+              "suggestion_destination"}
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
              "November", "December"]
 
@@ -79,6 +84,7 @@ class Pipeline:
         cfg = json.loads(casc.read_text(encoding="utf-8")) if casc.exists() else {"tau": 0.0}
         self.cat_tau = cfg["tau"]
         self.cat_llm = (cfg.get("provider", provider), cfg.get("model", model))   # the LLM that was evaluated
+        self.cat_prompt = cfg.get("prompt", "v1")                                  # and its prompt version
         from sentence_transformers import SentenceTransformer
         self.encoder = SentenceTransformer(self.flt["encoder"], device="cpu")
         self.provider, self.model, self.fallback = provider, model, fallback
@@ -151,7 +157,8 @@ class Pipeline:
             months = [m for m in months if MONTHS_EN.index(m["month"]) + 1 in wanted] or months
         return {**self._place_info(place), f"monthly_climate_{c['reference_year']}": months}
 
-    def _data(self, sub: str, query: str, places: list[dict], dates: list[dict]) -> tuple[dict, list[str]]:
+    def _data(self, sub: str, query: str, places: list[dict], dates: list[dict],
+              prefs: dict | None = None) -> tuple[dict, list[str]]:
         """DATA for the LLM + list of live sources used (for the attribution lines)."""
         base = {"intent": sub}
         place = places[-1] if places else None
@@ -173,7 +180,7 @@ class Pipeline:
                 return {**base, **r, "inverse": f"1 {target} = {1 / r['rate']:.4f} {base_c}"}, ["currency"]
         except apis.ApiError as e:
             return {**base, "no_data": f"live service unavailable right now ({str(e)[:80]})"}, []
-        return catalog.lookup(sub, places, dates), []
+        return catalog.lookup(sub, places, dates, prefs), []
 
     # ------------------------------------------------------------ main entry
     def run(self, query: str, state: dict | None = None) -> tuple[dict, dict]:
@@ -192,6 +199,9 @@ class Pipeline:
 
         t0 = time.perf_counter()
         places, dates = find_places(query), extract_dates(query)
+        prefs = extract_preferences(query)                  # trip type, kind of place, food topic
+        if not (prefs["trip_types"] or prefs["tags"]) and state.get("prefs"):
+            prefs = {**prefs, "trip_types": state["prefs"]["trip_types"], "tags": state["prefs"]["tags"]}
         t["entities_ms"] = (time.perf_counter() - t0) * 1000
         t0 = time.perf_counter()
         proba = self.cat.predict_proba([preprocess(query, self.mask)])[0]
@@ -206,29 +216,39 @@ class Pipeline:
             sub, context, cat_by = state["subcategory"], ["intent from previous message"], "previous message"
         elif conf < self.cat_tau and self.use_llm:
             t1 = time.perf_counter()
-            j = judge_category(query, *self.cat_llm, self.env)
+            j = judge_category(query, *self.cat_llm, self.env, prompt=self.cat_prompt)
             t["category_llm_ms"] = (time.perf_counter() - t1) * 1000
             if j["label"]:
                 sub, cat_by = j["label"], "LLM (classifier unsure)"
+
+        # rules on THIS message's entities (before the dialogue state fills the gaps)
+        if prefs["food"] and sub != "activites_visites":
+            sub, context = "activites_visites", context + ["food question -> activities & dishes"]
+        # "best period / climate" needs a place by definition; with no place but a period or preferences
+        # ("la meilleure destination pour l'été", "a calm place for a honeymoon"), the only sensible reading is:
+        # which destination?
+        if (cat_by != "previous message" and sub in ("meilleure_periode", "climat_general") and not places
+                and (any(d.get("start") for d in dates) or prefs["tags"] or prefs["trip_types"])):
+            sub, context = "suggestion_destination", context + ["no place + a period/preferences -> suggestion"]
+
         if not places and state.get("places") and sub in NEEDS_PLACE:
             places, context = state["places"], context + ["place from previous message"]
         if not dates and state.get("dates") and sub in USES_DATES:
             dates, context = state["dates"], context + ["dates from previous message"]
 
-        # "best period / climate" needs a place by definition; with no place but a period ("la meilleure
-        # destination pour l'été"), the only sensible reading is: which destination for that period?
-        if sub in ("meilleure_periode", "climat_general") and not places and any(d.get("start") for d in dates):
-            sub, context = "suggestion_destination", context + ["no place + a period -> destination suggestion"]
-
         t0 = time.perf_counter()
-        data, sources = self._data(sub, query, places, dates)
+        data, sources = self._data(sub, query, places, dates, prefs)
+        if data.pop("kb", False):
+            sources.append("wikivoyage")
         t["data_ms"] = (time.perf_counter() - t0) * 1000
         result.update({"places": places, "dates": dates, "subcategory": sub, "category": self.cat_of[sub],
                        "category_confidence": round(conf, 3), "category_decided_by": cat_by, "context_used": context, "data": data,
-                       "attribution": [a for a, s in zip(apis.ATTRIBUTION, ("weather", "currency")) if s in sources],
+                       "preferences": {k: v for k, v in prefs.items() if v and k != "surfaces"},
+                       "attribution": [a for a, s in zip(apis.ATTRIBUTION + [destinations.CREDIT],
+                                                         ("weather", "currency", "wikivoyage")) if s in sources],
                        "simulated": bool(data.get("simulated"))})
         new_state = {"places": places or state.get("places"), "dates": dates or state.get("dates"),
-                     "subcategory": sub}
+                     "subcategory": sub, "prefs": prefs}
 
         if not self.use_llm:
             return {**result, "answer": None, "answered_by": "no LLM (dry run)"}, new_state
@@ -236,9 +256,18 @@ class Pipeline:
         llm = {}
         for provider, model in ((self.provider, self.model), self.fallback):
             llm = llm_answer(query, lang, data, provider, model, env=self.env)
-            llm["provider"] = provider
+            llm["provider"], llm["model_called"] = provider, model
             if not llm["error"] and llm["text"]:
                 break
+        if llm.get("text") and mixed_script(llm["text"], lang):
+            # Arabic letters inside a Latin-script answer: ask once for a rewrite, keep it only if it is clean
+            again = llm_answer(query, lang, data, llm["provider"], llm["model_called"], env=self.env,
+                               extra_instruction=REWRITE_LATIN)
+            fixed = bool(again.get("text")) and not again.get("error") and not mixed_script(again["text"], lang)
+            if fixed:
+                again["provider"], again["model_called"] = llm["provider"], llm["model_called"]
+                llm = again
+            llm["script_rewrite"] = "fixed" if fixed else "still mixed"
         t["answer_ms"] = (time.perf_counter() - t0) * 1000
         if llm.get("error") or not llm.get("text"):
             return {**result, "answer": CANNED["error"][lang], "answered_by": "fixed message (LLM error)",

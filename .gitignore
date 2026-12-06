@@ -11,3 +11,15 @@ data/interim/ood_madar.csv
 data/interim/annotation_sheet_done.csv
 data/interim/annotation_sheet_v2.csv
 data/feedback.db
+
+data/interim/*.before_fixes.csv
+
+# reports that print dataset sentences (MADAR licence)
+reports/*both_wrong*.csv
+reports/*_rows.csv
+reports/*cache*.csv
+reports/llm_category_cascade_*.txt
+reports/llm_travel_judge_*.txt
+data/interim/*.before_fixes.csv
+reports/llm_category_cascade*.txt
+reports/llm_travel_judge*.txt

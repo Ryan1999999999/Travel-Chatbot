@@ -17,6 +17,7 @@ from pathlib import Path
 import streamlit as st
 
 from src.apis import ATTRIBUTION
+from src.destinations import CREDIT as WIKIVOYAGE_CREDIT
 from src.pipeline import Pipeline
 
 DB = Path("data/feedback.db")
@@ -24,7 +25,8 @@ LANG_NAMES = {"fr": "Français", "en": "English", "msa": "العربية الف�
               "tn_lat": "Tounsi (arabizi)"}
 EXAMPLES = ["kifech ta9s ghodwa f djerba?", "9adech 100 euro b dinar?", "Famma vol direct men Tunis l Paris ?",
             "Quel hôtel me conseillez-vous à Hammamet du 10 au 15 juillet ?", "When is the best time to visit Tozeur?",
-            "قداش الحرارة في توزر غدوة؟", "louage men tunis l sousse b9adech?"]
+            "قداش الحرارة في توزر غدوة؟", "louage men tunis l sousse b9adech?",
+            "win nemchi l chahr el 3sal fel sif?", "chnowa akla mechhoura f torkya?"]
 
 
 # ---------------------------------------------------------------- storage
@@ -89,6 +91,12 @@ def show_meta(m: dict, i: int, details: bool) -> None:
         parts.append("🚫 hors voyage")
     parts += [f"🔎 filtre : {res['travel']['decided_by']}", f"🤖 {res['answered_by']}", f"⏱ {m['total_ms']:.0f} ms"]
     st.caption(" · ".join(parts))
+    prefs = res.get("preferences") or {}
+    shown = prefs.get("trip_types", []) + prefs.get("tags", []) + (["food"] if prefs.get("food") else [])
+    if shown:
+        st.caption("🎯 préférences : " + ", ".join(shown))
+    if (res.get("llm") or {}).get("script_rewrite"):
+        st.caption(f"🔤 réponse réécrite en lettres latines ({res['llm']['script_rewrite']})")
     if res.get("context_used"):
         st.caption("↩️ " + ", ".join(res["context_used"]))
     if res.get("simulated"):
@@ -143,7 +151,7 @@ def main() -> None:
         st.write(f"{n} questions, {rated} notées" + (f", {100 * up / rated:.0f} % 👍" if rated else ""))
         st.caption("Les questions et les notes sont enregistrées localement pour évaluer l'assistant.")
         st.divider()
-        for a in ATTRIBUTION:
+        for a in ATTRIBUTION + [WIKIVOYAGE_CREDIT]:
             st.caption(a)
 
     st.title("Assistant de l'agence de voyage")

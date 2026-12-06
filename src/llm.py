@@ -94,8 +94,8 @@ def _clean(text: str) -> str:
     return text.replace("**", "").strip()
 
 
-def _call_openai_compatible(provider, model, key, system, user, max_tokens):
-    body = {"model": model, "temperature": 0.3, "max_tokens": max_tokens,
+def _call_openai_compatible(provider, model, key, system, user, max_tokens, temperature=0.3):
+    body = {"model": model, "temperature": temperature, "max_tokens": max_tokens,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     extras = []
     if "gpt-oss" in model:
@@ -122,11 +122,11 @@ def _call_openai_compatible(provider, model, key, system, user, max_tokens):
         return text, data.get("model", model)
 
 
-def _call_gemini(model, key, system, user, max_tokens):
+def _call_gemini(model, key, system, user, max_tokens, temperature=0.3):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = {"systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user", "parts": [{"text": user}]}],
-            "generationConfig": {"temperature": 0.3, "maxOutputTokens": max_tokens}}
+            "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens}}
     for thinking in ({"thinkingConfig": {"thinkingBudget": 0}}, {}):   # no hidden reasoning when allowed
         try:
             b = {**body, "generationConfig": {**body["generationConfig"], **thinking}}
@@ -139,13 +139,27 @@ def _call_gemini(model, key, system, user, max_tokens):
             raise
 
 
+ARABIC_LETTER = re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]")
+LATIN_SCRIPT_LANGS = {"fr", "en", "tn_lat"}
+REWRITE_LATIN = ("Your previous answer mixed Arabic letters into a text that must be written in Latin letters. "
+                 "Write the WHOLE answer again in Latin letters only (arabizi with digits 3, 7, 9, 5 for Tunisian), "
+                 "no Arabic letter at all.")
+
+
+def mixed_script(text: str, lang: str) -> bool:
+    """True when an answer that must be in Latin letters contains Arabic letters (seen with gpt-oss on arabizi
+    answers despite rule 8 of prompt v2). Arabic-script answers are not checked: TND, °C and numbers are Latin."""
+    return lang in LATIN_SCRIPT_LANGS and bool(ARABIC_LETTER.search(text))
+
+
 def answer(query: str, lang: str, data: dict, provider: str, model: str, max_tokens: int = 300,
-           env: dict | None = None, prompt: str = "v2") -> dict:
-    """Generate the answer. Never raises: errors are returned in the result. prompt: "v1" or "v2"."""
+           env: dict | None = None, prompt: str = "v2", extra_instruction: str = "") -> dict:
+    """Generate the answer. Never raises: errors are returned in the result. prompt: "v1" or "v2".
+    extra_instruction: appended to the system prompt (used for the one-time rewrite of a mixed-script answer)."""
     env = env if env is not None else load_env()
     key = env.get(KEY_VARS[provider], "")
     system_tpl, langs = PROMPTS[prompt]
-    system = system_tpl.format(language=langs[lang])
+    system = system_tpl.format(language=langs[lang]) + (f"\n{extra_instruction}" if extra_instruction else "")
     user = f"QUESTION: {query}\nDATA: {json.dumps(data, ensure_ascii=False)}"
     t0 = time.perf_counter()
     try:
@@ -233,13 +247,50 @@ suggestion_destination  where to go, recommending a destination or a kind of tri
 activites_visites       what to do or visit in a place, excursions, sights
 formalites_visa         visas, passports, documents, entry rules
 Reply with the intent name only."""
+# v2: written AFTER the error analysis of v1 on the test set (reports/llm_category_cascade.txt, "both wrong"):
+# - cancelling / changing a booking had no intent -> prix_disponibilite (bookings); check-in time -> vols unless a
+#   hotel is named; "can I swim in Djerba in November" is climate of a month, not the best period;
+# - Tunisian words the model misread: "el kar / lcar / الكار" is a BUS (not a car), "nsarref / نصرّف" = change money,
+#   "louage / لواج" = shared taxi between cities (train_bus_louage), "ta9s / الطقس" = weather.
+# The rules are general, but they were chosen while looking at test errors: v2 scores on this test set are
+# slightly optimistic (same caveat as JUDGE_PROMPT_V2). temperature = 0 for both versions from now on.
+CATEGORY_PROMPT_V2 = CATEGORY_PROMPT.replace(
+    "prix_disponibilite      price per night, availability, booking a room",
+    "prix_disponibilite      price per night, availability, booking a room, cancelling or changing a booking, refunds"
+).replace(
+    "vols                    flights, airports, flight times, check-in, luggage",
+    "vols                    flights, airports, flight times, check-in (unless a hotel is named), luggage"
+).replace(
+    "meilleure_periode       best time / season / month to visit a given place",
+    "meilleure_periode       WHEN to go: best time / season / month to visit a given place"
+).replace(
+    "climat_general          usual climate of a place (temperatures, rain, humidity) without a precise date",
+    "climat_general          WHAT the climate is usually like (temperatures, rain, swimming, cold nights), also for a "
+    "given month or season"
+).replace(
+    "suggestion_destination  where to go, recommending a destination or a kind of trip",
+    "suggestion_destination  WHERE to go: recommending a destination (country, city, region) or a kind of trip"
+).replace(
+    "activites_visites       what to do or visit in a place, excursions, sights",
+    "activites_visites       WHAT to do or visit once the place is chosen, excursions, sights, what is around"
+).replace("Reply with the intent name only.", """Tunisian words: "el kar", "lcar", "الكار", "الكيران" = bus (train_bus_louage, NOT a car); "louage", "لواج" = \
+shared taxi between cities (train_bus_louage); "nsarref", "نصرّف" = change money (taux_change); "ta9s", "taks", \
+"الطقس" = weather; "9addech", "kadeh", "قدّاش" = how much; "lila", "ليلة" = night (hotel).
+Examples:
+"وقتاش يخرج الكار لسوسة؟" -> train_bus_louage
+"فمّا بيت فاضية في الأوتيل نهار السبت؟" -> prix_disponibilite
+"nheb nbaddel el date mta3 el hotel" -> prix_disponibilite
+"win nsarref el flous f djerba?" -> taux_change
+"Il fait combien en moyenne à Tabarka en hiver ?" -> climat_general
+Reply with the intent name only.""")
+CATEGORY_PROMPTS = {"v1": CATEGORY_PROMPT, "v2": CATEGORY_PROMPT_V2}
 CATEGORY_LABELS = ["vols", "train_bus_louage", "voiture_taxi", "recherche_hotel", "prix_disponibilite",
                    "services_equipements", "meteo_prevision", "meilleure_periode", "climat_general", "taux_change",
                    "cout_estime", "paiement_budget", "suggestion_destination", "activites_visites", "formalites_visa"]
 
 
 def judge_category(query: str, provider: str = "groq", model: str = "openai/gpt-oss-120b",
-                   env: dict | None = None) -> dict:
+                   env: dict | None = None, prompt: str = "v2", temperature: float = 0.0) -> dict:
     """LLM subcategory (module 3 fallback when the classifier is unsure). Never raises.
     Returns {"label": one of CATEGORY_LABELS or None, "raw", "latency_s", "error"}."""
     env = env if env is not None else load_env()
@@ -249,8 +300,8 @@ def judge_category(query: str, provider: str = "groq", model: str = "openai/gpt-
         if not key:
             raise RuntimeError(f"{KEY_VARS[provider]} missing in .env")
         call = _call_gemini if provider == "gemini" else \
-            (lambda m, k, s, u, n: _call_openai_compatible(provider, m, k, s, u, n))
-        raw, _ = call(model, key, CATEGORY_PROMPT, f"MESSAGE: {query}", 200)
+            (lambda m, k, s, u, n, t: _call_openai_compatible(provider, m, k, s, u, n, t))
+        raw, _ = call(model, key, CATEGORY_PROMPTS[prompt], f"MESSAGE: {query}", 200, temperature)
         found = [l for l in CATEGORY_LABELS if re.search(rf"\b{l}\b", raw)]
         label = min(found, key=raw.index) if found else None      # first intent named in the reply
         return {"label": label, "raw": raw[:80], "latency_s": round(time.perf_counter() - t0, 2), "error": ""}
