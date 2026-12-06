@@ -219,6 +219,9 @@ def main():
                 score(rep.encode([q]))
             ms = (time.perf_counter() - t0) / 100 * 1000
             d = test.assign(pred=pred)
+            kept_by_source = d[d.y == 1].groupby(np.where(d[d.y == 1].source == "form", "real users (form)",
+                                                       "synthetic (llm/massive/madar)")).pred.apply(
+                lambda p: f"{100 * (p == 1).mean():.1f} % of {len(p)}")
             by_source = d[d.y == 0].groupby("source").pred.apply(lambda p: f"{100 * (p == 0).mean():.1f} % of {len(p)}")
             wrong_in = d[(d.y == 0) & (d.pred == 1)][["text", "lang", "source"]].head(10)
             wrong_out = d[(d.y == 1) & (d.pred == 0)][["text", "lang", "source"]].head(10)
@@ -228,6 +231,7 @@ def main():
                                                                   f"  [could not keep {100 * args.min_kept:.0f} % of travel on val: best macro-F1 used]"),
                 f"TEST: travel kept {100 * kept:.1f} % | non-travel rejected {100 * rej:.1f} % | macro-F1 {f1:.3f} | {ms:.1f} ms/query",
                 "per language:", per_language(test, pred),
+                "travel kept per source:", kept_by_source.to_string(),
                 "non-travel rejected per source:", by_source.to_string(),
                 f"non-travel wrongly accepted ({len(d[(d.y == 0) & (d.pred == 1)])}), first 10:",
                 wrong_in.to_string(index=False) if len(wrong_in) else "none",
@@ -236,6 +240,7 @@ def main():
             summary.append({"embeddings": rep.name, "method": mname, "negatives in training": "yes" if supervised else "no",
                             "params": desc, "travel kept %": round(100 * kept, 1),
                             "non-travel rejected %": round(100 * rej, 1),
+                            "kept real users %": float(kept_by_source.get("real users (form)", "nan %").split(" %")[0]),
                             **{f"rejected {k} %": float(v.split(" %")[0]) for k, v in by_source.items()},
                             "macro-F1": round(f1, 3), "ms/query": round(ms, 1)})
             if best_overall is None or key > best_overall[0]:

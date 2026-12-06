@@ -18,20 +18,29 @@ FILES = {"MSA": "msa", "Tunis": "tn_ar", "Sfax": "tn_ar"}
 # Ordered rules: the first match wins, so specific rules come before generic ones.
 # Keywords are written in MSA and normalized the same way as the text (see normalize()).
 RULES = [
-    ("budget_change", "taux_change", ["صرف", "عمله", "دولار", "يورو", "دينار", "الصراف"]),
-    ("budget_change", "paiement_budget", ["بطاقه ائتمان", "بطاقه الائتمان", "نقدا", "الدفع", "ادفع", "شيك سياحي", "شيكات سياحيه"]),
-    ("transport", "vols", ["طائره", "الطيران", "مطار", "رحله جويه", "رقم الرحله", "صعود"]),
-    ("transport", "train_bus_louage", ["قطار", "حافله", "محطه", "باص", "الاتوبيس"]),
-    ("transport", "voiture_taxi", ["تاكسي", "سياره اجره", "استئجار سياره", "سياره", "اجره"]),
+    # v2: ambiguous single words replaced by phrases after a manual review of the v1 labels (about half were wrong).
+    ("budget_change", "taux_change", ["سعر الصرف", "صرف", "تغيير العمله", "تغيير النقود", "العمله", "الصراف",
+                                      "مكتب الصرافه", "تحويل العمله"]),
+    ("budget_change", "paiement_budget", ["بطاقه ائتمان", "بطاقه الائتمان", "نقدا", "الدفع", "ادفع", "شيك سياحي",
+                                          "شيكات سياحيه"]),
+    ("transport", "vols", ["طائره", "الطيران", "مطار", "رحله جويه", "رقم الرحله", "صعود الطائره", "بوابه الصعود",
+                           "تذكره طيران", "الخطوط الجويه"]),
+    ("transport", "train_bus_louage", ["قطار", "حافله", "محطه", "باص", "الاتوبيس", "عربه نوم"]),
+    ("transport", "voiture_taxi", ["تاكسي", "سياره اجره", "استئجار سياره", "سياره"]),
     ("hebergement", "services_equipements", ["الافطار", "الفطور", "مسبح", "خدمه الغرف", "مكيف", "منشفه", "مناشف"]),
-    ("hebergement", "prix_disponibilite", ["غرفه شاغره", "غرف شاغره", "حجز غرفه", "احجز غرفه", "سعر الغرفه", "الغرفه بكم", "لليله"]),
-    ("hebergement", "recherche_hotel", ["فندق", "غرفه"]),
-    ("meteo_saison", "meteo_prevision", ["الطقس", "طقس", "مطر", "ممطر", "حراره", "مشمس", "ثلج", "الجو"]),
-    ("meteo_saison", "meilleure_periode", ["موسم", "فصل", "الصيف", "الشتاء", "الربيع", "الخريف"]),
+    ("hebergement", "prix_disponibilite", ["غرفه شاغره", "غرف شاغره", "حجز غرفه", "احجز غرفه", "سعر الغرفه",
+                                           "الغرفه بكم", "غرفه مزدوجه", "غرفه منفرده", "غرفه لهذه الليله"]),
+    ("hebergement", "recherche_hotel", ["فندق رخيص", "افضل فندق", "ابحث عن فندق", "فندق قريب", "تنصحني بفندق",
+                                        "فندق جيد", "اين يوجد فندق", "فنادق"]),
+    ("meteo_saison", "climat_general", ["مناخ", "رطوبه", "رطب"]),
+    ("meteo_saison", "meteo_prevision", ["الطقس", "طقس", "درجه الحراره", "مطر", "ممطر", "تمطر", "مشمس",
+                                         "النشره الجويه", "توقعات الطقس", "ثلج", "عاصفه"]),
+    ("meteo_saison", "meilleure_periode", ["افضل وقت", "احسن وقت", "افضل موسم", "افضل فصل", "موسم السياحه",
+                                           "اي فصل", "اي موسم"]),
     ("destinations_activites", "formalites_visa", ["جواز", "تاشيره", "الجمارك", "جمارك"]),
     ("destinations_activites", "activites_visites", ["متحف", "جوله", "زياره", "شاطئ", "معالم", "رحله سياحيه"]),
-    ("destinations_activites", "suggestion_destination", ["تنصحني", "تنصح", "انصح", "اماكن", "سياحي"]),
-    ("budget_change", "cout_estime", ["كم يكلف", "تكلفه", "كم سعر", "كم ثمن", "السعر"]),
+    ("destinations_activites", "suggestion_destination", ["تنصحني", "تنصح", "انصح", "اماكن سياحيه", "مكان سياحي"]),
+    ("budget_change", "cout_estime", ["كم يكلف", "كم تكلف", "تكلفه", "تكاليف"]),
 ]
 
 DIACRITICS = re.compile(r"[ؗ-ًؚ-ْـ]")  # harakat + tatweel
@@ -47,10 +56,48 @@ def normalize(text: str) -> str:
 NORM_RULES = [(c, s, [normalize(k) for k in kws]) for c, s, kws in RULES]
 
 
+# Whole-word matching. v1 used substring search ("k in t"), which matched الجو inside الجوية (air) / الجولة (tour)
+# / الجولف (golf), فصل inside منفصلة (separately)... and mislabelled about half of the MADAR sentences.
+PREFIXES = ("وال", "فال", "بال", "كال", "لل", "ال", "و", "ف", "ب", "ل", "ك")   # conjunctions, prepositions, article
+SUFFIXES = ("", "ه", "ها", "هم", "هن", "كم", "كن", "نا", "ي", "ك", "ات", "ين", "ون", "ان", "تي", "تك", "ته", "تها")
+
+
+def _stems(token: str) -> set:
+    """The token and the token without one leading clitic group (keeps at least 2 letters)."""
+    out = {token}
+    for p in PREFIXES:
+        if token.startswith(p) and len(token) - len(p) >= 2:
+            out.add(token[len(p):])
+    return out
+
+
+def _forms(kw_stem: str) -> list:
+    """A final ة (normalized ه) becomes ت before a pronoun: رحلة -> رحلتك."""
+    return [kw_stem, kw_stem[:-1] + "ت"] if kw_stem.endswith("ه") else [kw_stem]
+
+
+def _token_matches(token: str, kw_stem: str) -> bool:
+    for st in _stems(token):
+        for form in _forms(kw_stem):
+            rest = st[len(form):] if st.startswith(form) else None
+            if rest is not None and (rest in SUFFIXES if form == kw_stem else rest in SUFFIXES[1:]):
+                return True
+    return False
+
+
+def _word_match(kw_tokens: list, tokens: list) -> bool:
+    """kw_tokens appear as consecutive whole words (clitic prefixes and pronoun suffixes allowed)."""
+    kw_stems = [min(_stems(k), key=len) for k in kw_tokens]
+    for i in range(len(tokens) - len(kw_tokens) + 1):
+        if all(_token_matches(tokens[i + j], ks) for j, ks in enumerate(kw_stems)):
+            return True
+    return False
+
+
 def label(msa_sentence: str):
-    t = normalize(msa_sentence)
+    tokens = re.findall(r"\w+", normalize(msa_sentence))
     for cat, sub, kws in NORM_RULES:
-        if any(k in t for k in kws):
+        if any(_word_match(k.split(), tokens) for k in kws):
             return cat, sub
     return None
 

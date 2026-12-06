@@ -1,0 +1,57 @@
+===== bilstm | mask=none | 3 seed(s) | 189,343 parameters | 1.54 ms/query incl. preprocessing (0.01 ms) =====
+ALL TEST (293):  subcategory macro-F1 0.382 ± 0.017 | acc 0.402 ± 0.019 || category macro-F1 0.577 ± 0.021 | acc 0.579 ± 0.022
+REAL USERS (126): subcategory acc 0.347 ± 0.024 | category acc 0.556 ± 0.068
+
+per seed:
+ seed  test_sub_f1  test_sub_acc  test_cat_f1  test_cat_acc  form_sub_f1  form_sub_acc  form_cat_f1  form_cat_acc  train_s  epochs
+   42        0.401         0.423        0.600         0.601        0.322         0.373        0.623         0.619   45.764      55
+   43        0.373         0.389        0.569         0.580        0.285         0.341        0.556         0.563   26.903      34
+   44        0.372         0.392        0.562         0.556        0.270         0.325        0.492         0.484   23.429      30
+
+--- details (seed 42) ---
+by data group:
+                       n  sub acc %  cat acc %
+group                                         
+generated (llm)     75.0       42.7       53.3
+massive / madar     92.0       48.9       63.0
+real users (form)  126.0       37.3       61.9
+
+by language (subcategory accuracy):
+            n  sub acc %
+lang                    
+fr       36.0       44.4
+en       36.0       50.0
+msa      32.0       53.1
+tn_ar    31.0       38.7
+tn_lat  158.0       38.6
+
+most frequent confusions (true -> predicted):
+         subcategory                   pred  count
+   meilleure_periode      activites_visites      7
+   meilleure_periode suggestion_destination      7
+     meteo_prevision         climat_general      6
+         taux_change        paiement_budget      5
+         cout_estime                   vols      4
+   activites_visites suggestion_destination      4
+  prix_disponibilite   services_equipements      4
+    train_bus_louage         climat_general      4
+services_equipements       train_bus_louage      4
+     recherche_hotel   services_equipements      4
+
+errors on real users (first 15 of 79):
+                                                                                text            subcategory                   pred
+                                            الربيع a7sin ta9is bich timchi ll touzer        meteo_prevision      meilleure_periode
+                            A3lh a7na titkalfina haja bi 100dt o hiya somha 10 euro?            cout_estime     prix_disponibilite
+                                    A3lh lazim timchi ll agency bich ta3mil ora9ik ?        formalites_visa       train_bus_louage
+                                                             aatini aswem les hotels     prix_disponibilite   services_equipements
+                            wakteh tansa7ni nsefer lcanada w yabda ghadi  ta9ss behi      meilleure_periode suggestion_destination
+                                                      Wa9teh lezmna nkoun fel matar?                   vols      activites_visites
+                                                Chnwa el vue mtaa lbit li chnekhoha?   services_equipements       train_bus_louage
+                                             Anehi ahsen saison lezmni nsefer feha ?      meilleure_periode      activites_visites
+                                                 Mezelou yabtaw barcha les papiers ?        formalites_visa        paiement_budget
+                                                            Famma bus teb3a l re7la?       train_bus_louage        meteo_prevision
+       Famma hotel included ? W est ce que demi wella pension complète? Qaddch lila?   services_equipements        recherche_hotel
+                                                     Ahsen waaqtt njjm nmchii fiih ?      meilleure_periode      activites_visites
+                                 Qaddch tettkallff re7la lkolll? Les frais basiques?            cout_estime                   vols
+Kifh njjm nqableek naatiik l wraaq elli tesst7aqhoom lil hotel pour la réservation!? suggestion_destination   services_equipements
+                                                              Kifech nemchi l djerba       train_bus_louage           voiture_taxi

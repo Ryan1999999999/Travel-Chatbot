@@ -1,0 +1,55 @@
+===== minilm | mask=none | 1 seed(s) | 5,775 parameters | 11.55 ms/query incl. preprocessing (0.01 ms) =====
+ALL TEST (293):  subcategory macro-F1 0.496 | acc 0.515 || category macro-F1 0.645 | acc 0.642
+REAL USERS (126): subcategory acc 0.405 | category acc 0.548
+
+per seed:
+ seed  test_sub_f1  test_sub_acc  test_cat_f1  test_cat_acc  form_sub_f1  form_sub_acc  form_cat_f1  form_cat_acc  train_s epochs
+   42        0.496         0.515        0.645         0.642        0.322         0.405        0.544         0.548   10.286       
+
+--- details (seed 42) ---
+by data group:
+                       n  sub acc %  cat acc %
+group                                         
+generated (llm)     75.0       56.0       66.7
+massive / madar     92.0       63.0       75.0
+real users (form)  126.0       40.5       54.8
+
+by language (subcategory accuracy):
+            n  sub acc %
+lang                    
+fr       36.0       69.4
+en       36.0       75.0
+msa      32.0       65.6
+tn_ar    31.0       38.7
+tn_lat  158.0       41.8
+
+most frequent confusions (true -> predicted):
+         subcategory                   pred  count
+   meilleure_periode         climat_general      5
+         cout_estime     prix_disponibilite      4
+   meilleure_periode        meteo_prevision      4
+services_equipements      activites_visites      4
+      climat_general        meteo_prevision      4
+         cout_estime        formalites_visa      3
+   meilleure_periode           voiture_taxi      3
+  prix_disponibilite        recherche_hotel      3
+  prix_disponibilite suggestion_destination      3
+     meteo_prevision      meilleure_periode      3
+
+errors on real users (first 15 of 75):
+                                                                                text            subcategory               pred
+                                            الربيع a7sin ta9is bich timchi ll touzer        meteo_prevision  meilleure_periode
+                            A3lh a7na titkalfina haja bi 100dt o hiya somha 10 euro?            cout_estime        taux_change
+                                    A3lh lazim timchi ll agency bich ta3mil ora9ik ?        formalites_visa        taux_change
+                                                             aatini aswem les hotels     prix_disponibilite    recherche_hotel
+                            wakteh tansa7ni nsefer lcanada w yabda ghadi  ta9ss behi      meilleure_periode               vols
+                                                                      ghalya lbled ?        paiement_budget    meteo_prevision
+                                                      Wa9teh lezmna nkoun fel matar?                   vols  meilleure_periode
+                                                Chnwa el vue mtaa lbit li chnekhoha?   services_equipements  activites_visites
+                                             Anehi ahsen saison lezmni nsefer feha ?      meilleure_periode     climat_general
+                                                 Mezelou yabtaw barcha les papiers ?        formalites_visa               vols
+       Famma hotel included ? W est ce que demi wella pension complète? Qaddch lila?   services_equipements prix_disponibilite
+                                                     Ahsen waaqtt njjm nmchii fiih ?      meilleure_periode       voiture_taxi
+                                 Qaddch tettkallff re7la lkolll? Les frais basiques?            cout_estime prix_disponibilite
+Kifh njjm nqableek naatiik l wraaq elli tesst7aqhoom lil hotel pour la réservation!? suggestion_destination    recherche_hotel
+                                                              Kifech nemchi l djerba       train_bus_louage        taux_change

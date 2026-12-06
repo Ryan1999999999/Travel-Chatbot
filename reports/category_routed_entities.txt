@@ -1,0 +1,61 @@
+===== routed | mask=entities | 1 seed(s) | 250,635 parameters | 17.85 ms/query incl. preprocessing (1.81 ms) =====
+ALL TEST (293):  subcategory macro-F1 0.667 | acc 0.679 || category macro-F1 0.771 | acc 0.771
+REAL USERS (126): subcategory acc 0.595 | category acc 0.722
+routing chosen on val (val accuracy per predicted language):
+  fr      n= 37  tfidf 0.703  minilm 0.730  -> minilm
+  en      n= 36  tfidf 0.778  minilm 0.833  -> minilm
+  msa     n= 33  tfidf 0.818  minilm 0.667  -> tfidf
+  tn_ar   n= 31  tfidf 0.710  minilm 0.613  -> tfidf
+  tn_lat  n= 31  tfidf 0.645  minilm 0.645  -> tfidf
+
+per seed:
+ seed  test_sub_f1  test_sub_acc  test_cat_f1  test_cat_acc  form_sub_f1  form_sub_acc  form_cat_f1  form_cat_acc  train_s epochs
+   42        0.667         0.679        0.771         0.771        0.517         0.595        0.718         0.722   16.868       
+
+--- details (seed 42) ---
+by data group:
+                       n  sub acc %  cat acc %
+group                                         
+generated (llm)     75.0       73.3       78.7
+massive / madar     92.0       75.0       82.6
+real users (form)  126.0       59.5       72.2
+
+by language (subcategory accuracy):
+            n  sub acc %
+lang                    
+fr       36.0       75.0
+en       36.0       80.6
+msa      32.0       75.0
+tn_ar    31.0       71.0
+tn_lat  158.0       61.4
+
+most frequent confusions (true -> predicted):
+         subcategory                   pred  count
+   meilleure_periode suggestion_destination      4
+   activites_visites            cout_estime      3
+     meteo_prevision     prix_disponibilite      3
+services_equipements     prix_disponibilite      3
+services_equipements                   vols      3
+        voiture_taxi   services_equipements      3
+     formalites_visa            cout_estime      2
+      climat_general        meteo_prevision      2
+         cout_estime        paiement_budget      2
+     formalites_visa       train_bus_louage      2
+
+errors on real users (first 15 of 51):
+                                                                                text            subcategory                   pred
+                                            الربيع a7sin ta9is bich timchi ll touzer        meteo_prevision      meilleure_periode
+                            A3lh a7na titkalfina haja bi 100dt o hiya somha 10 euro?            cout_estime            taux_change
+                                    A3lh lazim timchi ll agency bich ta3mil ora9ik ?        formalites_visa       train_bus_louage
+                                                             aatini aswem les hotels     prix_disponibilite        recherche_hotel
+                                                                      ghalya lbled ?        paiement_budget suggestion_destination
+                                                     win najem n7awess w ndour ghadi suggestion_destination        formalites_visa
+                                                      Wa9teh lezmna nkoun fel matar?                   vols   services_equipements
+                                                Chnwa el vue mtaa lbit li chnekhoha?   services_equipements     prix_disponibilite
+                                                 Mezelou yabtaw barcha les papiers ?        formalites_visa            cout_estime
+       Famma hotel included ? W est ce que demi wella pension complète? Qaddch lila?   services_equipements     prix_disponibilite
+                                                     Ahsen waaqtt njjm nmchii fiih ?      meilleure_periode suggestion_destination
+                                 Qaddch tettkallff re7la lkolll? Les frais basiques?            cout_estime        paiement_budget
+Kifh njjm nqableek naatiik l wraaq elli tesst7aqhoom lil hotel pour la réservation!? suggestion_destination   services_equipements
+                                                    9adech nhez flous m3aya l fransa            cout_estime        formalites_visa
+                                                 Zaama wakteh taks behi bch nemchiw?      meilleure_periode suggestion_destination

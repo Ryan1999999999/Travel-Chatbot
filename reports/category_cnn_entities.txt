@@ -1,0 +1,57 @@
+===== cnn | mask=entities | 3 seed(s) | 128,255 parameters | 2.31 ms/query incl. preprocessing (1.85 ms) =====
+ALL TEST (293):  subcategory macro-F1 0.529 ± 0.024 | acc 0.540 ± 0.010 || category macro-F1 0.650 ± 0.023 | acc 0.650 ± 0.023
+REAL USERS (126): subcategory acc 0.452 ± 0.014 | category acc 0.603 ± 0.029
+
+per seed:
+ seed  test_sub_f1  test_sub_acc  test_cat_f1  test_cat_acc  form_sub_f1  form_sub_acc  form_cat_f1  form_cat_acc  train_s  epochs
+   42        0.502         0.529        0.640         0.642        0.367         0.444        0.609         0.611   13.305      21
+   43        0.548         0.549        0.676         0.676        0.412         0.468        0.619         0.627    6.594      17
+   44        0.536         0.543        0.633         0.631        0.401         0.444        0.567         0.571    6.198      17
+
+--- details (seed 42) ---
+by data group:
+                       n  sub acc %  cat acc %
+group                                         
+generated (llm)     75.0       58.7       64.0
+massive / madar     92.0       59.8       68.5
+real users (form)  126.0       44.4       61.1
+
+by language (subcategory accuracy):
+            n  sub acc %
+lang                    
+fr       36.0       58.3
+en       36.0       63.9
+msa      32.0       65.6
+tn_ar    31.0       51.6
+tn_lat  158.0       46.8
+
+most frequent confusions (true -> predicted):
+         subcategory                   pred  count
+         cout_estime         climat_general      5
+         cout_estime            taux_change      5
+  prix_disponibilite   services_equipements      5
+   meilleure_periode suggestion_destination      5
+   meilleure_periode        meteo_prevision      4
+        voiture_taxi   services_equipements      4
+     recherche_hotel   services_equipements      4
+   meilleure_periode      activites_visites      4
+  prix_disponibilite            taux_change      4
+services_equipements      activites_visites      3
+
+errors on real users (first 15 of 70):
+                                                                                text            subcategory                   pred
+                                            الربيع a7sin ta9is bich timchi ll touzer        meteo_prevision      meilleure_periode
+                            A3lh a7na titkalfina haja bi 100dt o hiya somha 10 euro?            cout_estime            taux_change
+                                    A3lh lazim timchi ll agency bich ta3mil ora9ik ?        formalites_visa       train_bus_louage
+                                                             aatini aswem les hotels     prix_disponibilite   services_equipements
+                            wakteh tansa7ni nsefer lcanada w yabda ghadi  ta9ss behi      meilleure_periode suggestion_destination
+                                                                      ghalya lbled ?        paiement_budget     prix_disponibilite
+                                                     win najem n7awess w ndour ghadi suggestion_destination      activites_visites
+                                                      Wa9teh lezmna nkoun fel matar?                   vols        meteo_prevision
+                                                Chnwa el vue mtaa lbit li chnekhoha?   services_equipements            taux_change
+                                             Anehi ahsen saison lezmni nsefer feha ?      meilleure_periode      activites_visites
+                                                 Mezelou yabtaw barcha les papiers ?        formalites_visa           voiture_taxi
+                                                            Famma bus teb3a l re7la?       train_bus_louage   services_equipements
+                                                     Ahsen waaqtt njjm nmchii fiih ?      meilleure_periode suggestion_destination
+                                 Qaddch tettkallff re7la lkolll? Les frais basiques?            cout_estime                   vols
+Kifh njjm nqableek naatiik l wraaq elli tesst7aqhoom lil hotel pour la réservation!? suggestion_destination   services_equipements

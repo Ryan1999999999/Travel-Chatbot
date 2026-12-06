@@ -1,0 +1,55 @@
+===== minilm | mask=entities | 1 seed(s) | 5,775 parameters | 24.40 ms/query incl. preprocessing (1.54 ms) =====
+ALL TEST (293):  subcategory macro-F1 0.522 | acc 0.536 || category macro-F1 0.647 | acc 0.645
+REAL USERS (126): subcategory acc 0.413 | category acc 0.556
+
+per seed:
+ seed  test_sub_f1  test_sub_acc  test_cat_f1  test_cat_acc  form_sub_f1  form_sub_acc  form_cat_f1  form_cat_acc  train_s epochs
+   42        0.522         0.536        0.647         0.645        0.334         0.413        0.554         0.556   12.933       
+
+--- details (seed 42) ---
+by data group:
+                       n  sub acc %  cat acc %
+group                                         
+generated (llm)     75.0       64.0       69.3
+massive / madar     92.0       62.0       72.8
+real users (form)  126.0       41.3       55.6
+
+by language (subcategory accuracy):
+            n  sub acc %
+lang                    
+fr       36.0       75.0
+en       36.0       80.6
+msa      32.0       62.5
+tn_ar    31.0       41.9
+tn_lat  158.0       43.0
+
+most frequent confusions (true -> predicted):
+         subcategory                   pred  count
+        voiture_taxi        paiement_budget      5
+  prix_disponibilite suggestion_destination      4
+         cout_estime           voiture_taxi      3
+         cout_estime        paiement_budget      3
+   activites_visites suggestion_destination      3
+   meilleure_periode suggestion_destination      3
+services_equipements      activites_visites      3
+   meilleure_periode           voiture_taxi      3
+     meteo_prevision     prix_disponibilite      3
+     formalites_visa            taux_change      3
+
+errors on real users (first 15 of 74):
+                                                                                text            subcategory                   pred
+                            A3lh a7na titkalfina haja bi 100dt o hiya somha 10 euro?            cout_estime suggestion_destination
+                                    A3lh lazim timchi ll agency bich ta3mil ora9ik ?        formalites_visa            taux_change
+                                                             aatini aswem les hotels     prix_disponibilite        recherche_hotel
+                            wakteh tansa7ni nsefer lcanada w yabda ghadi  ta9ss behi      meilleure_periode suggestion_destination
+                                                                      ghalya lbled ?        paiement_budget      activites_visites
+                                                      Wa9teh lezmna nkoun fel matar?                   vols suggestion_destination
+                                                Chnwa el vue mtaa lbit li chnekhoha?   services_equipements      activites_visites
+                                             Anehi ahsen saison lezmni nsefer feha ?      meilleure_periode         climat_general
+                                                 Mezelou yabtaw barcha les papiers ?        formalites_visa            cout_estime
+       Famma hotel included ? W est ce que demi wella pension complète? Qaddch lila?   services_equipements     prix_disponibilite
+                                                     Ahsen waaqtt njjm nmchii fiih ?      meilleure_periode           voiture_taxi
+Kifh njjm nqableek naatiik l wraaq elli tesst7aqhoom lil hotel pour la réservation!? suggestion_destination        recherche_hotel
+                                                              Kifech nemchi l djerba       train_bus_louage suggestion_destination
+                                                    9adech nhez flous m3aya l fransa            cout_estime           voiture_taxi
+                                                                  Mnin nekri karhba?           voiture_taxi        paiement_budget

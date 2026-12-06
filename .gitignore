@@ -9,3 +9,5 @@ data/raw/form_responses.csv
 data/processed/*.csv
 data/interim/ood_madar.csv
 data/interim/annotation_sheet_done.csv
+data/interim/annotation_sheet_v2.csv
+data/feedback.db

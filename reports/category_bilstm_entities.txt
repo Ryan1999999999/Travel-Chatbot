@@ -1,0 +1,57 @@
+===== bilstm | mask=entities | 3 seed(s) | 189,439 parameters | 3.49 ms/query incl. preprocessing (1.53 ms) =====
+ALL TEST (293):  subcategory macro-F1 0.414 ± 0.035 | acc 0.421 ± 0.034 || category macro-F1 0.549 ± 0.024 | acc 0.555 ± 0.023
+REAL USERS (126): subcategory acc 0.302 ± 0.036 | category acc 0.476 ± 0.021
+
+per seed:
+ seed  test_sub_f1  test_sub_acc  test_cat_f1  test_cat_acc  form_sub_f1  form_sub_acc  form_cat_f1  form_cat_acc  train_s  epochs
+   42        0.440         0.437        0.576         0.580        0.276         0.310        0.491         0.500   30.591      34
+   43        0.375         0.382        0.529         0.536        0.219         0.262        0.437         0.460   25.659      33
+   44        0.428         0.444        0.543         0.549        0.268         0.333        0.468         0.468   28.210      35
+
+--- details (seed 42) ---
+by data group:
+                       n  sub acc %  cat acc %
+group                                         
+generated (llm)     75.0       48.0       54.7
+massive / madar     92.0       57.6       71.7
+real users (form)  126.0       31.0       50.0
+
+by language (subcategory accuracy):
+            n  sub acc %
+lang                    
+fr       36.0       50.0
+en       36.0       58.3
+msa      32.0       68.8
+tn_ar    31.0       41.9
+tn_lat  158.0       34.2
+
+most frequent confusions (true -> predicted):
+           subcategory                   pred  count
+     meilleure_periode suggestion_destination     10
+suggestion_destination      activites_visites      5
+          voiture_taxi        paiement_budget      5
+           cout_estime        paiement_budget      5
+        climat_general suggestion_destination      4
+       formalites_visa suggestion_destination      4
+       formalites_visa        paiement_budget      4
+           taux_change      activites_visites      4
+  services_equipements suggestion_destination      4
+      train_bus_louage        paiement_budget      4
+
+errors on real users (first 15 of 87):
+                                                                         text            subcategory                   pred
+                            A3lh taxi 8aliii yassir 9odam matar? Soum fois 10           voiture_taxi   services_equipements
+                                     الربيع a7sin ta9is bich timchi ll touzer        meteo_prevision                   vols
+                     A3lh a7na titkalfina haja bi 100dt o hiya somha 10 euro?            cout_estime   services_equipements
+                             A3lh lazim timchi ll agency bich ta3mil ora9ik ?        formalites_visa       train_bus_louage
+                                                      aatini aswem les hotels     prix_disponibilite        paiement_budget
+                     wakteh tansa7ni nsefer lcanada w yabda ghadi  ta9ss behi      meilleure_periode suggestion_destination
+                                                               ghalya lbled ?        paiement_budget     prix_disponibilite
+                                              win najem n7awess w ndour ghadi suggestion_destination      activites_visites
+                                               Wa9teh lezmna nkoun fel matar?                   vols      activites_visites
+                                         Chnwa el vue mtaa lbit li chnekhoha?   services_equipements suggestion_destination
+                                      Anehi ahsen saison lezmni nsefer feha ?      meilleure_periode suggestion_destination
+                                          Mezelou yabtaw barcha les papiers ?        formalites_visa        paiement_budget
+                                                     Famma bus teb3a l re7la?       train_bus_louage   services_equipements
+Famma hotel included ? W est ce que demi wella pension complète? Qaddch lila?   services_equipements     prix_disponibilite
+                                              Ahsen waaqtt njjm nmchii fiih ?      meilleure_periode suggestion_destination

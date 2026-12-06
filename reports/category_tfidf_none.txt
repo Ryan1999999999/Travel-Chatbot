@@ -1,0 +1,55 @@
+===== tfidf | mask=none | 1 seed(s) | 231,810 parameters | 1.24 ms/query incl. preprocessing (0.01 ms) =====
+ALL TEST (293):  subcategory macro-F1 0.565 | acc 0.594 || category macro-F1 0.712 | acc 0.713
+REAL USERS (126): subcategory acc 0.532 | category acc 0.683
+
+per seed:
+ seed  test_sub_f1  test_sub_acc  test_cat_f1  test_cat_acc  form_sub_f1  form_sub_acc  form_cat_f1  form_cat_acc  train_s epochs
+   42        0.565         0.594        0.712         0.713        0.459         0.532        0.675         0.683     0.61       
+
+--- details (seed 42) ---
+by data group:
+                       n  sub acc %  cat acc %
+group                                         
+generated (llm)     75.0       54.7       65.3
+massive / madar     92.0       71.7       80.4
+real users (form)  126.0       53.2       68.3
+
+by language (subcategory accuracy):
+            n  sub acc %
+lang                    
+fr       36.0       55.6
+en       36.0       63.9
+msa      32.0       71.9
+tn_ar    31.0       71.0
+tn_lat  158.0       54.4
+
+most frequent confusions (true -> predicted):
+         subcategory                   pred  count
+      climat_general        meteo_prevision      5
+   meilleure_periode suggestion_destination      5
+   meilleure_periode       train_bus_louage      4
+  prix_disponibilite        recherche_hotel      4
+services_equipements      meilleure_periode      3
+services_equipements     prix_disponibilite      3
+     meteo_prevision      activites_visites      3
+   meilleure_periode     prix_disponibilite      3
+     formalites_visa       train_bus_louage      3
+        voiture_taxi   services_equipements      3
+
+errors on real users (first 15 of 59):
+                                                                                text            subcategory                   pred
+                                            الربيع a7sin ta9is bich timchi ll touzer        meteo_prevision suggestion_destination
+                            A3lh a7na titkalfina haja bi 100dt o hiya somha 10 euro?            cout_estime            taux_change
+                                    A3lh lazim timchi ll agency bich ta3mil ora9ik ?        formalites_visa       train_bus_louage
+                                                             aatini aswem les hotels     prix_disponibilite        recherche_hotel
+                                                                      ghalya lbled ?        paiement_budget        meteo_prevision
+                                                     win najem n7awess w ndour ghadi suggestion_destination        formalites_visa
+                                                      Wa9teh lezmna nkoun fel matar?                   vols         climat_general
+                                                Chnwa el vue mtaa lbit li chnekhoha?   services_equipements     prix_disponibilite
+                                                 Mezelou yabtaw barcha les papiers ?        formalites_visa         climat_general
+       Famma hotel included ? W est ce que demi wella pension complète? Qaddch lila?   services_equipements     prix_disponibilite
+                                                     Ahsen waaqtt njjm nmchii fiih ?      meilleure_periode suggestion_destination
+                                 Qaddch tettkallff re7la lkolll? Les frais basiques?            cout_estime        paiement_budget
+Kifh njjm nqableek naatiik l wraaq elli tesst7aqhoom lil hotel pour la réservation!? suggestion_destination        recherche_hotel
+                                                    9adech nhez flous m3aya l fransa            cout_estime        formalites_visa
+                                                        Chnouma awra9 visas l europe        formalites_visa       train_bus_louage

@@ -1,0 +1,57 @@
+===== cnn | mask=none | 3 seed(s) | 128,159 parameters | 1.30 ms/query incl. preprocessing (0.01 ms) =====
+ALL TEST (293):  subcategory macro-F1 0.496 ± 0.039 | acc 0.527 ± 0.025 || category macro-F1 0.654 ± 0.022 | acc 0.653 ± 0.023
+REAL USERS (126): subcategory acc 0.471 ± 0.028 | category acc 0.619 ± 0.021
+
+per seed:
+ seed  test_sub_f1  test_sub_acc  test_cat_f1  test_cat_acc  form_sub_f1  form_sub_acc  form_cat_f1  form_cat_acc  train_s  epochs
+   42        0.523         0.543        0.679         0.679        0.421         0.500        0.632         0.635   12.307      26
+   43        0.451         0.498        0.644         0.635        0.375         0.444        0.645         0.627    8.832      14
+   44        0.513         0.539        0.638         0.645        0.407         0.468        0.596         0.595   25.473      41
+
+--- details (seed 42) ---
+by data group:
+                       n  sub acc %  cat acc %
+group                                         
+generated (llm)     75.0       45.3       62.7
+massive / madar     92.0       67.4       78.3
+real users (form)  126.0       50.0       63.5
+
+by language (subcategory accuracy):
+            n  sub acc %
+lang                    
+fr       36.0       38.9
+en       36.0       55.6
+msa      32.0       75.0
+tn_ar    31.0       58.1
+tn_lat  158.0       52.5
+
+most frequent confusions (true -> predicted):
+         subcategory                   pred  count
+   meilleure_periode suggestion_destination      8
+      climat_general      meilleure_periode      4
+         cout_estime        meteo_prevision      4
+   meilleure_periode     prix_disponibilite      4
+         cout_estime                   vols      4
+services_equipements        meteo_prevision      4
+   activites_visites suggestion_destination      3
+   activites_visites      meilleure_periode      3
+  prix_disponibilite      meilleure_periode      3
+  prix_disponibilite        recherche_hotel      3
+
+errors on real users (first 15 of 63):
+                                                                                text            subcategory                   pred
+                                            الربيع a7sin ta9is bich timchi ll touzer        meteo_prevision       train_bus_louage
+                            A3lh a7na titkalfina haja bi 100dt o hiya somha 10 euro?            cout_estime     prix_disponibilite
+                                    A3lh lazim timchi ll agency bich ta3mil ora9ik ?        formalites_visa       train_bus_louage
+                                                             aatini aswem les hotels     prix_disponibilite        recherche_hotel
+                            wakteh tansa7ni nsefer lcanada w yabda ghadi  ta9ss behi      meilleure_periode suggestion_destination
+                                                                      ghalya lbled ?        paiement_budget     prix_disponibilite
+                                                     win najem n7awess w ndour ghadi suggestion_destination        meteo_prevision
+                                                      Wa9teh lezmna nkoun fel matar?                   vols      meilleure_periode
+                                                Chnwa el vue mtaa lbit li chnekhoha?   services_equipements        meteo_prevision
+                                                 Mezelou yabtaw barcha les papiers ?        formalites_visa      meilleure_periode
+                                                            Famma bus teb3a l re7la?       train_bus_louage        meteo_prevision
+       Famma hotel included ? W est ce que demi wella pension complète? Qaddch lila?   services_equipements     prix_disponibilite
+                                                     Ahsen waaqtt njjm nmchii fiih ?      meilleure_periode suggestion_destination
+                                 Qaddch tettkallff re7la lkolll? Les frais basiques?            cout_estime        meteo_prevision
+Kifh njjm nqableek naatiik l wraaq elli tesst7aqhoom lil hotel pour la réservation!? suggestion_destination           voiture_taxi

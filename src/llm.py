@@ -90,6 +90,7 @@ def _post(url: str, headers: dict, body: dict) -> dict:
 def _clean(text: str) -> str:
     """Remove hidden reasoning blocks some open models print, and markdown emphasis."""
     text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
+    text = re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", "", text)     # stray control characters (seen: \u0007)
     return text.replace("**", "").strip()
 
 
@@ -163,3 +164,98 @@ def answer(query: str, lang: str, data: dict, provider: str, model: str, max_tok
                 "error": f"HTTP {e.code}: {detail}"}
     except Exception as e:
         return {"text": "", "latency_s": round(time.perf_counter() - t0, 2), "model_version": model, "error": str(e)}
+
+
+JUDGE_PROMPT = """You are the request filter of a Tunisian travel agency chatbot. The agency answers questions about:
+transport (flights, airports, trains, buses, louage, taxis, car rental), accommodation (hotels, prices, availability,
+services), weather (forecast, best season, climate), budget (exchange rates, trip cost, payment), destinations
+(suggestions, activities, visits, visas and travel documents).
+Messages can be in Tunisian Arabic written in Latin letters with digits (arabizi), Tunisian Arabic, Modern Standard
+Arabic, French or English, often mixed and with spelling mistakes.
+Reply with exactly one word: TRAVEL if the message is a question or request the agency could handle, OTHER otherwise
+(small talk, other topics, insults, empty or meaningless text)."""
+
+# v2: written AFTER the error analysis of v1 on the real test queries (two error types: weather / short
+# follow-up questions refused; travel-flavoured comments and personal questions accepted). The rules are stated in
+# general terms without test sentences, but v2 scores on that test set are optimistic: the fresh query set is the
+# honest evaluation.
+JUDGE_PROMPT_V2 = JUDGE_PROMPT.rsplit("Reply with", 1)[0] + """Rules:
+- TRAVEL: a request for information or a service in that scope, even very short, without a place name, or about
+  today's weather. The user may be in the middle of a conversation, so short follow-up questions about prices,
+  routes, meals or rooms are requests too.
+- OTHER: anything that is not a request to the agency, even if it mentions travel: opinions, complaints, stories,
+  comments on a past trip, questions addressed to a friend about their own life, and requests about other topics
+  (shopping, phones, car repairs, stocks, music, sport...).
+Reply with exactly one word: TRAVEL or OTHER."""
+JUDGE_PROMPTS = {"v1": JUDGE_PROMPT, "v2": JUDGE_PROMPT_V2}
+
+
+def judge_travel(query: str, provider: str = "groq", model: str = "openai/gpt-oss-120b",
+                 env: dict | None = None, prompt: str = "v2") -> dict:
+    """LLM yes/no travel filter (used only when the module 2 classifier is unsure). Never raises.
+    Returns {"label": 1 (travel) / 0 (other) / None (error or unclear), "raw", "latency_s", "error"}."""
+    env = env if env is not None else load_env()
+    key = env.get(KEY_VARS[provider], "")
+    t0 = time.perf_counter()
+    try:
+        if not key:
+            raise RuntimeError(f"{KEY_VARS[provider]} missing in .env")
+        if provider == "gemini":
+            raw, _ = _call_gemini(model, key, JUDGE_PROMPTS[prompt], f"MESSAGE: {query}", 200)
+        else:
+            raw, _ = _call_openai_compatible(provider, model, key, JUDGE_PROMPTS[prompt], f"MESSAGE: {query}", 200)
+        word = re.sub(r"[^A-Z]", " ", raw.upper()).split()
+        label = 1 if "TRAVEL" in word[:3] else 0 if "OTHER" in word[:3] else None
+        return {"label": label, "raw": raw[:80], "latency_s": round(time.perf_counter() - t0, 2), "error": ""}
+    except urllib.error.HTTPError as e:
+        return {"label": None, "raw": "", "latency_s": round(time.perf_counter() - t0, 2),
+                "error": f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:200]}"}
+    except Exception as e:
+        return {"label": None, "raw": "", "latency_s": round(time.perf_counter() - t0, 2), "error": str(e)}
+
+
+CATEGORY_PROMPT = """You classify the messages sent to a Tunisian travel agency chatbot into exactly one intent.
+Messages can be in Tunisian arabizi, Tunisian Arabic, Modern Standard Arabic, French or English, often mixed.
+Intents:
+vols                    flights, airports, flight times, check-in, luggage
+train_bus_louage        trains, buses, louages, metro, getting from one city to another by land
+voiture_taxi            taxis, car rental, transfers, driving
+recherche_hotel         finding or recommending a hotel or accommodation
+prix_disponibilite      price per night, availability, booking a room
+services_equipements    what a hotel offers: pool, wifi, meals, board, view, parking
+meteo_prevision         weather forecast for given days (today, tomorrow, next week)
+meilleure_periode       best time / season / month to visit a given place
+climat_general          usual climate of a place (temperatures, rain, humidity) without a precise date
+taux_change             exchange rates, converting money, where to change money
+cout_estime             how much a trip or a stay costs, budget needed
+paiement_budget         how to pay, payment methods, instalments, deposits, cheap options for a small budget
+suggestion_destination  where to go, recommending a destination or a kind of trip
+activites_visites       what to do or visit in a place, excursions, sights
+formalites_visa         visas, passports, documents, entry rules
+Reply with the intent name only."""
+CATEGORY_LABELS = ["vols", "train_bus_louage", "voiture_taxi", "recherche_hotel", "prix_disponibilite",
+                   "services_equipements", "meteo_prevision", "meilleure_periode", "climat_general", "taux_change",
+                   "cout_estime", "paiement_budget", "suggestion_destination", "activites_visites", "formalites_visa"]
+
+
+def judge_category(query: str, provider: str = "groq", model: str = "openai/gpt-oss-120b",
+                   env: dict | None = None) -> dict:
+    """LLM subcategory (module 3 fallback when the classifier is unsure). Never raises.
+    Returns {"label": one of CATEGORY_LABELS or None, "raw", "latency_s", "error"}."""
+    env = env if env is not None else load_env()
+    key = env.get(KEY_VARS[provider], "")
+    t0 = time.perf_counter()
+    try:
+        if not key:
+            raise RuntimeError(f"{KEY_VARS[provider]} missing in .env")
+        call = _call_gemini if provider == "gemini" else \
+            (lambda m, k, s, u, n: _call_openai_compatible(provider, m, k, s, u, n))
+        raw, _ = call(model, key, CATEGORY_PROMPT, f"MESSAGE: {query}", 200)
+        found = [l for l in CATEGORY_LABELS if re.search(rf"\b{l}\b", raw)]
+        label = min(found, key=raw.index) if found else None      # first intent named in the reply
+        return {"label": label, "raw": raw[:80], "latency_s": round(time.perf_counter() - t0, 2), "error": ""}
+    except urllib.error.HTTPError as e:
+        return {"label": None, "raw": "", "latency_s": round(time.perf_counter() - t0, 2),
+                "error": f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:200]}"}
+    except Exception as e:
+        return {"label": None, "raw": "", "latency_s": round(time.perf_counter() - t0, 2), "error": str(e)}
