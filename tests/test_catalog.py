@@ -55,7 +55,9 @@ def test_amount_and_currencies():
     assert f("9adeh le taux de change tawa?") == (None, [])      # "9adeh" is a word, not an amount
 
 
-def test_suggestion_follows_the_season():
+def test_suggestion_follows_the_season(monkeypatch):
+    from src import destinations
+    monkeypatch.setattr(destinations, "_kb", lambda: {})       # fallback catalogue (no knowledge base)
     d = q("suggestion_destination", "quelle est la meilleure destination pour l'été 2027")
     assert d["period"] == "summer" and "summer / beach" in d["ideas_by_theme"]
     assert "winter / desert" not in d["ideas_by_theme"]
@@ -69,3 +71,57 @@ def test_climate_covers_every_month_of_the_period(monkeypatch):
     d = Pipeline._climate(Pipeline.__new__(Pipeline), find_places(text)[0], extract_dates(text, today=TODAY))
     assert [m["month"] for m in d["monthly_climate_2025"]] == ["June", "July", "August"]
     assert d["weather_measured_in"] == "Istanbul"           # a country is measured in one city: say which
+
+
+# ---------------------------------------------------------------- destination knowledge base + preferences
+def _kb_entry(name, cc, kind, tags, trips, dishes=(), beach=(), sights=()):
+    return {"name": name, "country": cc, "kind": kind, "tags": list(tags), "trip_types": list(trips),
+            "dishes": list(dishes), "activities": [f"visit {name}"], "description": "", "source": None,
+            "climate": {"beach_months": list(beach), "sightseeing_months": list(sights)}}
+
+
+KB = {e["name"]: e for e in [
+    _kb_entry("Djerba", "TN", "city", ["beach", "relax"], ["honeymoon"], beach=[6, 7, 8]),
+    _kb_entry("Tozeur", "TN", "city", ["desert"], ["adventure"], sights=[1, 2, 12]),
+    _kb_entry("Tunisia", "TN", "country", ["beach"], [], dishes=["couscous", "brik"], beach=[6, 7, 8]),
+    _kb_entry("Turkey", "TR", "country", ["beach", "culture"], ["honeymoon"], dishes=["baklava"], beach=[7, 8]),
+    _kb_entry("Istanbul", "TR", "city", ["culture"], ["honeymoon"], sights=[4, 5]),
+]}
+
+
+def test_trip_preferences():
+    from src.trip import extract_preferences
+    p = extract_preferences("win nemchi l chahr el 3sal fel sif? nheb blasa hedya 3al bhar")
+    assert p["trip_types"] == ["honeymoon"] and set(p["tags"]) == {"beach", "relax"} and not p["food"]
+    assert extract_preferences("chnowa akla mechhoura f torkya")["food"]
+    assert extract_preferences("where can i have a calm trip?")["tags"] == ["relax"]
+
+
+def test_suggest_honeymoon_summer(monkeypatch):
+    from src import destinations
+    monkeypatch.setattr(destinations, "_kb", lambda: KB)
+    s = destinations.suggest(["beach"], ["honeymoon"], {6, 7, 8})
+    assert s["in_tunisia"][0]["place"] == "Djerba"
+    assert all(x["place"] != "Tunisia" for x in s["in_tunisia"])          # the home country is not a suggestion
+    assert [x["country"] for x in s["abroad"]] == ["TR"]                   # one entry per foreign country
+
+
+def test_city_inherits_country_dishes(monkeypatch):
+    from src import destinations
+    monkeypatch.setattr(destinations, "_kb", lambda: KB)
+    info = destinations.place_info("Djerba")
+    assert info["dishes"] == ["couscous", "brik"] and info["dishes_of"] == "Tunisia"
+
+
+def test_honeymoon_arabizi_spellings():
+    from src.trip import extract_preferences
+    for q in ["win nemchi f chehar la3ssal f aout?", "chhar l3sal", "chahr el asal", "chehr la3sel", "honey moon"]:
+        assert "honeymoon" in extract_preferences(q)["trip_types"], q
+    assert extract_preferences("fel chahr el jay")["trip_types"] == []        # "next month", not a honeymoon
+
+
+def test_mixed_script_check():
+    from src.llm import mixed_script
+    assert mixed_script("F aout tnjim temchi l Djerba, إذا تحب تخرج برّا", "tn_lat")
+    assert not mixed_script("F aout tnjim temchi l Djerba, 30 °C, 540 TND", "tn_lat")
+    assert not mixed_script("في أوت الطقس 30 °C", "tn_ar")                     # Arabic answers are not checked

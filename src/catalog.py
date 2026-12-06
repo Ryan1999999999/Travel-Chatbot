@@ -7,8 +7,13 @@ Prices are plausible orders of magnitude in TND (2026), not quotes.
 
     from src.catalog import lookup
     lookup("prix_disponibilite", places=[...], dates=[...])  -> dict for the LLM (DATA)
+Destination suggestions, activities and dishes come first from the real destination knowledge base
+(src/destinations.py, Wikivoyage + Open-Meteo, NOT simulated); the hand-written lists below are only the fallback
+when the base is missing or has nothing for the place.
 """
 from datetime import date
+
+from src import destinations
 
 SIM = {"simulated": True, "source": "agency catalogue (demo data)"}
 
@@ -133,9 +138,25 @@ def _route(places: list[dict], default_origin="Tunis"):
     return None, None
 
 
-def lookup(sub: str, places: list[dict], dates: list[dict]) -> dict:
-    """DATA for the simulated intents. `places`/`dates` are module 4 outputs (already merged with the dialogue
-    state). Always returns a dict; missing information is listed under "missing"."""
+def _months(dates: list[dict]) -> set[int]:
+    """Every month covered by the dates (summer = 6, 7, 8)."""
+    out = set()
+    for d in dates:
+        if d.get("start"):
+            m, last = int(d["start"][5:7]), int((d.get("end") or d["start"])[5:7])
+            while True:
+                out.add(m)
+                if m == last or len(out) == 12:
+                    break
+                m = m % 12 + 1
+    return out
+
+
+def lookup(sub: str, places: list[dict], dates: list[dict], prefs: dict | None = None) -> dict:
+    """DATA for the intents without a live API. `places`/`dates` are module 4 outputs (already merged with the
+    dialogue state), `prefs` the preferences of src/trip.py. Always returns a dict; missing information is
+    listed under "missing"."""
+    prefs = prefs or {}
     data = {"intent": sub}
     city = places[-1]["name"] if places else None
     country = places[-1]["country"] if places else None
@@ -186,15 +207,25 @@ def lookup(sub: str, places: list[dict], dates: list[dict]) -> dict:
     if sub == "activites_visites":
         if not city:
             return {**data, "missing": ["place"]}
+        info = destinations.place_info(city)
+        if info and (info["activities"] or info["dishes"]):
+            out = {**data, **info, "source": f"Wikivoyage: {info['source']}" if info.get("source") else "Wikivoyage",
+                   "kb": True}
+            if prefs.get("food"):
+                out["focus"] = "the user asks about food: answer with the dishes"
+            return out
         acts = ACTIVITIES.get(city)
         return {**data, **SIM, "place": city, "activities": acts} if acts else \
             {**data, "place": city, "no_data": f"no activity list for {city} in the agency catalogue"}
 
     if sub == "suggestion_destination":
-        months = set()
-        for d in dates:
-            if d.get("start"):
-                months |= {int(d["start"][5:7]), int((d.get("end") or d["start"])[5:7])}
+        months = _months(dates)
+        kb = destinations.suggest(prefs.get("tags", []), prefs.get("trip_types", []), months)
+        if kb and (kb["in_tunisia"] or kb["abroad"]):
+            wanted = {k: v for k, v in (("trip_types", prefs.get("trip_types")), ("wanted", prefs.get("tags")),
+                                        ("months", sorted(months))) if v}
+            return {**data, "user_preferences": wanted, "suggestions": kb, "source": "Wikivoyage + Open-Meteo",
+                    "kb": True}
         if months & {6, 7, 8}:
             themes, period = ["summer / beach", "nature / mountains"], "summer"
         elif months & {11, 12, 1, 2}:
