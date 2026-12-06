@@ -1,0 +1,18 @@
+﻿id,old_subcategory,new_subcategory,reason
+llm_fr_services_equipements_15,services_equipements,prix_disponibilite,cancelling a booking is about the reservation (prix_disponibilite = booking a room) not hotel facilities
+llm_en_services_equipements_15,services_equipements,prix_disponibilite,same group: cancelling a booking
+llm_tn_lat_services_equipements_15,services_equipements,prix_disponibilite,same group: cancelling a booking
+llm_fr_meilleure_periode_11,meilleure_periode,climat_general,asks what the climate is like in a given month (can you swim in November) not when to go
+llm_en_meilleure_periode_11,meilleure_periode,climat_general,same group: climate in a given month
+llm_tn_lat_meilleure_periode_11,meilleure_periode,climat_general,same group: climate in a given month
+massive_fr_11653,suggestion_destination,activites_visites,what is there around = what to do or visit nearby
+form_r001_q3_0,meteo_prevision,meilleure_periode,is spring the best weather to go to Tozeur = best season not a forecast
+form_r001_q4_0,cout_estime,taux_change,why 100 DT here when it costs 10 euros = euro/dinar conversion
+form_r002_q4_0,paiement_budget,cout_estime,is the country expensive = cost of the trip not payment
+form_r004_q5_0,suggestion_destination,prix_disponibilite,how to send the documents the hotel needs for the booking = booking a room
+massive_fr_12931,train_bus_louage,hors_voyage,street directions inside a city: not an agency request (module 2)
+madar_tunis_16346,vols,hors_voyage,asks where a product (whisky) is made: not travel
+madar_tunis_18718,services_equipements,hors_voyage,I am sick: health not travel
+madar_tunis_17760,taux_change,hors_voyage,how to use a prepaid phone: not travel
+madar_tunis_11091,formalites_visa,hors_voyage,is this tax-free (shopping): not travel
+massive_msa_11653,suggestion_destination,activites_visites,translation of massive_fr_11653 (same fix)
