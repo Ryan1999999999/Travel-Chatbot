@@ -1,0 +1,16 @@
+===== XLM-R (xlm-roberta-base, fine-tuned) | language ID | 3 seeds | 278,047,493 parameters | 3.34 ms/query on Tesla T4 =====
+TEST (288): accuracy 0.983 ± 0.003 | macro-F1 0.977 ± 0.005
+REAL USERS (126): accuracy 0.974 ± 0.005
+
+per seed:
+ seed  test_acc  test_f1  form_acc  epochs  train_s  ms_query
+   42     0.986    0.983     0.976      12  182.991     3.329
+   43     0.979    0.973     0.968       7  125.543     3.337
+   44     0.983    0.976     0.976      10  159.340     3.342
+
+accuracy by language (mean over seeds):
+fr        1.000
+en        1.000
+msa       0.948
+tn_ar     1.000
+tn_lat    0.979
