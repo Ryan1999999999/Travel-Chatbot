@@ -1,0 +1,8 @@
+Enrichment: 20 countries with Wikidata facts, 0 with UNESCO sites, 10 with Eurostat prices, 7 with Eurostat seasonality, 28 cities with OpenStreetMap counts
+
+automatic tags vs reviewed tags (28 cities, tags ['beach', 'culture', 'mountains', 'nature', 'nightlife', 'shopping']):
+  OpenStreetMap counts (thresholds fixed a priori): precision 0.61 recall 0.57
+  Wikivoyage keywords (build_destinations.py):      precision 0.61 recall 0.50
+
+price level index (EU27 = 100): CH 171.3, DE 108.3, ES 91.6, FR 110.3, GB 123.3, GR 87.4, IT 97.1, JP 92.1, TR 59.6, US 133.3
+busy months: CH [7, 8]; DE [6, 7, 8]; ES [6, 7, 8, 9]; FR [7, 8]; GR [6, 7, 8, 9]; IT [6, 7, 8, 9]; TR [6, 7, 8, 9, 10]

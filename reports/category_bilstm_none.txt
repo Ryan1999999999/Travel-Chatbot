@@ -1,57 +1,57 @@
-===== bilstm | mask=none | 3 seed(s) | 189,343 parameters | 1.54 ms/query incl. preprocessing (0.01 ms) =====
-ALL TEST (293):  subcategory macro-F1 0.382 ± 0.017 | acc 0.402 ± 0.019 || category macro-F1 0.577 ± 0.021 | acc 0.579 ± 0.022
-REAL USERS (126): subcategory acc 0.347 ± 0.024 | category acc 0.556 ± 0.068
+===== bilstm | mask=none | 3 seed(s) | 189,343 parameters | 3.17 ms/query incl. preprocessing (0.01 ms) =====
+ALL TEST (284):  subcategory macro-F1 0.411 ± 0.046 | acc 0.406 ± 0.039 || category macro-F1 0.568 ± 0.023 | acc 0.567 ± 0.019
+REAL USERS (126): subcategory acc 0.336 ± 0.038 | category acc 0.519 ± 0.026
 
 per seed:
  seed  test_sub_f1  test_sub_acc  test_cat_f1  test_cat_acc  form_sub_f1  form_sub_acc  form_cat_f1  form_cat_acc  train_s  epochs
-   42        0.401         0.423        0.600         0.601        0.322         0.373        0.623         0.619   45.764      55
-   43        0.373         0.389        0.569         0.580        0.285         0.341        0.556         0.563   26.903      34
-   44        0.372         0.392        0.562         0.556        0.270         0.325        0.492         0.484   23.429      30
+   42        0.410         0.401        0.582         0.581        0.286         0.294        0.553         0.548   49.165      47
+   43        0.457         0.447        0.581         0.574        0.334         0.365        0.512         0.500   56.663      44
+   44        0.365         0.370        0.542         0.546        0.284         0.349        0.504         0.508   56.573      46
 
 --- details (seed 42) ---
 by data group:
                        n  sub acc %  cat acc %
 group                                         
-generated (llm)     75.0       42.7       53.3
-massive / madar     92.0       48.9       63.0
-real users (form)  126.0       37.3       61.9
+generated (llm)     75.0       41.3       52.0
+massive / madar     83.0       55.4       68.7
+real users (form)  126.0       29.4       54.8
 
 by language (subcategory accuracy):
             n  sub acc %
 lang                    
-fr       36.0       44.4
-en       36.0       50.0
-msa      32.0       53.1
-tn_ar    31.0       38.7
-tn_lat  158.0       38.6
+fr       35.0       40.0
+en       36.0       58.3
+msa      31.0       38.7
+tn_ar    24.0       54.2
+tn_lat  158.0       34.2
 
 most frequent confusions (true -> predicted):
-         subcategory                   pred  count
-   meilleure_periode      activites_visites      7
-   meilleure_periode suggestion_destination      7
-     meteo_prevision         climat_general      6
-         taux_change        paiement_budget      5
-         cout_estime                   vols      4
-   activites_visites suggestion_destination      4
-  prix_disponibilite   services_equipements      4
-    train_bus_louage         climat_general      4
-services_equipements       train_bus_louage      4
-     recherche_hotel   services_equipements      4
+       subcategory                   pred  count
+ meilleure_periode suggestion_destination      7
+prix_disponibilite   services_equipements      7
+       cout_estime         climat_general      6
+   formalites_visa suggestion_destination      5
+   meteo_prevision         climat_general      5
+  train_bus_louage         climat_general      5
+ meilleure_periode      activites_visites      5
+       cout_estime                   vols      4
+      voiture_taxi       train_bus_louage      4
+    climat_general     prix_disponibilite      4
 
-errors on real users (first 15 of 79):
-                                                                                text            subcategory                   pred
-                                            الربيع a7sin ta9is bich timchi ll touzer        meteo_prevision      meilleure_periode
-                            A3lh a7na titkalfina haja bi 100dt o hiya somha 10 euro?            cout_estime     prix_disponibilite
-                                    A3lh lazim timchi ll agency bich ta3mil ora9ik ?        formalites_visa       train_bus_louage
-                                                             aatini aswem les hotels     prix_disponibilite   services_equipements
-                            wakteh tansa7ni nsefer lcanada w yabda ghadi  ta9ss behi      meilleure_periode suggestion_destination
-                                                      Wa9teh lezmna nkoun fel matar?                   vols      activites_visites
-                                                Chnwa el vue mtaa lbit li chnekhoha?   services_equipements       train_bus_louage
-                                             Anehi ahsen saison lezmni nsefer feha ?      meilleure_periode      activites_visites
-                                                 Mezelou yabtaw barcha les papiers ?        formalites_visa        paiement_budget
-                                                            Famma bus teb3a l re7la?       train_bus_louage        meteo_prevision
-       Famma hotel included ? W est ce que demi wella pension complète? Qaddch lila?   services_equipements        recherche_hotel
-                                                     Ahsen waaqtt njjm nmchii fiih ?      meilleure_periode      activites_visites
-                                 Qaddch tettkallff re7la lkolll? Les frais basiques?            cout_estime                   vols
-Kifh njjm nqableek naatiik l wraaq elli tesst7aqhoom lil hotel pour la réservation!? suggestion_destination   services_equipements
-                                                              Kifech nemchi l djerba       train_bus_louage           voiture_taxi
+errors on real users (first 15 of 89):
+                                                                         text            subcategory                   pred
+                                     الربيع a7sin ta9is bich timchi ll touzer      meilleure_periode suggestion_destination
+                     A3lh a7na titkalfina haja bi 100dt o hiya somha 10 euro?            taux_change     prix_disponibilite
+                             A3lh lazim timchi ll agency bich ta3mil ora9ik ?        formalites_visa     prix_disponibilite
+                             ki nokhrej mel matar nalka des taxis bel sehel ?           voiture_taxi                   vols
+                                                      aatini aswem les hotels     prix_disponibilite   services_equipements
+                     wakteh tansa7ni nsefer lcanada w yabda ghadi  ta9ss behi      meilleure_periode suggestion_destination
+                                                               ghalya lbled ?            cout_estime        paiement_budget
+                                              win najem n7awess w ndour ghadi suggestion_destination      activites_visites
+                                               Wa9teh lezmna nkoun fel matar?                   vols      activites_visites
+                                         Chnwa el vue mtaa lbit li chnekhoha?   services_equipements         climat_general
+                                      Anehi ahsen saison lezmni nsefer feha ?      meilleure_periode suggestion_destination
+                                          Mezelou yabtaw barcha les papiers ?        formalites_visa suggestion_destination
+                                                     Famma bus teb3a l re7la?       train_bus_louage         climat_general
+Famma hotel included ? W est ce que demi wella pension complète? Qaddch lila?   services_equipements     prix_disponibilite
+                                              Ahsen waaqtt njjm nmchii fiih ?      meilleure_periode suggestion_destination

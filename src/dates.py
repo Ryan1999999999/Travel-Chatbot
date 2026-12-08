@@ -88,6 +88,16 @@ MONTH_RE = {m: _alt(ws) for m, ws in MONTHS.items()}
 MONTH_ALONE_SKIP = {"may", "jan", "feb", "oct", "nov", "dec", "sept", "march"}  # only valid with a day number
 ANY_MONTH = "(?:" + "|".join(f"(?P<m{m}>{r})" for m, r in MONTH_RE.items()) + ")"
 DAY = r"(?P<d>[0-3]?\d)(?:er|st|nd|rd|th)?"
+ANY_MONTH_PLAIN = "(?:" + "|".join(MONTH_RE.values()) + ")"
+UNTIL = r"(?:au|a|to|l|ila|il|7ata|7atta|hatta|hata|until|till|jusqu au|jusqu a|حتى|الى|-)"
+# numeric dates are read on the raw text: normalize() turns "14/12-16/12" into "14 12 16 12"
+NUMERIC = re.compile(r"(?<![\d/])(?P<d1>[0-3]?\d)/(?P<m1>[01]?\d)(?:/\d{2,4})?"
+                     r"(?:\s*(?:-|–|au|à|a|to|l|7ata|7atta|hatta|until|jusqu'au|حتى|الى)\s*(?:l\s+)?"
+                     r"(?P<d2>[0-3]?\d)/(?P<m2>[01]?\d)(?:/\d{2,4})?)?(?![\d/])")
+
+
+def _month_word(word: str) -> int:
+    return next(m for m, r in MONTH_RE.items() if re.fullmatch(r, word))
 
 
 def _month_of(m: re.Match) -> int:
@@ -155,13 +165,36 @@ def extract_dates(text: str, today: date | None = None) -> list[dict]:
             if res:
                 add(m, **res)
 
+    # 0. numeric dates on the raw text: "14/12", "14/12-16/12", "du 14/12 au 16/12"
+    for m in NUMERIC.finditer(text.lower()):
+        try:
+            m1 = int(m.group("m1"))
+            start = 1 <= m1 <= 12 and _next_day_month(today, m1, int(m.group("d1")))
+            end = start
+            if start and m.group("d2"):
+                m2 = int(m.group("m2"))
+                end = 1 <= m2 <= 12 and _next_day_month(start, m2, int(m.group("d2")))
+        except ValueError:
+            continue
+        if start and end:
+            out.append({"pos": -1, "surface": m.group(0), "type": "range" if end != start else "date",
+                        "start": start.isoformat(), "end": end.isoformat()})
+
+    # 0b. ranges over two month words: "14 decembre 7ata l 19 decembre", "du 28 juin au 3 juillet"
+    def two_month_range(m):
+        start = _next_day_month(today, _month_word(m.group("ma")), int(m.group("d1")))
+        end = start and _next_day_month(start, _month_word(m.group("mb")), int(m.group("d2")))
+        return start and end and {"type": "range", "start": start, "end": end}
+    scan(rf"(?:(?:du|de|from|men|min|mel|من) )?(?P<d1>[0-3]?\d) (?P<ma>{ANY_MONTH_PLAIN}) ?{UNTIL}(?: l)? ?"
+         rf"(?P<d2>[0-3]?\d) (?P<mb>{ANY_MONTH_PLAIN})", two_month_range)
+
     # 1. ranges with a month: "du 10 au 15 juillet", "men 10 l 15 juillet", "from 10 to 15 july", "10-15 juillet"
     def day_range(m):
         month, d1, d2 = _month_of(m), int(m.group("d1")), int(m.group("d2"))
         start = _next_day_month(today, month, d1)
         end = start and _next_day_month(start, month, d2)
         return start and end and {"type": "range", "start": start, "end": end}
-    scan(rf"(?:(?:du|de|from|men|min|mel|من) )?(?P<d1>[0-3]?\d) ?(?:au|a|to|l|ila|il|حتى|الى|-) ?(?P<d2>[0-3]?\d) {ANY_MONTH}",
+    scan(rf"(?:(?:du|de|from|men|min|mel|من) )?(?P<d1>[0-3]?\d) ?{UNTIL}(?: l)? ?(?P<d2>[0-3]?\d) {ANY_MONTH}",
          day_range)
 
     # 2. day + month: "15 janvier", "le 1er mai", "nhar 15 janvier", "may 1st", "july 10"
@@ -184,7 +217,7 @@ def extract_dates(text: str, today: date | None = None) -> list[dict]:
     def next_week(m):
         mon = today + timedelta(days=7 - today.weekday())
         return {"type": "range", "start": mon, "end": mon + timedelta(6)}
-    scan(rf"(?:semaine|week|jem3a|الاسبوع|اسبوع|الجمعه) ?(?:el |l)?{NEXT}|{NEXT} ?(?:semaine|week)", next_week)
+    scan(rf"(?:semaine|week|jem3a|jm3a|jom3a|jem3aa|الاسبوع|اسبوع|الجمعه) ?(?:el |l)?{NEXT}|{NEXT} ?(?:semaine|week)", next_week)
     scan(rf"(?:{THIS}) ?(?:semaine|week)|(?:el |l)?(?:jem3a|semaine) {THIS}",
          lambda m: {"type": "range", "start": today, "end": today + timedelta(6 - today.weekday())})
 

@@ -220,12 +220,13 @@ def lookup(sub: str, places: list[dict], dates: list[dict], prefs: dict | None =
 
     if sub == "suggestion_destination":
         months = _months(dates)
-        kb = destinations.suggest(prefs.get("tags", []), prefs.get("trip_types", []), months)
+        region = next((p["name"] for p in places if p["kind"] == "region"), None)
+        kb = destinations.suggest(prefs.get("tags", []), prefs.get("trip_types", []), months, region=region)
         if kb and (kb["in_tunisia"] or kb["abroad"]):
             wanted = {k: v for k, v in (("trip_types", prefs.get("trip_types")), ("wanted", prefs.get("tags")),
                                         ("months", sorted(months))) if v}
-            return {**data, "user_preferences": wanted, "suggestions": kb, "source": "Wikivoyage + Open-Meteo",
-                    "kb": True}
+            return {**data, "user_preferences": wanted, **({"region": region} if region else {}),
+                    "suggestions": kb, "source": "Wikivoyage + Open-Meteo", "kb": True}
         if months & {6, 7, 8}:
             themes, period = ["summer / beach", "nature / mountains"], "summer"
         elif months & {11, 12, 1, 2}:

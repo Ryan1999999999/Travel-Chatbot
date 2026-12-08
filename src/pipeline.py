@@ -43,6 +43,26 @@ from src.places import find_places, normalize
 from src.textprep import preprocess
 from src.trip import extract_preferences
 
+# a weather word in the message: the question is about the weather, whatever the classifier hesitated on
+WEATHER_WORDS = re.compile(r"(?<!\w)(?:ta9+e?s+|ta9is|tak+s|taks|t9es|jaw|jew|meteo|weather|forecast|temperature|"
+                           r"s5ana|skhana|brd|bard|طقس|الطقس|الجو|سخانه|درجه الحراره)(?!\w)")
+# a "when" word: "best period" questions; without one, "honeymoon in Paris" is about what to do there
+WHEN_WORDS = re.compile(r"(?<!\w)(?:wa9t|wakt|waqt|wa9teh|wakteh|wa9tech|waktech|wa9tach|quand|when|periode|saison|"
+                        r"season|mois|month|chhar|امتى|وقتاش|وقت|موسم|فصل)(?!\w)")
+# a "where" word: with preferences and no precise place, the user wants destination ideas
+WHERE_WORDS = re.compile(r"(?<!\w)(?:win|wen|wine|fin|fein|ou|where|anywhere|وين|فين|اين|أين)(?!\w)")
+# last resort when an arabizi answer still holds Arabic words after the rewrite
+ARABIC_TO_LATIN = {"نجوم": "njoum", "نجمة": "najma", "ليلة": "lila", "الليلة": "el lila", "دينار": "dinar",
+                   "فندق": "hotel", "غرفة": "chambre", "يوم": "nhar", "درجة": "daraja"}
+
+
+def latinize(text: str) -> str:
+    for ar, lat in ARABIC_TO_LATIN.items():
+        text = text.replace(ar, lat)
+    text = re.sub(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+", "", text)
+    return re.sub(r"[ \t]{2,}", " ", text).strip()
+
+
 NEEDS_PLACE = {"meteo_prevision", "climat_general", "meilleure_periode", "recherche_hotel", "prix_disponibilite",
                "services_equipements", "activites_visites", "cout_estime", "vols", "train_bus_louage"}
 USES_DATES = {"meteo_prevision", "climat_general", "prix_disponibilite", "cout_estime", "vols",
@@ -92,17 +112,22 @@ class Pipeline:
         self.env = env if env is not None else load_env()
 
     # ------------------------------------------------------------ module 2
-    def _filter(self, text: str) -> dict:
+    def _filter(self, text: str, cue: str = "") -> dict:
+        """cue: a sure travel signal found by module 4 (trip type such as honeymoon, or a place AND a date)."""
         emb = self.encoder.encode([text], normalize_embeddings=True, show_progress_bar=False)
         score = float(self.flt["clf"].predict_proba(emb)[0, 1])
         if score >= self.flt["t_high"]:
             return {"score": score, "is_travel": True, "decided_by": "classifier (confident)"}
+        if cue:
+            return {"score": score, "is_travel": True, "decided_by": f"travel cue ({cue})"}
         if self.use_judge and self.use_llm:
             j = judge_travel(text, self.provider, self.model, self.env)
             if j["label"] is not None:
                 return {"score": score, "is_travel": bool(j["label"]), "decided_by": "LLM judge",
                         "judge_latency_s": j["latency_s"]}
-        return {"score": score, "is_travel": score >= self.flt["threshold"], "decided_by": "classifier (threshold)"}
+        # LLM unavailable: lenient threshold rather than rejecting real travellers
+        low = self.flt.get("t_low", self.flt["threshold"])
+        return {"score": score, "is_travel": score >= low, "decided_by": "classifier (LLM unavailable)"}
 
     # ------------------------------------------------------------ module 5, data
     @staticmethod
@@ -124,7 +149,9 @@ class Pipeline:
         if not wanted:
             w = apis.get_weather(place["geocode_name"], days=3, **kw)
             return {**self._place_info(place), "now": w["now"], "forecast": w["forecast"]}
-        start, end = wanted[0]["start"], wanted[0].get("end") or wanted[0]["start"]
+        # several dates ("14 decembre ... 19 decembre"): cover the whole span
+        start = min(d["start"] for d in wanted)
+        end = max(d.get("end") or d["start"] for d in wanted)
         horizon = (date.fromisoformat(start) - date.today()).days
         if horizon <= 15:
             w = apis.get_weather(place["geocode_name"], days=16, **kw)
@@ -191,18 +218,21 @@ class Pipeline:
         t["langid_ms"] = (time.perf_counter() - t0) * 1000
 
         t0 = time.perf_counter()
-        travel = self._filter(query)
+        places, dates = find_places(query), extract_dates(query)
+        prefs = extract_preferences(query)                  # trip type, kind of place, food topic
+        t["entities_ms"] = (time.perf_counter() - t0) * 1000
+
+        t0 = time.perf_counter()
+        cue = ("trip type: " + ", ".join(prefs["trip_types"]) if prefs["trip_types"]
+               else "place + date" if places and any(d.get("start") for d in dates) else "")
+        travel = self._filter(query, cue)
         t["filter_ms"] = (time.perf_counter() - t0) * 1000
         result = {"query": query, "lang": lang, "travel": travel, "timings_ms": t}
         if not travel["is_travel"]:
             return {**result, "answer": CANNED["out_of_scope"][lang], "answered_by": "fixed message"}, state
 
-        t0 = time.perf_counter()
-        places, dates = find_places(query), extract_dates(query)
-        prefs = extract_preferences(query)                  # trip type, kind of place, food topic
         if not (prefs["trip_types"] or prefs["tags"]) and state.get("prefs"):
             prefs = {**prefs, "trip_types": state["prefs"]["trip_types"], "tags": state["prefs"]["tags"]}
-        t["entities_ms"] = (time.perf_counter() - t0) * 1000
         t0 = time.perf_counter()
         proba = self.cat.predict_proba([preprocess(query, self.mask)])[0]
         best = int(np.argmax(proba))
@@ -222,6 +252,16 @@ class Pipeline:
                 sub, cat_by = j["label"], "LLM (classifier unsure)"
 
         # rules on THIS message's entities (before the dialogue state fills the gaps)
+        norm = normalize(query)
+        if WEATHER_WORDS.search(norm) and self.cat_of[sub] != "meteo_saison":
+            sub, context = "meteo_prevision", context + ["weather word -> weather"]
+        only_regions = not places or all(p["kind"] == "region" for p in places)
+        if (cat_by != "previous message" and sub != "suggestion_destination" and only_regions
+                and (prefs["trip_types"] or prefs["tags"]) and WHERE_WORDS.search(norm)):
+            sub, context = "suggestion_destination", context + ["'where' + preferences -> destination ideas"]
+        if (prefs["trip_types"] and places and sub in ("meilleure_periode", "climat_general")
+                and not WEATHER_WORDS.search(norm) and not WHEN_WORDS.search(norm)):
+            sub, context = "activites_visites", context + ["trip type + place, no 'when' -> what to do there"]
         if prefs["food"] and sub != "activites_visites":
             sub, context = "activites_visites", context + ["food question -> activities & dishes"]
         # "best period / climate" needs a place by definition; with no place but a period or preferences
@@ -267,7 +307,9 @@ class Pipeline:
             if fixed:
                 again["provider"], again["model_called"] = llm["provider"], llm["model_called"]
                 llm = again
-            llm["script_rewrite"] = "fixed" if fixed else "still mixed"
+            if not fixed:                   # last resort: transliterate a few words, drop leftover Arabic letters
+                llm["text"] = latinize(llm["text"])
+            llm["script_rewrite"] = "fixed" if fixed else "latinized"
         t["answer_ms"] = (time.perf_counter() - t0) * 1000
         if llm.get("error") or not llm.get("text"):
             return {**result, "answer": CANNED["error"][lang], "answered_by": "fixed message (LLM error)",

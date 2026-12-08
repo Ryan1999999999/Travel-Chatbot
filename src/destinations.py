@@ -17,7 +17,8 @@ from functools import lru_cache
 from pathlib import Path
 
 KB_PATH = Path("data/destinations.json")
-CREDIT = "Destination information from Wikivoyage (CC BY-SA 4.0)"
+CREDIT = ("Destination information: Wikivoyage (CC BY-SA 4.0), Wikidata, Eurostat, "
+          "(c) OpenStreetMap contributors (ODbL)")
 
 
 @lru_cache(maxsize=1)
@@ -44,6 +45,20 @@ def dishes_of(entry: dict) -> tuple[list[str], str | None]:
     return (c["dishes"], c["name"]) if c and c.get("dishes") else ([], None)
 
 
+def _enrich(entry: dict) -> dict:
+    """Enrichment of the entry (scripts/enrich_destinations.py), with the country-level data (Eurostat prices and
+    seasonality, Wikidata facts) inherited by a city from its country."""
+    own = entry.get("enrich") or {}
+    c = _country_entry(entry["country"]) if entry["kind"] == "city" else None
+    ce = (c or {}).get("enrich") or {}
+    return {**{k: ce[k] for k in ("prices", "season", "country_facts") if k in ce}, **own}
+
+
+def _price_note(pli: float) -> str:
+    return (f"prices about {round(100 - pli)} % below the EU average" if pli < 95 else
+            f"prices about {round(pli - 100)} % above the EU average" if pli > 105 else "prices close to the EU average")
+
+
 def place_info(name: str) -> dict | None:
     e = _kb().get(name)
     if not e:
@@ -55,19 +70,40 @@ def place_info(name: str) -> dict | None:
         info["dishes_of"] = from_                       # e.g. dishes of Tunisia for Djerba
     if e.get("climate", {}).get("sightseeing_months"):
         info["pleasant_months"] = e["climate"]["sightseeing_months"]
+    en = _enrich(e)
+    unesco = en.get("unesco_sites_nearby") or en.get("unesco_sites")
+    if unesco:
+        info["unesco_world_heritage"] = unesco[:6]
+    if not info["activities"] and en.get("osm", {}).get("attractions"):
+        info["activities"] = en["osm"]["attractions"][:8]          # OpenStreetMap when Wikivoyage has none
+    if en.get("country_facts"):
+        f = en["country_facts"]
+        info["country_facts"] = {k: v for k, v in (("capital", f.get("capital")), ("currency", f.get("currencies")),
+                                                   ("languages", f.get("official_languages"))) if v}
+    if en.get("prices"):
+        info["price_level"] = f"{_price_note(en['prices']['pli'])} (Eurostat {en['prices'].get('year', '')})"
+    if en.get("season"):
+        info["busy_months"], info["quiet_months"] = en["season"]["busy_months"], en["season"]["quiet_months"]
     return info
 
 
-def suggest(tags=(), trip_types=(), months=(), k_each: int = 3) -> dict | None:
+# countries of the knowledge base inside a region the user can name ("f europe")
+REGION_COUNTRIES = {"Europe": {"FR", "IT", "ES", "GB", "DE", "CH", "GR", "TR"}}
+
+
+def suggest(tags=(), trip_types=(), months=(), k_each: int = 3, region: str | None = None) -> dict | None:
     """Best destinations in Tunisia and abroad for the preferences. None if the base is missing or nothing
-    matches (the caller then falls back to the agency catalogue)."""
+    matches (the caller then falls back to the agency catalogue). region: keep only that region's countries."""
     kb = _kb()
     if not kb or not (tags or trip_types or months):
         return None
+    only = REGION_COUNTRIES.get(region) if region else None
     tags, trip_types, months = set(tags), set(trip_types), set(months)
     scored = []
     for e in kb.values():
         if e["kind"] not in ("city", "country"):
+            continue
+        if only is not None and e["country"] not in only:
             continue
         why, score = [], 0.0
         for t in sorted(tags & set(e.get("tags", []))):
@@ -84,6 +120,20 @@ def suggest(tags=(), trip_types=(), months=(), k_each: int = 3) -> dict | None:
             score += 2 * fit
             if fit:
                 why.append(f"{'beach' if beachy else 'pleasant'} weather in {round(100 * fit)} % of those months")
+        en = _enrich(e)
+        if "budget" in trip_types and en.get("prices"):           # objective price level (Eurostat)
+            pli = en["prices"]["pli"]
+            if pli < 95 or pli > 105:
+                score += 1 if pli < 95 else -1
+                why.append(_price_note(pli))
+        if months and en.get("season"):
+            busy, quiet = set(en["season"]["busy_months"]), set(en["season"]["quiet_months"])
+            if months <= busy:
+                why.append("high season (crowded)")
+            elif months <= quiet:
+                why.append("quiet season")
+                if "relax" in tags:
+                    score += 0.5
         if tags or trip_types:                          # preferences given: the place must match at least one
             if not (tags & set(e.get("tags", [])) or trip_types & set(e.get("trip_types", []))):
                 continue

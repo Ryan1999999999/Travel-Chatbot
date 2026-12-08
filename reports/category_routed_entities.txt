@@ -1,61 +1,61 @@
-===== routed | mask=entities | 1 seed(s) | 250,635 parameters | 17.85 ms/query incl. preprocessing (1.81 ms) =====
-ALL TEST (293):  subcategory macro-F1 0.667 | acc 0.679 || category macro-F1 0.771 | acc 0.771
-REAL USERS (126): subcategory acc 0.595 | category acc 0.722
+===== routed | mask=entities | 1 seed(s) | 233,665 parameters | 14.13 ms/query incl. preprocessing (1.57 ms) =====
+ALL TEST (284):  subcategory macro-F1 0.670 | acc 0.687 || category macro-F1 0.785 | acc 0.785
+REAL USERS (126): subcategory acc 0.627 | category acc 0.746
 routing chosen on val (val accuracy per predicted language):
-  fr      n= 37  tfidf 0.703  minilm 0.730  -> minilm
-  en      n= 36  tfidf 0.778  minilm 0.833  -> minilm
-  msa     n= 33  tfidf 0.818  minilm 0.667  -> tfidf
-  tn_ar   n= 31  tfidf 0.710  minilm 0.613  -> tfidf
-  tn_lat  n= 31  tfidf 0.645  minilm 0.645  -> tfidf
+  fr      n= 37  tfidf 0.703  minilm 0.784  -> minilm
+  en      n= 36  tfidf 0.778  minilm 0.889  -> minilm
+  msa     n= 32  tfidf 0.812  minilm 0.656  -> tfidf
+  tn_ar   n= 23  tfidf 0.652  minilm 0.652  -> tfidf
+  tn_lat  n= 31  tfidf 0.645  minilm 0.613  -> tfidf
 
 per seed:
  seed  test_sub_f1  test_sub_acc  test_cat_f1  test_cat_acc  form_sub_f1  form_sub_acc  form_cat_f1  form_cat_acc  train_s epochs
-   42        0.667         0.679        0.771         0.771        0.517         0.595        0.718         0.722   16.868       
+   42         0.67         0.687        0.785         0.785        0.543         0.627        0.743         0.746   13.499       
 
 --- details (seed 42) ---
 by data group:
                        n  sub acc %  cat acc %
 group                                         
-generated (llm)     75.0       73.3       78.7
-massive / madar     92.0       75.0       82.6
-real users (form)  126.0       59.5       72.2
+generated (llm)     75.0       70.7       78.7
+massive / madar     83.0       75.9       84.3
+real users (form)  126.0       62.7       74.6
 
 by language (subcategory accuracy):
             n  sub acc %
 lang                    
-fr       36.0       75.0
-en       36.0       80.6
-msa      32.0       75.0
-tn_ar    31.0       71.0
-tn_lat  158.0       61.4
+fr       35.0       80.0
+en       36.0       72.2
+msa      31.0       74.2
+tn_ar    24.0       70.8
+tn_lat  158.0       63.9
 
 most frequent confusions (true -> predicted):
          subcategory                   pred  count
    meilleure_periode suggestion_destination      4
    activites_visites            cout_estime      3
-     meteo_prevision     prix_disponibilite      3
+         cout_estime        paiement_budget      3
+   activites_visites suggestion_destination      3
+         cout_estime      meilleure_periode      3
 services_equipements     prix_disponibilite      3
-services_equipements                   vols      3
-        voiture_taxi   services_equipements      3
-     formalites_visa            cout_estime      2
-      climat_general        meteo_prevision      2
-         cout_estime        paiement_budget      2
-     formalites_visa       train_bus_louage      2
+   meilleure_periode        meteo_prevision      2
+      climat_general      meilleure_periode      2
+    train_bus_louage         climat_general      2
+        voiture_taxi       train_bus_louage      2
 
-errors on real users (first 15 of 51):
+errors on real users (first 15 of 47):
                                                                                 text            subcategory                   pred
-                                            الربيع a7sin ta9is bich timchi ll touzer        meteo_prevision      meilleure_periode
-                            A3lh a7na titkalfina haja bi 100dt o hiya somha 10 euro?            cout_estime            taux_change
                                     A3lh lazim timchi ll agency bich ta3mil ora9ik ?        formalites_visa       train_bus_louage
                                                              aatini aswem les hotels     prix_disponibilite        recherche_hotel
-                                                                      ghalya lbled ?        paiement_budget suggestion_destination
-                                                     win najem n7awess w ndour ghadi suggestion_destination        formalites_visa
+                                                                      ghalya lbled ?            cout_estime suggestion_destination
+                                                     win najem n7awess w ndour ghadi suggestion_destination        paiement_budget
                                                       Wa9teh lezmna nkoun fel matar?                   vols   services_equipements
                                                 Chnwa el vue mtaa lbit li chnekhoha?   services_equipements     prix_disponibilite
-                                                 Mezelou yabtaw barcha les papiers ?        formalites_visa            cout_estime
        Famma hotel included ? W est ce que demi wella pension complète? Qaddch lila?   services_equipements     prix_disponibilite
                                                      Ahsen waaqtt njjm nmchii fiih ?      meilleure_periode suggestion_destination
                                  Qaddch tettkallff re7la lkolll? Les frais basiques?            cout_estime        paiement_budget
-Kifh njjm nqableek naatiik l wraaq elli tesst7aqhoom lil hotel pour la réservation!? suggestion_destination   services_equipements
-                                                    9adech nhez flous m3aya l fransa            cout_estime        formalites_visa
+Kifh njjm nqableek naatiik l wraaq elli tesst7aqhoom lil hotel pour la réservation!?     prix_disponibilite   services_equipements
+                                                    9adech nhez flous m3aya l fransa            cout_estime       train_bus_louage
                                                  Zaama wakteh taks behi bch nemchiw?      meilleure_periode suggestion_destination
+                                             Bellehi win nemchi bech natba3 passpori        formalites_visa suggestion_destination
+                                                 Salem khouya tehiz ile centre vill?           voiture_taxi       train_bus_louage
+                                                            B9adech samhni 2 byout ?     prix_disponibilite            taux_change

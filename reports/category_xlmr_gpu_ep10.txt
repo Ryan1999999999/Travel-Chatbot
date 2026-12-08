@@ -1,0 +1,33 @@
+===== XLM-R | mask=none | 3 seeds | 278,055,183 parameters | 3.05 ms/query =====
+ALL TEST (288): subcategory macro-F1 0.482 ± 0.046 | acc 0.499 ± 0.047 || category macro-F1 0.710 ± 0.018 | acc 0.714 ± 0.014
+REAL USERS (126): subcategory acc 0.378 ± 0.039 | category acc 0.614 ± 0.020
+
+per seed:
+ seed  test_sub_f1  test_sub_acc  test_cat_f1  test_cat_acc  form_sub_acc  form_cat_acc  epochs  train_s  ms_query
+   42        0.512         0.528        0.716         0.719         0.405         0.635      10  109.001     3.055
+   43        0.429         0.444        0.690         0.698         0.333         0.611       8  108.917     3.055
+   44        0.504         0.524        0.725         0.726         0.397         0.595      10  108.825     3.040
+
+subcategory accuracy by language (mean over seeds):
+fr        0.629
+en        0.685
+msa       0.677
+tn_ar     0.457
+tn_lat    0.399
+
+===== XLM-R | mask=entities | 3 seeds | 278,055,183 parameters | 3.05 ms/query =====
+ALL TEST (288): subcategory macro-F1 0.494 ± 0.028 | acc 0.505 ± 0.032 || category macro-F1 0.715 ± 0.041 | acc 0.716 ± 0.039
+REAL USERS (126): subcategory acc 0.407 ± 0.038 | category acc 0.653 ± 0.030
+
+per seed:
+ seed  test_sub_f1  test_sub_acc  test_cat_f1  test_cat_acc  form_sub_acc  form_cat_acc  epochs  train_s  ms_query
+   42        0.500         0.514        0.702         0.705         0.437         0.667       9  108.856     3.058
+   43        0.464         0.469        0.681         0.684         0.365         0.619      10  108.888     3.042
+   44        0.518         0.531        0.761         0.760         0.421         0.675      10  108.884     3.050
+
+subcategory accuracy by language (mean over seeds):
+fr        0.648
+en        0.741
+msa       0.677
+tn_ar     0.370
+tn_lat    0.407

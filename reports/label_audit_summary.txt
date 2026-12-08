@@ -1,0 +1,7 @@
+Label audit | LLM groq:openai/gpt-oss-120b | 522/902 groups answered
+
+agreement LLM vs current label, per source (groups):
+  llm         233 groups | agree  91.8 % | LLM says OTHER  2.1 % | AGENT  0.0 %
+  madar       289 groups | agree  52.9 % | LLM says OTHER 28.0 % | AGENT  3.5 %
+
+to review: 155 groups -> reports\label_audit_review.csv

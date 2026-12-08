@@ -121,6 +121,27 @@ class TestNoFalsePositives(unittest.TestCase):
                   "Fema byout fergha w b9adeh lila", "Chnowa lawrak lezma lel visa Schengen?"]:
             self.assertEqual(ext(t), [], t)
 
+class TestNewFormats(unittest.TestCase):
+    """Formats seen in the demo tests (7 December 2026)."""
+    def test_numeric_range(self):
+        for t in ["14/12-16/12", "du 14/12 au 16/12", "men 14/12 l 16/12"]:
+            r = one(t)
+            self.assertEqual((r["start"], r["end"]), ("2026-12-14", "2026-12-16"), t)
+
+    def test_numeric_single_date_not_a_decimal(self):
+        self.assertEqual(one("le 20/12")["start"], "2026-12-20")
+        self.assertEqual(ext("3.5 TND"), [])
+
+    def test_range_over_two_month_words(self):
+        r = one("14 decembre 7ata l 19 decembre")
+        self.assertEqual((r["start"], r["end"]), ("2026-12-14", "2026-12-19"))
+        r = one("du 28 juin au 3 juillet")
+        self.assertEqual((r["start"], r["end"]), ("2027-06-28", "2027-07-03"))
+
+    def test_next_week_arabizi_spelling(self):
+        r = one("chnowa ta9ss f hamamet jm3a jeya")
+        self.assertEqual((r["start"], r["end"]), ("2026-12-07", "2026-12-13"))
+
 
 if __name__ == "__main__":
     unittest.main()

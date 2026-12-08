@@ -1,7 +1,10 @@
 {
  "sources": [
-  "Wikivoyage (CC BY-SA 4.0)",
-  "Open-Meteo.com (CC BY 4.0)"
+  "(c) OpenStreetMap contributors (ODbL), via Overpass",
+  "Eurostat (tec00120, tour_occ_nim)",
+  "Open-Meteo.com (CC BY 4.0)",
+  "Wikidata (CC0)",
+  "Wikivoyage (CC BY-SA 4.0)"
  ],
  "places": [
   {
@@ -164,7 +167,36 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 30,
+      "museums": 23,
+      "historic": 145,
+      "peaks": 8,
+      "nature_reserves": 0,
+      "bars": 69,
+      "malls_markets": 101
+     },
+     "attractions": [
+      "المعهد الوطني للتراث بتونس",
+      "Roman Theater",
+      "Medina of Tunis",
+      "Bab Jedid",
+      "Odeon",
+      "Antoninus Therms",
+      "Roman Villas",
+      "Mosaico de caballos"
+     ],
+     "tags": [
+      "beach",
+      "culture",
+      "shopping"
+     ]
+    }
+   }
   },
   {
    "name": "Sousse",
@@ -329,7 +361,30 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 48,
+      "museums": 10,
+      "historic": 35,
+      "peaks": 0,
+      "nature_reserves": 0,
+      "bars": 44,
+      "malls_markets": 28
+     },
+     "attractions": [
+      "Ribat of Monastir",
+      "Habib Bourguiba Memorial"
+     ],
+     "tags": [
+      "beach",
+      "culture",
+      "shopping"
+     ]
+    }
+   }
   },
   {
    "name": "Sfax",
@@ -481,7 +536,29 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 3,
+      "museums": 2,
+      "historic": 13,
+      "peaks": 0,
+      "nature_reserves": 0,
+      "bars": 4,
+      "malls_markets": 12
+     },
+     "attractions": [
+      "باب الديوان",
+      "مدينة صفاقس العتيقة"
+     ],
+     "tags": [
+      "beach",
+      "shopping"
+     ]
+    }
+   }
   },
   {
    "name": "Djerba",
@@ -651,7 +728,27 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 16,
+      "museums": 6,
+      "historic": 44,
+      "peaks": 0,
+      "nature_reserves": 0,
+      "bars": 15,
+      "malls_markets": 5
+     },
+     "attractions": [],
+     "tags": [
+      "beach",
+      "culture",
+      "shopping"
+     ]
+    }
+   }
   },
   {
    "name": "Tozeur",
@@ -819,7 +916,23 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 0,
+      "museums": 4,
+      "historic": 4,
+      "peaks": 1,
+      "nature_reserves": 0,
+      "bars": 1,
+      "malls_markets": 4
+     },
+     "attractions": [],
+     "tags": []
+    }
+   }
   },
   {
    "name": "Tabarka",
@@ -960,7 +1073,26 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 11,
+      "museums": 0,
+      "historic": 7,
+      "peaks": 1,
+      "nature_reserves": 2,
+      "bars": 2,
+      "malls_markets": 3
+     },
+     "attractions": [],
+     "tags": [
+      "beach",
+      "nature"
+     ]
+    }
+   }
   },
   {
    "name": "Aïn Draham",
@@ -1084,7 +1216,23 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 1,
+      "museums": 0,
+      "historic": 1,
+      "peaks": 1,
+      "nature_reserves": 1,
+      "bars": 0,
+      "malls_markets": 2
+     },
+     "attractions": [],
+     "tags": []
+    }
+   }
   },
   {
    "name": "Hammamet",
@@ -1244,7 +1392,28 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 24,
+      "museums": 2,
+      "historic": 21,
+      "peaks": 12,
+      "nature_reserves": 0,
+      "bars": 74,
+      "malls_markets": 39
+     },
+     "attractions": [],
+     "tags": [
+      "beach",
+      "mountains",
+      "shopping",
+      "culture"
+     ]
+    }
+   }
   },
   {
    "name": "Nabeul",
@@ -1373,7 +1542,27 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 24,
+      "museums": 2,
+      "historic": 20,
+      "peaks": 5,
+      "nature_reserves": 0,
+      "bars": 63,
+      "malls_markets": 37
+     },
+     "attractions": [],
+     "tags": [
+      "beach",
+      "shopping",
+      "culture"
+     ]
+    }
+   }
   },
   {
    "name": "Monastir",
@@ -1540,7 +1729,30 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 45,
+      "museums": 12,
+      "historic": 41,
+      "peaks": 0,
+      "nature_reserves": 0,
+      "bars": 21,
+      "malls_markets": 30
+     },
+     "attractions": [
+      "Ribat of Monastir",
+      "Habib Bourguiba Memorial"
+     ],
+     "tags": [
+      "beach",
+      "culture",
+      "shopping"
+     ]
+    }
+   }
   },
   {
    "name": "Mahdia",
@@ -1692,7 +1904,27 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 17,
+      "museums": 3,
+      "historic": 21,
+      "peaks": 0,
+      "nature_reserves": 0,
+      "bars": 9,
+      "malls_markets": 8
+     },
+     "attractions": [],
+     "tags": [
+      "beach",
+      "shopping",
+      "culture"
+     ]
+    }
+   }
   },
   {
    "name": "Kairouan",
@@ -1856,7 +2088,27 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 0,
+      "museums": 4,
+      "historic": 16,
+      "peaks": 0,
+      "nature_reserves": 0,
+      "bars": 1,
+      "malls_markets": 3
+     },
+     "attractions": [
+      "Barrouta Well"
+     ],
+     "tags": [
+      "culture"
+     ]
+    }
+   }
   },
   {
    "name": "Bizerte",
@@ -2008,7 +2260,29 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 22,
+      "museums": 3,
+      "historic": 18,
+      "peaks": 2,
+      "nature_reserves": 0,
+      "bars": 4,
+      "malls_markets": 12
+     },
+     "attractions": [
+      "The northernmost point of the African continent, since 2014."
+     ],
+     "tags": [
+      "beach",
+      "shopping",
+      "culture"
+     ]
+    }
+   }
   },
   {
    "name": "Gabès",
@@ -2152,7 +2426,26 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 10,
+      "museums": 2,
+      "historic": 3,
+      "peaks": 0,
+      "nature_reserves": 0,
+      "bars": 0,
+      "malls_markets": 8
+     },
+     "attractions": [],
+     "tags": [
+      "beach",
+      "shopping"
+     ]
+    }
+   }
   },
   {
    "name": "Gafsa",
@@ -2296,7 +2589,23 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 0,
+      "museums": 0,
+      "historic": 2,
+      "peaks": 0,
+      "nature_reserves": 0,
+      "bars": 0,
+      "malls_markets": 3
+     },
+     "attractions": [],
+     "tags": []
+    }
+   }
   },
   {
    "name": "Jendouba",
@@ -2419,7 +2728,27 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 0,
+      "museums": 3,
+      "historic": 81,
+      "peaks": 2,
+      "nature_reserves": 0,
+      "bars": 1,
+      "malls_markets": 2
+     },
+     "attractions": [
+      "Souk-el-Khemis Airfield"
+     ],
+     "tags": [
+      "culture"
+     ]
+    }
+   }
   },
   {
    "name": "Douz",
@@ -2572,7 +2901,27 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 0,
+      "museums": 1,
+      "historic": 2,
+      "peaks": 1,
+      "nature_reserves": 0,
+      "bars": 0,
+      "malls_markets": 5
+     },
+     "attractions": [
+      "المهرجان الدولي للصحراء بدوز"
+     ],
+     "tags": [
+      "shopping"
+     ]
+    }
+   }
   },
   {
    "name": "Kélibia",
@@ -2719,7 +3068,28 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 16,
+      "museums": 1,
+      "historic": 7,
+      "peaks": 0,
+      "nature_reserves": 0,
+      "bars": 2,
+      "malls_markets": 3
+     },
+     "attractions": [
+      "Punic Town of Kerkuane and its Necropolis",
+      "Forteresse de Kélibia"
+     ],
+     "tags": [
+      "beach"
+     ]
+    }
+   }
   },
   {
    "name": "Sidi Bou Saïd",
@@ -2871,7 +3241,36 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 37,
+      "museums": 22,
+      "historic": 133,
+      "peaks": 2,
+      "nature_reserves": 0,
+      "bars": 66,
+      "malls_markets": 85
+     },
+     "attractions": [
+      "المعهد الوطني للتراث بتونس",
+      "Roman Theater",
+      "Medina of Tunis",
+      "Bab Jedid",
+      "Odeon",
+      "Antoninus Therms",
+      "Roman Villas",
+      "Mosaico de caballos"
+     ],
+     "tags": [
+      "beach",
+      "culture",
+      "shopping"
+     ]
+    }
+   }
   },
   {
    "name": "Carthage",
@@ -3037,7 +3436,36 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 37,
+      "museums": 22,
+      "historic": 133,
+      "peaks": 2,
+      "nature_reserves": 0,
+      "bars": 68,
+      "malls_markets": 87
+     },
+     "attractions": [
+      "المعهد الوطني للتراث بتونس",
+      "Roman Theater",
+      "Medina of Tunis",
+      "Bab Jedid",
+      "Odeon",
+      "Antoninus Therms",
+      "Roman Villas",
+      "Mosaico de caballos"
+     ],
+     "tags": [
+      "beach",
+      "culture",
+      "shopping"
+     ]
+    }
+   }
   },
   {
    "name": "La Marsa",
@@ -3191,7 +3619,36 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 35,
+      "museums": 22,
+      "historic": 133,
+      "peaks": 2,
+      "nature_reserves": 0,
+      "bars": 68,
+      "malls_markets": 86
+     },
+     "attractions": [
+      "المعهد الوطني للتراث بتونس",
+      "Roman Theater",
+      "Medina of Tunis",
+      "Bab Jedid",
+      "Odeon",
+      "Antoninus Therms",
+      "Roman Villas",
+      "Mosaico de caballos"
+     ],
+     "tags": [
+      "beach",
+      "culture",
+      "shopping"
+     ]
+    }
+   }
   },
   {
    "name": "Matmata",
@@ -3342,7 +3799,26 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 0,
+      "museums": 5,
+      "historic": 121,
+      "peaks": 23,
+      "nature_reserves": 0,
+      "bars": 0,
+      "malls_markets": 1
+     },
+     "attractions": [],
+     "tags": [
+      "mountains",
+      "culture"
+     ]
+    }
+   }
   },
   {
    "name": "Tataouine",
@@ -3493,7 +3969,31 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 0,
+      "museums": 1,
+      "historic": 165,
+      "peaks": 22,
+      "nature_reserves": 0,
+      "bars": 0,
+      "malls_markets": 15
+     },
+     "attractions": [
+      "Chenini Clausura",
+      "مسجد الرقود السبعة",
+      "Ksar Ouled Soltane"
+     ],
+     "tags": [
+      "mountains",
+      "shopping",
+      "culture"
+     ]
+    }
+   }
   },
   {
    "name": "Zarzis",
@@ -3618,7 +4118,25 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 5,
+      "museums": 1,
+      "historic": 0,
+      "peaks": 0,
+      "nature_reserves": 0,
+      "bars": 2,
+      "malls_markets": 2
+     },
+     "attractions": [],
+     "tags": [
+      "beach"
+     ]
+    }
+   }
   },
   {
    "name": "Kébili",
@@ -3744,7 +4262,23 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 0,
+      "museums": 0,
+      "historic": 3,
+      "peaks": 0,
+      "nature_reserves": 0,
+      "bars": 0,
+      "malls_markets": 3
+     },
+     "attractions": [],
+     "tags": []
+    }
+   }
   },
   {
    "name": "Béja",
@@ -3866,7 +4400,23 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 0,
+      "museums": 0,
+      "historic": 2,
+      "peaks": 0,
+      "nature_reserves": 0,
+      "bars": 0,
+      "malls_markets": 1
+     },
+     "attractions": [],
+     "tags": []
+    }
+   }
   },
   {
    "name": "Le Kef",
@@ -4017,7 +4567,8 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {}
   },
   {
    "name": "Kasserine",
@@ -4140,7 +4691,25 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 0,
+      "museums": 0,
+      "historic": 6,
+      "peaks": 5,
+      "nature_reserves": 1,
+      "bars": 2,
+      "malls_markets": 5
+     },
+     "attractions": [],
+     "tags": [
+      "shopping"
+     ]
+    }
+   }
   },
   {
    "name": "Médenine",
@@ -4265,7 +4834,23 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "osm": {
+     "radius_km": 20,
+     "counts": {
+      "beaches": 0,
+      "museums": 1,
+      "historic": 11,
+      "peaks": 3,
+      "nature_reserves": 0,
+      "bars": 0,
+      "malls_markets": 0
+     },
+     "attractions": [],
+     "tags": []
+    }
+   }
   },
   {
    "name": "Zaghouan",
@@ -4392,7 +4977,8 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {}
   },
   {
    "name": "Ksar Ghilane",
@@ -4542,7 +5128,8 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {}
   },
   {
    "name": "El Jem",
@@ -4687,7 +5274,8 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {}
   },
   {
    "name": "Enfidha",
@@ -4835,7 +5423,8 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {}
   },
   {
    "name": "Ariana",
@@ -4955,7 +5544,8 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {}
   },
   {
    "name": "Paris",
@@ -5111,7 +5701,50 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "prices": {
+     "pli": 110.3,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      4.4,
+      4.8,
+      5.3,
+      7.4,
+      8.9,
+      9.8,
+      16.6,
+      19.4,
+      8.9,
+      5.8,
+      3.9,
+      4.7
+     ],
+     "busy_months": [
+      7,
+      8
+     ],
+     "quiet_months": [
+      1,
+      2,
+      3,
+      10,
+      11,
+      12
+     ],
+     "peak_month": 8,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Lyon",
@@ -5268,7 +5901,50 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "prices": {
+     "pli": 110.3,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      4.4,
+      4.8,
+      5.3,
+      7.4,
+      8.9,
+      9.8,
+      16.6,
+      19.4,
+      8.9,
+      5.8,
+      3.9,
+      4.7
+     ],
+     "busy_months": [
+      7,
+      8
+     ],
+     "quiet_months": [
+      1,
+      2,
+      3,
+      10,
+      11,
+      12
+     ],
+     "peak_month": 8,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Marseille",
@@ -5429,7 +6105,50 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "prices": {
+     "pli": 110.3,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      4.4,
+      4.8,
+      5.3,
+      7.4,
+      8.9,
+      9.8,
+      16.6,
+      19.4,
+      8.9,
+      5.8,
+      3.9,
+      4.7
+     ],
+     "busy_months": [
+      7,
+      8
+     ],
+     "quiet_months": [
+      1,
+      2,
+      3,
+      10,
+      11,
+      12
+     ],
+     "peak_month": 8,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Nice",
@@ -5591,7 +6310,50 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "prices": {
+     "pli": 110.3,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      4.4,
+      4.8,
+      5.3,
+      7.4,
+      8.9,
+      9.8,
+      16.6,
+      19.4,
+      8.9,
+      5.8,
+      3.9,
+      4.7
+     ],
+     "busy_months": [
+      7,
+      8
+     ],
+     "quiet_months": [
+      1,
+      2,
+      3,
+      10,
+      11,
+      12
+     ],
+     "peak_month": 8,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Istanbul",
@@ -5739,7 +6501,52 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "prices": {
+     "pli": 59.6,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      4.2,
+      3.7,
+      4.1,
+      6.8,
+      9.6,
+      10.9,
+      14.0,
+      14.4,
+      12.3,
+      10.5,
+      5.4,
+      4.1
+     ],
+     "busy_months": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "quiet_months": [
+      1,
+      2,
+      3,
+      11,
+      12
+     ],
+     "peak_month": 8,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Rome",
@@ -5884,7 +6691,53 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "prices": {
+     "pli": 97.1,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      4.1,
+      4.3,
+      5.0,
+      6.5,
+      8.4,
+      12.0,
+      16.6,
+      18.2,
+      11.1,
+      6.3,
+      3.5,
+      4.1
+     ],
+     "busy_months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "quiet_months": [
+      1,
+      2,
+      3,
+      4,
+      10,
+      11,
+      12
+     ],
+     "peak_month": 8,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Milan",
@@ -6020,7 +6873,53 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "prices": {
+     "pli": 97.1,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      4.1,
+      4.3,
+      5.0,
+      6.5,
+      8.4,
+      12.0,
+      16.6,
+      18.2,
+      11.1,
+      6.3,
+      3.5,
+      4.1
+     ],
+     "busy_months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "quiet_months": [
+      1,
+      2,
+      3,
+      4,
+      10,
+      11,
+      12
+     ],
+     "peak_month": 8,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Madrid",
@@ -6180,7 +7079,51 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "prices": {
+     "pli": 91.6,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      4.6,
+      4.9,
+      6.2,
+      7.6,
+      9.3,
+      10.5,
+      13.1,
+      14.6,
+      10.5,
+      8.6,
+      5.2,
+      4.9
+     ],
+     "busy_months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "quiet_months": [
+      1,
+      2,
+      3,
+      11,
+      12
+     ],
+     "peak_month": 8,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Barcelona",
@@ -6341,7 +7284,51 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "prices": {
+     "pli": 91.6,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      4.6,
+      4.9,
+      6.2,
+      7.6,
+      9.3,
+      10.5,
+      13.1,
+      14.6,
+      10.5,
+      8.6,
+      5.2,
+      4.9
+     ],
+     "busy_months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "quiet_months": [
+      1,
+      2,
+      3,
+      11,
+      12
+     ],
+     "peak_month": 8,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "London",
@@ -6494,7 +7481,14 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "prices": {
+     "pli": 123.3,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    }
+   }
   },
   {
    "name": "Berlin",
@@ -6649,7 +7643,50 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "prices": {
+     "pli": 108.3,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      4.8,
+      5.3,
+      6.6,
+      7.8,
+      9.9,
+      10.1,
+      11.9,
+      12.3,
+      9.9,
+      9.1,
+      6.1,
+      6.1
+     ],
+     "busy_months": [
+      6,
+      7,
+      8
+     ],
+     "quiet_months": [
+      1,
+      2,
+      3,
+      11,
+      12
+     ],
+     "peak_month": 8,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Geneva",
@@ -6806,7 +7843,46 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "prices": {
+     "pli": 171.3,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      7.5,
+      8.8,
+      7.4,
+      6.3,
+      7.5,
+      9.3,
+      13.0,
+      12.8,
+      9.1,
+      7.3,
+      4.2,
+      6.8
+     ],
+     "busy_months": [
+      7,
+      8
+     ],
+     "quiet_months": [
+      4,
+      11
+     ],
+     "peak_month": 7,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Athens",
@@ -6966,7 +8042,52 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "prices": {
+     "pli": 87.4,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      1.0,
+      1.1,
+      1.7,
+      4.4,
+      9.9,
+      15.2,
+      20.0,
+      21.8,
+      15.0,
+      7.0,
+      1.5,
+      1.4
+     ],
+     "busy_months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "quiet_months": [
+      1,
+      2,
+      3,
+      4,
+      11,
+      12
+     ],
+     "peak_month": 8,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Dubai",
@@ -7119,7 +8240,8 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {}
   },
   {
    "name": "Doha",
@@ -7286,7 +8408,8 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {}
   },
   {
    "name": "Montreal",
@@ -7440,7 +8563,8 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {}
   },
   {
    "name": "Marrakesh",
@@ -7604,7 +8728,8 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {}
   },
   {
    "name": "Casablanca",
@@ -7767,7 +8892,8 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {}
   },
   {
    "name": "Cairo",
@@ -7932,7 +9058,8 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {}
   },
   {
    "name": "Tripoli",
@@ -8097,7 +9224,8 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {}
   },
   {
    "name": "Algiers",
@@ -8263,7 +9391,8 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {}
   },
   {
    "name": "Mecca",
@@ -8425,7 +9554,8 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {}
   },
   {
    "name": "Tokyo",
@@ -8563,7 +9693,14 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "prices": {
+     "pli": 92.1,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    }
+   }
   },
   {
    "name": "France",
@@ -8734,7 +9871,60 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Paris",
+     "currencies": [
+      "XPF",
+      "EUR"
+     ],
+     "official_languages": [
+      "French"
+     ]
+    },
+    "prices": {
+     "pli": 110.3,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      4.4,
+      4.8,
+      5.3,
+      7.4,
+      8.9,
+      9.8,
+      16.6,
+      19.4,
+      8.9,
+      5.8,
+      3.9,
+      4.7
+     ],
+     "busy_months": [
+      7,
+      8
+     ],
+     "quiet_months": [
+      1,
+      2,
+      3,
+      10,
+      11,
+      12
+     ],
+     "peak_month": 8,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Turkey",
@@ -8904,7 +10094,61 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Ankara",
+     "currencies": [
+      "TRY"
+     ],
+     "official_languages": [
+      "Turkish"
+     ]
+    },
+    "prices": {
+     "pli": 59.6,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      4.2,
+      3.7,
+      4.1,
+      6.8,
+      9.6,
+      10.9,
+      14.0,
+      14.4,
+      12.3,
+      10.5,
+      5.4,
+      4.1
+     ],
+     "busy_months": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "quiet_months": [
+      1,
+      2,
+      3,
+      11,
+      12
+     ],
+     "peak_month": 8,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Morocco",
@@ -9077,7 +10321,19 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Rabat",
+     "currencies": [
+      "MAD"
+     ],
+     "official_languages": [
+      "Arabic",
+      "Standard Moroccan Tamazight"
+     ]
+    }
+   }
   },
   {
    "name": "Italy",
@@ -9248,7 +10504,62 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Rome",
+     "currencies": [
+      "EUR"
+     ],
+     "official_languages": [
+      "Italian"
+     ]
+    },
+    "prices": {
+     "pli": 97.1,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      4.1,
+      4.3,
+      5.0,
+      6.5,
+      8.4,
+      12.0,
+      16.6,
+      18.2,
+      11.1,
+      6.3,
+      3.5,
+      4.1
+     ],
+     "busy_months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "quiet_months": [
+      1,
+      2,
+      3,
+      4,
+      10,
+      11,
+      12
+     ],
+     "peak_month": 8,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Spain",
@@ -9414,7 +10725,60 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Madrid",
+     "currencies": [
+      "EUR"
+     ],
+     "official_languages": [
+      "Spanish"
+     ]
+    },
+    "prices": {
+     "pli": 91.6,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      4.6,
+      4.9,
+      6.2,
+      7.6,
+      9.3,
+      10.5,
+      13.1,
+      14.6,
+      10.5,
+      8.6,
+      5.2,
+      4.9
+     ],
+     "busy_months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "quiet_months": [
+      1,
+      2,
+      3,
+      11,
+      12
+     ],
+     "peak_month": 8,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Germany",
@@ -9581,7 +10945,59 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Berlin",
+     "currencies": [
+      "EUR"
+     ],
+     "official_languages": [
+      "German"
+     ]
+    },
+    "prices": {
+     "pli": 108.3,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      4.8,
+      5.3,
+      6.6,
+      7.8,
+      9.9,
+      10.1,
+      11.9,
+      12.3,
+      9.9,
+      9.1,
+      6.1,
+      6.1
+     ],
+     "busy_months": [
+      6,
+      7,
+      8
+     ],
+     "quiet_months": [
+      1,
+      2,
+      3,
+      11,
+      12
+     ],
+     "peak_month": 8,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Canada",
@@ -9735,7 +11151,19 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Ottawa",
+     "currencies": [
+      "CAD"
+     ],
+     "official_languages": [
+      "French",
+      "English"
+     ]
+    }
+   }
   },
   {
    "name": "Greece",
@@ -9908,7 +11336,61 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Athens",
+     "currencies": [
+      "EUR"
+     ],
+     "official_languages": [
+      "Greek"
+     ]
+    },
+    "prices": {
+     "pli": 87.4,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      1.0,
+      1.1,
+      1.7,
+      4.4,
+      9.9,
+      15.2,
+      20.0,
+      21.8,
+      15.0,
+      7.0,
+      1.5,
+      1.4
+     ],
+     "busy_months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "quiet_months": [
+      1,
+      2,
+      3,
+      4,
+      11,
+      12
+     ],
+     "peak_month": 8,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Switzerland",
@@ -10084,7 +11566,58 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Bern",
+     "currencies": [
+      "CHF"
+     ],
+     "official_languages": [
+      "French",
+      "German",
+      "Italian",
+      "Romansh"
+     ]
+    },
+    "prices": {
+     "pli": 171.3,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    },
+    "season": {
+     "monthly_share_pct": [
+      7.5,
+      8.8,
+      7.4,
+      6.3,
+      7.5,
+      9.3,
+      13.0,
+      12.8,
+      9.1,
+      7.3,
+      4.2,
+      6.8
+     ],
+     "busy_months": [
+      7,
+      8
+     ],
+     "quiet_months": [
+      4,
+      11
+     ],
+     "peak_month": 7,
+     "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "source": "Eurostat tour_occ_nim (nights spent, country level)"
+    }
+   }
   },
   {
    "name": "Egypt",
@@ -10253,7 +11786,18 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Cairo",
+     "currencies": [
+      "EGP"
+     ],
+     "official_languages": [
+      "Arabic"
+     ]
+    }
+   }
   },
   {
    "name": "Libya",
@@ -10404,7 +11948,18 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Tripoli",
+     "currencies": [
+      "LYD"
+     ],
+     "official_languages": [
+      "Arabic"
+     ]
+    }
+   }
   },
   {
    "name": "Algeria",
@@ -10567,7 +12122,19 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Algiers",
+     "currencies": [
+      "DZD"
+     ],
+     "official_languages": [
+      "Arabic",
+      "Standard Algerian Berber"
+     ]
+    }
+   }
   },
   {
    "name": "United Arab Emirates",
@@ -10735,7 +12302,18 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Abu Dhabi",
+     "currencies": [
+      "AED"
+     ],
+     "official_languages": [
+      "Arabic"
+     ]
+    }
+   }
   },
   {
    "name": "Mexico",
@@ -10893,7 +12471,20 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Mexico City",
+     "currencies": [
+      "MXN"
+     ],
+     "official_languages": [
+      "Spanish",
+      "Nahuatl",
+      "Yucatec Maya"
+     ]
+    }
+   }
   },
   {
    "name": "Japan",
@@ -11062,7 +12653,23 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Tokyo",
+     "currencies": [
+      "JPY"
+     ],
+     "official_languages": [
+      "Japanese"
+     ]
+    },
+    "prices": {
+     "pli": 92.1,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    }
+   }
   },
   {
    "name": "United Kingdom",
@@ -11216,7 +12823,23 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "London",
+     "currencies": [
+      "GBP"
+     ],
+     "official_languages": [
+      "English"
+     ]
+    },
+    "prices": {
+     "pli": 123.3,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    }
+   }
   },
   {
    "name": "United States",
@@ -11383,7 +13006,27 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Washington, D.C.",
+     "currencies": [
+      "USD"
+     ],
+     "official_languages": [
+      "Spanish",
+      "Carolinian",
+      "Chamorro",
+      "Hawaiian",
+      "Samoan"
+     ]
+    },
+    "prices": {
+     "pli": 133.3,
+     "year": "2025",
+     "source": "Eurostat tec00120 (EU27 = 100)"
+    }
+   }
   },
   {
    "name": "Saudi Arabia",
@@ -11561,7 +13204,18 @@
    ],
    "tags_reviewed": true,
    "trip_types_reviewed": true,
-   "dishes_reviewed": true
+   "dishes_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Riyadh",
+     "currencies": [
+      "SAR"
+     ],
+     "official_languages": [
+      "Arabic"
+     ]
+    }
+   }
   },
   {
    "name": "Qatar",
@@ -11725,7 +13379,18 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Doha",
+     "currencies": [
+      "QAR"
+     ],
+     "official_languages": [
+      "Arabic"
+     ]
+    }
+   }
   },
   {
    "name": "Tunisia",
@@ -11904,7 +13569,18 @@
    "tags_reviewed": true,
    "trip_types_reviewed": true,
    "dishes_reviewed": true,
-   "activities_reviewed": true
+   "activities_reviewed": true,
+   "enrich": {
+    "country_facts": {
+     "capital": "Tunis",
+     "currencies": [
+      "TND"
+     ],
+     "official_languages": [
+      "Arabic"
+     ]
+    }
+   }
   }
  ]
 }

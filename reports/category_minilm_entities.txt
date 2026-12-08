@@ -1,55 +1,55 @@
-===== minilm | mask=entities | 1 seed(s) | 5,775 parameters | 24.40 ms/query incl. preprocessing (1.54 ms) =====
-ALL TEST (293):  subcategory macro-F1 0.522 | acc 0.536 || category macro-F1 0.647 | acc 0.645
-REAL USERS (126): subcategory acc 0.413 | category acc 0.556
+===== minilm | mask=entities | 1 seed(s) | 5,775 parameters | 17.29 ms/query incl. preprocessing (1.74 ms) =====
+ALL TEST (284):  subcategory macro-F1 0.529 | acc 0.542 || category macro-F1 0.672 | acc 0.673
+REAL USERS (126): subcategory acc 0.397 | category acc 0.587
 
 per seed:
  seed  test_sub_f1  test_sub_acc  test_cat_f1  test_cat_acc  form_sub_f1  form_sub_acc  form_cat_f1  form_cat_acc  train_s epochs
-   42        0.522         0.536        0.647         0.645        0.334         0.413        0.554         0.556   12.933       
+   42        0.529         0.542        0.672         0.673        0.308         0.397         0.58         0.587   11.477       
 
 --- details (seed 42) ---
 by data group:
                        n  sub acc %  cat acc %
 group                                         
-generated (llm)     75.0       64.0       69.3
-massive / madar     92.0       62.0       72.8
-real users (form)  126.0       41.3       55.6
+generated (llm)     75.0       65.3       72.0
+massive / madar     83.0       66.3       75.9
+real users (form)  126.0       39.7       58.7
 
 by language (subcategory accuracy):
             n  sub acc %
 lang                    
-fr       36.0       75.0
-en       36.0       80.6
-msa      32.0       62.5
-tn_ar    31.0       41.9
+fr       35.0       80.0
+en       36.0       72.2
+msa      31.0       64.5
+tn_ar    24.0       50.0
 tn_lat  158.0       43.0
 
 most frequent confusions (true -> predicted):
          subcategory                   pred  count
         voiture_taxi        paiement_budget      5
+   meilleure_periode           voiture_taxi      5
+         cout_estime     prix_disponibilite      4
   prix_disponibilite suggestion_destination      4
-         cout_estime           voiture_taxi      3
-         cout_estime        paiement_budget      3
+         cout_estime           voiture_taxi      4
    activites_visites suggestion_destination      3
-   meilleure_periode suggestion_destination      3
+         cout_estime        paiement_budget      3
+  prix_disponibilite        recherche_hotel      3
+   meilleure_periode        meteo_prevision      3
 services_equipements      activites_visites      3
-   meilleure_periode           voiture_taxi      3
-     meteo_prevision     prix_disponibilite      3
-     formalites_visa            taux_change      3
 
-errors on real users (first 15 of 74):
+errors on real users (first 15 of 76):
                                                                                 text            subcategory                   pred
-                            A3lh a7na titkalfina haja bi 100dt o hiya somha 10 euro?            cout_estime suggestion_destination
-                                    A3lh lazim timchi ll agency bich ta3mil ora9ik ?        formalites_visa            taux_change
+                                            الربيع a7sin ta9is bich timchi ll touzer      meilleure_periode        meteo_prevision
+                                    A3lh lazim timchi ll agency bich ta3mil ora9ik ?        formalites_visa suggestion_destination
                                                              aatini aswem les hotels     prix_disponibilite        recherche_hotel
                             wakteh tansa7ni nsefer lcanada w yabda ghadi  ta9ss behi      meilleure_periode suggestion_destination
-                                                                      ghalya lbled ?        paiement_budget      activites_visites
+                                                                      ghalya lbled ?            cout_estime suggestion_destination
+                                                     win najem n7awess w ndour ghadi suggestion_destination      activites_visites
                                                       Wa9teh lezmna nkoun fel matar?                   vols suggestion_destination
                                                 Chnwa el vue mtaa lbit li chnekhoha?   services_equipements      activites_visites
                                              Anehi ahsen saison lezmni nsefer feha ?      meilleure_periode         climat_general
-                                                 Mezelou yabtaw barcha les papiers ?        formalites_visa            cout_estime
+                                                            Famma bus teb3a l re7la?       train_bus_louage                   vols
        Famma hotel included ? W est ce que demi wella pension complète? Qaddch lila?   services_equipements     prix_disponibilite
                                                      Ahsen waaqtt njjm nmchii fiih ?      meilleure_periode           voiture_taxi
-Kifh njjm nqableek naatiik l wraaq elli tesst7aqhoom lil hotel pour la réservation!? suggestion_destination        recherche_hotel
-                                                              Kifech nemchi l djerba       train_bus_louage suggestion_destination
-                                                    9adech nhez flous m3aya l fransa            cout_estime           voiture_taxi
-                                                                  Mnin nekri karhba?           voiture_taxi        paiement_budget
+                                 Qaddch tettkallff re7la lkolll? Les frais basiques?            cout_estime     prix_disponibilite
+Kifh njjm nqableek naatiik l wraaq elli tesst7aqhoom lil hotel pour la réservation!?     prix_disponibilite        recherche_hotel
+                                                              Kifech nemchi l djerba       train_bus_louage           voiture_taxi

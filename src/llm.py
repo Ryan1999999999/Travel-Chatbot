@@ -59,7 +59,19 @@ SYSTEM_PROMPT_V2 = SYSTEM_PROMPT + """
 °C stays °C, never below zero unless DATA says so.
 8. Write the whole answer in ONE alphabet: Latin letters for arabizi, Arabic letters for Arabic. Never switch mid-answer."""
 
-PROMPTS = {"v1": (SYSTEM_PROMPT, LANG_INSTRUCTIONS), "v2": (SYSTEM_PROMPT_V2, LANG_INSTRUCTIONS_V2)}
+# v3: clearer answers (direct first sentence, one line per item, one follow-up question). Rule 6 replaced.
+RULE6_V2 = "6. Be brief: 1 to 3 sentences, friendly, no lists, no markdown."
+RULE6_V3 = """6. Make the answer clear and easy to read:
+- Start with ONE short sentence that answers the question directly.
+- If DATA has several items (hotels, flights, destinations, days, activities, dishes), put each one on its own \
+line starting with "• ", at most 4 lines, each with its key facts (name, price, time, temperature).
+- If something is missing or useful, end with ONE short question (dates, budget, city...).
+- Plain text only: no markdown, no **, no #, no tables. About 80 words at most."""
+assert RULE6_V2 in SYSTEM_PROMPT_V2
+SYSTEM_PROMPT_V3 = SYSTEM_PROMPT_V2.replace(RULE6_V2, RULE6_V3)
+
+PROMPTS = {"v1": (SYSTEM_PROMPT, LANG_INSTRUCTIONS), "v2": (SYSTEM_PROMPT_V2, LANG_INSTRUCTIONS_V2),
+           "v3": (SYSTEM_PROMPT_V3, LANG_INSTRUCTIONS_V2)}
 
 ENDPOINTS = {
     "groq": "https://api.groq.com/openai/v1/chat/completions",
@@ -152,8 +164,8 @@ def mixed_script(text: str, lang: str) -> bool:
     return lang in LATIN_SCRIPT_LANGS and bool(ARABIC_LETTER.search(text))
 
 
-def answer(query: str, lang: str, data: dict, provider: str, model: str, max_tokens: int = 300,
-           env: dict | None = None, prompt: str = "v2", extra_instruction: str = "") -> dict:
+def answer(query: str, lang: str, data: dict, provider: str, model: str, max_tokens: int = 500,
+           env: dict | None = None, prompt: str = "v3", extra_instruction: str = "") -> dict:
     """Generate the answer. Never raises: errors are returned in the result. prompt: "v1" or "v2".
     extra_instruction: appended to the system prompt (used for the one-time rewrite of a mixed-script answer)."""
     env = env if env is not None else load_env()

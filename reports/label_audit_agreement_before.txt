@@ -1,0 +1,6 @@
+LLM (groq:openai/gpt-oss-120b) vs FINAL labels, one sentence per group (10 AGENT answers left out)
+not independent: the reviewed disagreements were decided with the LLM suggestion in view
+
+  ALL       512 groups | subcategory: agree  71.7 %, kappa 0.699 | category: kappa 0.724
+  llm       233 groups | subcategory: agree  91.8 %, kappa 0.913 | category: kappa 0.925
+  madar     279 groups | subcategory: agree  54.8 %, kappa 0.520 | category: kappa 0.560

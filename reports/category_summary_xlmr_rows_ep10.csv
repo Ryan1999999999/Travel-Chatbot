@@ -1,0 +1,3 @@
+model,mask,seeds,params,ms_per_query,test_sub_f1,test_sub_f1_std,test_cat_f1,form_sub_acc,form_sub_acc_std,form_cat_acc
+xlmr,none,3,278055183,3.05,0.482,0.046,0.71,0.378,0.039,0.614
+xlmr,entities,3,278055183,3.05,0.494,0.028,0.715,0.407,0.038,0.653

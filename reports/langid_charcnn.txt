@@ -1,66 +1,67 @@
-char-CNN from scratch | 33,285 parameters | 0.14 MB on disk | trained in 3.5 s on 871 queries (cpu) | best val macro-F1 0.989
+char-CNN from scratch | 33,317 parameters | 0.14 MB on disk | trained in 4.1 s on 777 queries (cpu) | best val macro-F1 0.994
 
-===== VAL (179 queries) =====
-accuracy: 0.989   |   macro-F1: 0.989   |   0.353 ms per query (one at a time, CPU)
+===== VAL (159 queries) =====
+accuracy: 0.994   |   macro-F1: 0.994   |   0.322 ms per query (one at a time, CPU)
               precision    recall  f1-score   support
 
-          fr      1.000     1.000     1.000        36
-          en      1.000     1.000     1.000        36
-         msa      1.000     0.946     0.972        37
-       tn_ar      0.949     1.000     0.974        37
-      tn_lat      1.000     1.000     1.000        33
+          fr      0.973     1.000     0.986        36
+          en      1.000     0.972     0.986        36
+         msa      1.000     1.000     1.000        30
+       tn_ar      1.000     1.000     1.000        25
+      tn_lat      1.000     1.000     1.000        32
 
-    accuracy                          0.989       179
-   macro avg      0.990     0.989     0.989       179
-weighted avg      0.989     0.989     0.989       179
+    accuracy                          0.994       159
+   macro avg      0.995     0.994     0.994       159
+weighted avg      0.994     0.994     0.994       159
 
 confusion matrix:
              pred_fr  pred_en  pred_msa  pred_tn_ar  pred_tn_lat
 true_fr           36        0         0           0            0
+true_en            1       35         0           0            0
+true_msa           0        0        30           0            0
+true_tn_ar         0        0         0          25            0
+true_tn_lat        0        0         0           0           32
+
+errors (1):
+                               text lang pred  source
+please access g. p. s. to direct me   en   fr massive
+
+===== TEST (284 queries) =====
+accuracy: 0.947   |   macro-F1: 0.941   |   0.286 ms per query (one at a time, CPU)
+              precision    recall  f1-score   support
+
+          fr      0.810     0.971     0.883        35
+          en      0.878     1.000     0.935        36
+         msa      1.000     0.935     0.967        31
+       tn_ar      0.923     1.000     0.960        24
+      tn_lat      1.000     0.924     0.961       158
+
+    accuracy                          0.947       284
+   macro avg      0.922     0.966     0.941       284
+weighted avg      0.955     0.947     0.948       284
+
+confusion matrix:
+             pred_fr  pred_en  pred_msa  pred_tn_ar  pred_tn_lat
+true_fr           34        1         0           0            0
 true_en            0       36         0           0            0
-true_msa           0        0        35           2            0
-true_tn_ar         0        0         0          37            0
-true_tn_lat        0        0         0           0           33
+true_msa           0        0        29           2            0
+true_tn_ar         0        0         0          24            0
+true_tn_lat        8        4         0           0          146
 
-errors (2):
-                          text lang  pred source
-ما متوسط درجة الحرارة في سوسة؟  msa tn_ar    llm
- هل الرياح قوية في بنزرت عادة؟  msa tn_ar    llm
-
-===== TEST (301 queries) =====
-accuracy: 0.957   |   macro-F1: 0.952   |   0.327 ms per query (one at a time, CPU)
-              precision    recall  f1-score   support
-
-          fr      0.878     1.000     0.935        36
-          en      0.829     0.944     0.883        36
-         msa      1.000     0.972     0.986        36
-       tn_ar      0.973     1.000     0.986        36
-      tn_lat      1.000     0.936     0.967       157
-
-    accuracy                          0.957       301
-   macro avg      0.936     0.971     0.952       301
-weighted avg      0.962     0.957     0.958       301
-
-confusion matrix:
-             pred_fr  pred_en  pred_msa  pred_tn_ar  pred_tn_lat
-true_fr           36        0         0           0            0
-true_en            2       34         0           0            0
-true_msa           0        0        35           1            0
-true_tn_ar         0        0         0          36            0
-true_tn_lat        3        7         0           0          147
-
-errors (13):
-                                          text   lang  pred source
-We're 4 people, we need an apartment in Nabeul     en    fr    llm
-                      Do you accept Apple Pay?     en    fr    llm
-               ما هو المناخ في الجنوب التونسي؟    msa tn_ar    llm
-      الربيع a7sin ta9is bich timchi ll touzer tn_lat    en   form
-             Wakteh itihou les prix d'hôtels ? tn_lat    fr   form
-                       C bon tbaat passeport ? tn_lat    en   form
-                             Wakteh yji train? tn_lat    en   form
-                              Prix 1TND en USD tn_lat    fr   form
-              Yekhi wakteh yetsaker checking ? tn_lat    en   form
-                                 Win nmchiw ?? tn_lat    en   form
-                            Waqth tahdher visa tn_lat    en   form
-                             Mnin nekhedh taxi tn_lat    en   form
-    Chneya fama des activités dans cette ville tn_lat    fr   form
+errors (15):
+                                      text   lang  pred  source
+                        qu'y a t il autour     fr    en massive
+                                 ايش حولنا    msa tn_ar massive
+         olly دور على محل يبيع شاهي عالجمر    msa tn_ar massive
+                      Win naamel échange ? tn_lat    fr    form
+         Wakteh itihou les prix d'hôtels ? tn_lat    fr    form
+                 Chnahwel taux de change ? tn_lat    fr    form
+                   C bon tbaat passeport ? tn_lat    fr    form
+                          Prix 1TND en USD tn_lat    en    form
+                      Lcar mazelet tabta ? tn_lat    fr    form
+           9ade soum El dinar 9odem euro ? tn_lat    fr    form
+                        Waqth tahdher visa tn_lat    en    form
+                          Fin badalt flous tn_lat    en    form
+     Tansahni nmchi l France fi décembre ? tn_lat    fr    form
+                         Mnin nekhedh taxi tn_lat    en    form
+Chneya fama des activités dans cette ville tn_lat    fr    form

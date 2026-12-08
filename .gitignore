@@ -23,3 +23,18 @@ reports/llm_travel_judge_*.txt
 data/interim/*.before_fixes.csv
 reports/llm_category_cascade*.txt
 reports/llm_travel_judge*.txt
+reports/label_audit_review.csv
+data/interim/*.before_audit.csv
+data/iaa/
+reports/iaa_disagreements.csv
+reports/rerun_log.txt
+data/processed/kaggle/
+data/processed/kaggle.zip
+
+# local files, not shared
+backup_0712/
+src/llm_backup.py
+reports/before_audit/
+reports/historique.csv
+reports/feedback_negative.csv
+reports/feedback_report.txt

@@ -1,170 +1,182 @@
-travel: train 828 / val 168 / test 293 | non-travel (by group, thirds): train 365 (logreg only) / val 364 / test 379
-sources: {'massive_ood': np.int64(552), 'tunizi_ood': np.int64(300), 'madar_ood': np.int64(240)} | operating point: keep >= 90 % of travel on val, then reject as much non-travel as possible
+travel: train 777 / val 159 / test 284 | non-travel (by group, thirds): train 404 (logreg only) / val 385 / test 388
+sources: {'massive_ood': np.int64(553), 'tunizi_ood': np.int64(300), 'madar_ood': np.int64(240), 'madar_tunis_ood': np.int64(32), 'madar_msa_ood': np.int64(29), 'madar_sfax_ood': np.int64(4), 'llm_ood': np.int64(3)} | operating point: keep >= 90 % of travel on val, then reject as much non-travel as possible
 
 ===== tfidf + ocsvm (travel only) =====
 chosen on val: nu=0.01, gamma=4.0, threshold -0.0092
-TEST: travel kept 91.1 % | non-travel rejected 4.2 % | macro-F1 0.327 | 4.5 ms/query
+TEST: travel kept 89.4 % | non-travel rejected 3.4 % | macro-F1 0.308 | 3.5 ms/query
 per language:
   lang  travel n  kept %  non-travel n  rejected %
-    fr        36    91.7            59         3.4
-    en        36    88.9            60        11.7
-   msa        32   100.0           102         3.9
- tn_ar        31   100.0            43         0.0
-tn_lat       158    88.0           115         2.6
+    fr        35    88.6            54         1.9
+    en        36    86.1            55         9.1
+   msa        31   100.0           107         1.9
+ tn_ar        24   100.0            50         4.0
+tn_lat       158    86.7           122         2.5
 travel kept per source:
-real users (form)                89.7 % of 126
-synthetic (llm/massive/madar)    92.2 % of 167
+real users (form)                88.9 % of 126
+synthetic (llm/massive/madar)    89.9 % of 158
 non-travel rejected per source:
 source
-form_ood        0.0 % of 16
-madar_ood       0.0 % of 86
-massive_ood    7.3 % of 177
-tunizi_ood     3.0 % of 100
-non-travel wrongly accepted (363), first 10:
-                                                            text lang      source
-      supprimer l'alarme de sept heures trente du matin le lundi   fr massive_ood
-                       remove alarm of seven thirty am on monday   en massive_ood
-                           احذف منبه سبعة ونص الصباح يوم الإثنين  msa massive_ood
-activer une alarme pendant trois heures trente p. m. aujourd'hui   fr massive_ood
-                   turn on an alarm for three thirty p. m. today   en massive_ood
-                                  شغل منبه ثلاثة ونص العصر اليوم  msa massive_ood
-                                            programme une alarme   fr massive_ood
-                                                       fix alarm   en massive_ood
-                                                      صلح المنبه  msa massive_ood
-                                                        sourdine   fr massive_ood
-travel wrongly rejected (26), first 10:
+form_ood            0.0 % of 16
+llm_ood              0.0 % of 3
+madar_msa_ood       0.0 % of 13
+madar_ood           2.4 % of 82
+madar_tunis_ood     11.1 % of 9
+massive_ood        4.4 % of 159
+tunizi_ood         2.8 % of 106
+non-travel wrongly accepted (375), first 10:
+                                             text lang      source
+                                 baisse le volume   fr massive_ood
+                             turn down the volume   en massive_ood
+                                        خفض الصوت  msa massive_ood
+                                baisser le volume   fr massive_ood
+                                 turn down volume   en massive_ood
+                                        وطي الصوت  msa massive_ood
+                                         sourdine   fr massive_ood
+                                       اكتم الصوت  msa massive_ood
+mets en silencieux toutes les réponses maintenant   fr massive_ood
+                           mute all responses now   en massive_ood
+travel wrongly rejected (30), first 10:
                                      text   lang  source
                  réserve un taxi pour moi     fr massive
+       trouve une transportation à genève     fr massive
 s'il vous plaît réservez-moi un taxi uber     fr massive
     Quel budget pour 10 jours en France ?     fr     llm
                       is it raining today     en massive
+                            it seems cold     en massive
       Is summer a good time for Istanbul?     en     llm
                       Is Dubai expensive?     en     llm
        What budget for 10 days in France?     en     llm
            3ayetli taxi lel aeroport tawa tn_lat     llm
-            kifech el jaw ghodwa f Tunis? tn_lat     llm
-              ghodwa famma rih f Bizerte? tn_lat     llm
 
 ===== tfidf + knn (travel only) =====
-chosen on val: k=3, threshold 0.5561
-TEST: travel kept 82.3 % | non-travel rejected 32.2 % | macro-F1 0.525 | 3.9 ms/query
+chosen on val: k=5, threshold 0.5346
+TEST: travel kept 80.3 % | non-travel rejected 38.9 % | macro-F1 0.558 | 3.2 ms/query
 per language:
   lang  travel n  kept %  non-travel n  rejected %
-    fr        36    86.1            59        28.8
-    en        36    91.7            60        16.7
-   msa        32    96.9           102         9.8
- tn_ar        31    96.8            43         7.0
-tn_lat       158    73.4           115        71.3
+    fr        35    77.1            54        46.3
+    en        36    86.1            55        36.4
+   msa        31    96.8           107         8.4
+ tn_ar        24   100.0            50         6.0
+tn_lat       158    73.4           122        77.0
 travel kept per source:
-real users (form)                69.0 % of 126
-synthetic (llm/massive/madar)    92.2 % of 167
+real users (form)                69.8 % of 126
+synthetic (llm/massive/madar)    88.6 % of 158
 non-travel rejected per source:
 source
-form_ood        25.0 % of 16
-madar_ood        7.0 % of 86
-massive_ood    19.2 % of 177
-tunizi_ood     78.0 % of 100
-non-travel wrongly accepted (257), first 10:
-                                                            text lang      source
-      supprimer l'alarme de sept heures trente du matin le lundi   fr massive_ood
-                       remove alarm of seven thirty am on monday   en massive_ood
-                           احذف منبه سبعة ونص الصباح يوم الإثنين  msa massive_ood
-activer une alarme pendant trois heures trente p. m. aujourd'hui   fr massive_ood
-                   turn on an alarm for three thirty p. m. today   en massive_ood
-                                  شغل منبه ثلاثة ونص العصر اليوم  msa massive_ood
-                                                      صلح المنبه  msa massive_ood
-                                   silence sur les haut parleurs   fr massive_ood
-                                               صوت السماعات صامت  msa massive_ood
-                                 pourriez-vous changer le volume   fr massive_ood
-travel wrongly rejected (52), first 10:
-                                         text   lang      source
-           trouve une transportation à genève     fr     massive
-On peut annuler la réservation gratuitement ?     fr         llm
-         Printemps ou automne pour le Maroc ?     fr         llm
-      Les nuits sont froides dans le désert ?     fr         llm
-                           qu'y a t il autour     fr     massive
- price of a single room in Tunis for 2 nights     en         llm
-                                it seems cold     en     massive
-                                    ايش حولنا    msa     massive
-                 عبارة تحارب كي باش تخو فيزا.  tn_ar madar_tunis
-      el metro l Bab Saadoun men win nerkbou? tn_lat         llm
+form_ood            25.0 % of 16
+llm_ood               0.0 % of 3
+madar_msa_ood        0.0 % of 13
+madar_ood            6.1 % of 82
+madar_tunis_ood       0.0 % of 9
+massive_ood        32.7 % of 159
+tunizi_ood         84.9 % of 106
+non-travel wrongly accepted (237), first 10:
+                                        text lang      source
+                                   خفض الصوت  msa massive_ood
+                                   وطي الصوت  msa massive_ood
+                                  اكتم الصوت  msa massive_ood
+                        اكتم كل الردود الحين  msa massive_ood
+               silence sur les haut parleurs   fr massive_ood
+                           صوت السماعات صامت  msa massive_ood
+change volume settings in the negative alexa   en massive_ood
+                  غير اعدادات الصوت في ألكسا  msa massive_ood
+                            change le volume   fr massive_ood
+                           change the volume   en massive_ood
+travel wrongly rejected (56), first 10:
+                                           text lang  source
+             trouve une transportation à genève   fr massive
+ prix d'une chambre single a Tunis pour 2 nuits   fr     llm
+  On peut annuler la réservation gratuitement ?   fr     llm
+           Printemps ou automne pour le Maroc ?   fr     llm
+        Les nuits sont froides dans le désert ?   fr     llm
+          Quel budget pour 10 jours en France ?   fr     llm
+                             qu'y a t il autour   fr massive
+hey olly dis-moi de quels magasins je suis près   fr massive
+   price of a single room in Tunis for 2 nights   en     llm
+                                  it seems cold   en massive
 
 ===== tfidf + logreg (uses negatives) =====
-chosen on val: C=1.0, threshold 0.2556
-TEST: travel kept 84.0 % | non-travel rejected 62.0 % | macro-F1 0.716 | 4.1 ms/query
+chosen on val: C=1.0, threshold 0.2579
+TEST: travel kept 83.8 % | non-travel rejected 62.4 % | macro-F1 0.714 | 3.9 ms/query
 per language:
   lang  travel n  kept %  non-travel n  rejected %
-    fr        36    97.2            59        62.7
-    en        36    94.4            60        51.7
-   msa        32    68.8           102        57.8
- tn_ar        31    87.1            43        41.9
-tn_lat       158    81.0           115        78.3
+    fr        35   100.0            54        42.6
+    en        36    97.2            55        54.5
+   msa        31    64.5           107        64.5
+ tn_ar        24    83.3            50        54.0
+tn_lat       158    81.0           122        76.2
 travel kept per source:
-real users (form)                77.0 % of 126
-synthetic (llm/massive/madar)    89.2 % of 167
+real users (form)                76.2 % of 126
+synthetic (llm/massive/madar)    89.9 % of 158
 non-travel rejected per source:
 source
-form_ood        12.5 % of 16
-madar_ood       47.7 % of 86
-massive_ood    58.8 % of 177
-tunizi_ood     88.0 % of 100
-non-travel wrongly accepted (144), first 10:
-                                         text lang      source
-        احذف منبه سبعة ونص الصباح يوم الإثنين  msa massive_ood
-turn on an alarm for three thirty p. m. today   en massive_ood
-                                    fix alarm   en massive_ood
-                                   صلح المنبه  msa massive_ood
-                                     sourdine   fr massive_ood
-                                         mute   en massive_ood
-                silence sur les haut parleurs   fr massive_ood
-                            صوت السماعات صامت  msa massive_ood
-              pourriez-vous changer le volume   fr massive_ood
-                  could you change the volume   en massive_ood
-travel wrongly rejected (47), first 10:
+form_ood            18.8 % of 16
+llm_ood               0.0 % of 3
+madar_msa_ood       46.2 % of 13
+madar_ood           56.1 % of 82
+madar_tunis_ood      55.6 % of 9
+massive_ood        57.9 % of 159
+tunizi_ood         84.9 % of 106
+non-travel wrongly accepted (146), first 10:
+                                             text lang      source
+                             turn down the volume   en massive_ood
+                                        خفض الصوت  msa massive_ood
+                                 turn down volume   en massive_ood
+                                         sourdine   fr massive_ood
+                                             mute   en massive_ood
+mets en silencieux toutes les réponses maintenant   fr massive_ood
+                    silence sur les haut parleurs   fr massive_ood
+                                صوت السماعات صامت  msa massive_ood
+                                 change le volume   fr massive_ood
+                                change the volume   en massive_ood
+travel wrongly rejected (46), first 10:
                                                                                      text lang    source
-                                            j'ai besoin d'indications pour la rue madison   fr   massive
-                                                                            it seems cold   en   massive
+                        أريد القيام بحجز على الخطوط الجوية اليابانية في العشرين من مارس .  msa madar_msa
+                                     هلا حجزت لي تاكسي الساعة السادسة صباح غد , من فضلك ؟  msa madar_msa
                                    هلا أرسلت تاكسي إلى المدخل الرئيسي لـ ويستمانستر مول ؟  msa madar_msa
                            حسنا , أولا يجب أن أتوجه إلى مركز الاستعلامات و أبحث عن فندق .  msa madar_msa
-         أجل , سيدي . آتي هنا للإفطار كل يوم , من الاثنين حتى الجمعة , قبل الذهاب للعمل .  msa madar_msa
 أنا السيد تاناكا في الغرفة رقم اثنا عشر صفر تسعة . أريد طاقماً من مناشف الحمّام الجديدة .  msa madar_msa
                              أنهم في العادة عبارة عن تساقط ثلجي خفيف سمكه بوصة أو اثنين .  msa madar_msa
                                                          هل تمطر كثيرا عادة في عين دراهم؟  msa       llm
                             سأدفع نقدا , لكن دعني أقرؤها , من فضلك . لأي شيء هذه الرسوم ؟  msa madar_msa
                                                                                 ايش حولنا  msa   massive
+                                                        olly دور على محل يبيع شاهي عالجمر  msa   massive
 
 ===== minilm + ocsvm (travel only) =====
-chosen on val: nu=0.01, gamma=4.0, threshold -0.0204
-TEST: travel kept 88.7 % | non-travel rejected 40.1 % | macro-F1 0.603 | 20.0 ms/query
+chosen on val: nu=0.01, gamma=4.0, threshold -0.0202
+TEST: travel kept 88.7 % | non-travel rejected 42.3 % | macro-F1 0.612 | 15.4 ms/query
 per language:
   lang  travel n  kept %  non-travel n  rejected %
-    fr        36    91.7            59        50.8
-    en        36    77.8            60        86.7
-   msa        32    84.4           102        43.1
- tn_ar        31    80.6            43        39.5
-tn_lat       158    93.0           115         7.8
+    fr        35    91.4            54        64.8
+    en        36    77.8            55        89.1
+   msa        31    83.9           107        43.9
+ tn_ar        24    83.3            50        32.0
+tn_lat       158    92.4           122        13.9
 travel kept per source:
-real users (form)                91.3 % of 126
-synthetic (llm/massive/madar)    86.8 % of 167
+real users (form)                90.5 % of 126
+synthetic (llm/massive/madar)    87.3 % of 158
 non-travel rejected per source:
 source
-form_ood        18.8 % of 16
-madar_ood       39.5 % of 86
-massive_ood    61.0 % of 177
-tunizi_ood      7.0 % of 100
-non-travel wrongly accepted (227), first 10:
-                                                            text lang      source
-      supprimer l'alarme de sept heures trente du matin le lundi   fr massive_ood
-                           احذف منبه سبعة ونص الصباح يوم الإثنين  msa massive_ood
-activer une alarme pendant trois heures trente p. m. aujourd'hui   fr massive_ood
-                   turn on an alarm for three thirty p. m. today   en massive_ood
-                                  شغل منبه ثلاثة ونص العصر اليوم  msa massive_ood
-                                            programme une alarme   fr massive_ood
-                                                      صلح المنبه  msa massive_ood
-                                                      اكتم الصوت  msa massive_ood
-                        ما هي أسهل وأسرع طريقة لطهي الديك الرومي  msa massive_ood
-                                                         cuisson   fr massive_ood
-travel wrongly rejected (33), first 10:
+form_ood            18.8 % of 16
+llm_ood               0.0 % of 3
+madar_msa_ood       15.4 % of 13
+madar_ood           41.5 % of 82
+madar_tunis_ood      22.2 % of 9
+massive_ood        67.9 % of 159
+tunizi_ood         14.2 % of 106
+non-travel wrongly accepted (224), first 10:
+                                             text lang      source
+                                 baisse le volume   fr massive_ood
+                                        وطي الصوت  msa massive_ood
+                                       اكتم الصوت  msa massive_ood
+mets en silencieux toutes les réponses maintenant   fr massive_ood
+                             اكتم كل الردود الحين  msa massive_ood
+                                     افتح الايميل  msa massive_ood
+                         provide contact location   en massive_ood
+                                اعطي موقع الاتصال  msa massive_ood
+        تكفى عطني تفاصيل محمد من جهات الإتصال حقي  msa massive_ood
+                       ممكن تعطيني تفاصيل عن محمد  msa massive_ood
+travel wrongly rejected (32), first 10:
                                                  text lang  source
             Combien coûte une balade en quad à Douz ?   fr     llm
                    où est la librairie la plus proche   fr massive
@@ -178,37 +190,40 @@ where is the best place to buy party supplies in town   en massive
            Is travel insurance required for the visa?   en     llm
 
 ===== minilm + knn (travel only) =====
-chosen on val: k=3, threshold 0.5335
-TEST: travel kept 89.4 % | non-travel rejected 43.0 % | macro-F1 0.624 | 17.7 ms/query
+chosen on val: k=3, threshold 0.5353
+TEST: travel kept 89.4 % | non-travel rejected 43.3 % | macro-F1 0.622 | 14.3 ms/query
 per language:
   lang  travel n  kept %  non-travel n  rejected %
-    fr        36    91.7            59        57.6
-    en        36    77.8            60        91.7
-   msa        32    90.6           102        49.0
- tn_ar        31    77.4            43        30.2
-tn_lat       158    93.7           115         9.6
+    fr        35    91.4            54        66.7
+    en        36    77.8            55        94.5
+   msa        31    83.9           107        45.8
+ tn_ar        24    83.3            50        34.0
+tn_lat       158    93.7           122        11.5
 travel kept per source:
 real users (form)                92.1 % of 126
-synthetic (llm/massive/madar)    87.4 % of 167
+synthetic (llm/massive/madar)    87.3 % of 158
 non-travel rejected per source:
 source
-form_ood        25.0 % of 16
-madar_ood       34.9 % of 86
-massive_ood    68.4 % of 177
-tunizi_ood      8.0 % of 100
-non-travel wrongly accepted (216), first 10:
-                                                            text lang      source
-      supprimer l'alarme de sept heures trente du matin le lundi   fr massive_ood
-                           احذف منبه سبعة ونص الصباح يوم الإثنين  msa massive_ood
-activer une alarme pendant trois heures trente p. m. aujourd'hui   fr massive_ood
-                   turn on an alarm for three thirty p. m. today   en massive_ood
-                                  شغل منبه ثلاثة ونص العصر اليوم  msa massive_ood
-                                                      اكتم الصوت  msa massive_ood
-                                                         cuisson   fr massive_ood
-               تحقق من الايميلات حقي وخبرني اذا في أي ايميل جديد  msa massive_ood
-                    dis à jean que j'apprécie qu'il me contactes   fr massive_ood
-                                     خبر سليم اني أقدر وصوله حقي  msa massive_ood
-travel wrongly rejected (31), first 10:
+form_ood            25.0 % of 16
+llm_ood               0.0 % of 3
+madar_msa_ood        7.7 % of 13
+madar_ood           41.5 % of 82
+madar_tunis_ood      22.2 % of 9
+massive_ood        73.0 % of 159
+tunizi_ood         10.4 % of 106
+non-travel wrongly accepted (220), first 10:
+                                             text lang      source
+                                        وطي الصوت  msa massive_ood
+                                       اكتم الصوت  msa massive_ood
+mets en silencieux toutes les réponses maintenant   fr massive_ood
+                             اكتم كل الردود الحين  msa massive_ood
+                                     افتح الايميل  msa massive_ood
+                         provide contact location   en massive_ood
+                                اعطي موقع الاتصال  msa massive_ood
+        تكفى عطني تفاصيل محمد من جهات الإتصال حقي  msa massive_ood
+                       ممكن تعطيني تفاصيل عن محمد  msa massive_ood
+     dis à jean que j'apprécie qu'il me contactes   fr massive_ood
+travel wrongly rejected (30), first 10:
                                                  text lang  source
         On peut annuler la réservation gratuitement ?   fr     llm
             Combien coûte une balade en quad à Douz ?   fr     llm
@@ -222,56 +237,59 @@ where is the best place to buy party supplies in town   en massive
            Is travel insurance required for the visa?   en     llm
 
 ===== minilm + logreg (uses negatives) =====
-chosen on val: C=10.0, threshold 0.4722
-TEST: travel kept 79.5 % | non-travel rejected 80.5 % | macro-F1 0.798 | 17.5 ms/query
+chosen on val: C=1.0, threshold 0.4423
+TEST: travel kept 79.2 % | non-travel rejected 77.3 % | macro-F1 0.778 | 14.1 ms/query
 per language:
   lang  travel n  kept %  non-travel n  rejected %
-    fr        36    97.2            59        94.9
-    en        36    91.7            60        83.3
-   msa        32    84.4           102        71.6
- tn_ar        31    77.4            43        41.9
-tn_lat       158    72.2           115        93.9
+    fr        35    97.1            54        85.2
+    en        36    94.4            55        81.8
+   msa        31    77.4           107        68.2
+ tn_ar        24    75.0            50        44.0
+tn_lat       158    72.8           122        93.4
 travel kept per source:
-real users (form)                67.5 % of 126
-synthetic (llm/massive/madar)    88.6 % of 167
+real users (form)                68.3 % of 126
+synthetic (llm/massive/madar)    88.0 % of 158
 non-travel rejected per source:
 source
-form_ood        68.8 % of 16
-madar_ood       47.7 % of 86
-massive_ood    88.1 % of 177
-tunizi_ood     97.0 % of 100
-non-travel wrongly accepted (74), first 10:
-                                                text lang      source
-                      شغل منبه ثلاثة ونص العصر اليوم  msa massive_ood
-what's the easiest and quickest way to cook a turkey   en massive_ood
-  please send a mail to my hubby i will late tonight   en massive_ood
-      أرسل أيميل لزوجي وخبره اني رح أتوخر هذي الليلة  msa massive_ood
-                                            good day   en massive_ood
-                                             يوم حلو  msa massive_ood
-                            comment était la journée   fr massive_ood
-                                     how was the day   en massive_ood
-                                       كيف كان اليوم  msa massive_ood
-                      شغل لمبات البلكونة حقي لو سمحت  msa massive_ood
-travel wrongly rejected (60), first 10:
-                                                                                     text  lang      source
-                                                                       qu'y a t il autour    fr     massive
-                                                                what's going on around me    en     massive
-                                                                   what is happening olly    en     massive
-                                                           are there any events coming up    en     massive
-أنا السيد تاناكا في الغرفة رقم اثنا عشر صفر تسعة . أريد طاقماً من مناشف الحمّام الجديدة .   msa   madar_msa
-                             أنهم في العادة عبارة عن تساقط ثلجي خفيف سمكه بوصة أو اثنين .   msa   madar_msa
-                                                         هل تمطر كثيرا عادة في عين دراهم؟   msa         llm
-                                                                                ايش حولنا   msa     massive
-                                                        olly دور على محل يبيع شاهي عالجمر   msa     massive
-                                                       تو يقولولك عالكار الي يلزم تاخذها. tn_ar madar_tunis
+form_ood            75.0 % of 16
+llm_ood               0.0 % of 3
+madar_msa_ood       23.1 % of 13
+madar_ood           54.9 % of 82
+madar_tunis_ood      22.2 % of 9
+massive_ood        85.5 % of 159
+tunizi_ood         96.2 % of 106
+non-travel wrongly accepted (88), first 10:
+                                              text lang      source
+                          provide contact location   en massive_ood
+please send a mail to my hubby i will late tonight   en massive_ood
+                          comment était la journée   fr massive_ood
+                                   how was the day   en massive_ood
+                                     كيف كان اليوم  msa massive_ood
+                     غير اضاءة البيت من أخضر لأحمر  msa massive_ood
+                   il fait terriblement sombre ici   fr massive_ood
+                            it's awfully dark here   en massive_ood
+                                   الظلام يخوف هنا  msa massive_ood
+                           il fait trop sombre ici   fr massive_ood
+travel wrongly rejected (59), first 10:
+                                                                                     text lang    source
+                                                                       qu'y a t il autour   fr   massive
+                                                                what's going on around me   en   massive
+                                                                   what is happening olly   en   massive
+                                                      إفطار من طراز كونتننتال , من فضلك .  msa madar_msa
+أنا السيد تاناكا في الغرفة رقم اثنا عشر صفر تسعة . أريد طاقماً من مناشف الحمّام الجديدة .  msa madar_msa
+                             أنهم في العادة عبارة عن تساقط ثلجي خفيف سمكه بوصة أو اثنين .  msa madar_msa
+                                                         هل تمطر كثيرا عادة في عين دراهم؟  msa       llm
+                            سأدفع نقدا , لكن دعني أقرؤها , من فضلك . لأي شيء هذه الرسوم ؟  msa madar_msa
+                                                                                ايش حولنا  msa   massive
+                                                        olly دور على محل يبيع شاهي عالجمر  msa   massive
 
 ===== SUMMARY (test) =====
-embeddings method negatives in training             params  travel kept %  non-travel rejected %  kept real users %  rejected form_ood %  rejected madar_ood %  rejected massive_ood %  rejected tunizi_ood %  macro-F1  ms/query
-     tfidf  ocsvm                    no nu=0.01, gamma=4.0           91.1                    4.2               89.7                  0.0                   0.0                     7.3                    3.0     0.327       4.5
-     tfidf    knn                    no                k=3           82.3                   32.2               69.0                 25.0                   7.0                    19.2                   78.0     0.525       3.9
-     tfidf logreg                   yes              C=1.0           84.0                   62.0               77.0                 12.5                  47.7                    58.8                   88.0     0.716       4.1
-    minilm  ocsvm                    no nu=0.01, gamma=4.0           88.7                   40.1               91.3                 18.8                  39.5                    61.0                    7.0     0.603      20.0
-    minilm    knn                    no                k=3           89.4                   43.0               92.1                 25.0                  34.9                    68.4                    8.0     0.624      17.7
-    minilm logreg                   yes             C=10.0           79.5                   80.5               67.5                 68.8                  47.7                    88.1                   97.0     0.798      17.5
+embeddings method negatives in training             params  travel kept %  non-travel rejected %  kept real users %  rejected form_ood %  rejected llm_ood %  rejected madar_msa_ood %  rejected madar_ood %  rejected madar_tunis_ood %  rejected massive_ood %  rejected tunizi_ood %  macro-F1  ms/query
+     tfidf  ocsvm                    no nu=0.01, gamma=4.0           89.4                    3.4               88.9                  0.0                 0.0                       0.0                   2.4                        11.1                     4.4                    2.8     0.308       3.5
+     tfidf    knn                    no                k=5           80.3                   38.9               69.8                 25.0                 0.0                       0.0                   6.1                         0.0                    32.7                   84.9     0.558       3.2
+     tfidf logreg                   yes              C=1.0           83.8                   62.4               76.2                 18.8                 0.0                      46.2                  56.1                        55.6                    57.9                   84.9     0.714       3.9
+    minilm  ocsvm                    no nu=0.01, gamma=4.0           88.7                   42.3               90.5                 18.8                 0.0                      15.4                  41.5                        22.2                    67.9                   14.2     0.612      15.4
+    minilm    knn                    no                k=3           89.4                   43.3               92.1                 25.0                 0.0                       7.7                  41.5                        22.2                    73.0                   10.4     0.622      14.3
+    minilm logreg                   yes              C=1.0           79.2                   77.3               68.3                 75.0                 0.0                      23.1                  54.9                        22.2                    85.5                   96.2     0.778      14.1
 
-best on val (saved to models/travel_filter.joblib): minilm + logreg (C=10.0)
+best on val (saved to models/travel_filter.joblib): minilm + logreg (C=1.0)
